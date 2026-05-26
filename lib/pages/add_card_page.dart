@@ -1,0 +1,415 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import '../models/card_model.dart';
+import '../models/enums/bank_enum.dart';
+import '../models/enums/card_type_enum.dart';
+import '../extensions/bank_extension.dart';
+import '../services/firestore_service.dart';
+import '../widgets/cards_page/card_preview_widget.dart';
+
+class AddCardPage extends StatefulWidget {
+  const AddCardPage({super.key});
+
+  @override
+  State<AddCardPage> createState() => _AddCardPageState();
+}
+
+class _AddCardPageState extends State<AddCardPage> {
+  final _digitController = TextEditingController();
+  BankType _bank = BankType.garantiBbva;
+  CardType _cardType = CardType.debit;
+  bool _isSaving = false;
+
+  final _service = FirestoreService();
+
+  @override
+  void initState() {
+    super.initState();
+    _digitController.addListener(() => setState(() {}));
+  }
+
+  @override
+  void dispose() {
+    _digitController.dispose();
+    super.dispose();
+  }
+
+  String get _lastFour => _digitController.text.trim();
+
+  Future<void> _save() async {
+    if (_lastFour.length != 4) {
+      _showError('Lütfen 4 haneli kart numarasını girin');
+      return;
+    }
+
+    setState(() => _isSaving = true);
+
+    try {
+      await _service.addCard(
+        CardModel(
+          id: '',
+          lastFourDigits: _lastFour,
+          bank: _bank,
+          cardType: _cardType,
+          createdAt: DateTime.now(),
+        ),
+      );
+      if (mounted) Navigator.pop(context);
+    } catch (e) {
+      _showError('Kart eklenemedi: $e');
+    } finally {
+      if (mounted) setState(() => _isSaving = false);
+    }
+  }
+
+  void _showError(String msg) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(msg),
+        backgroundColor: const Color(0xFFE24B4A),
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      ),
+    );
+  }
+
+  void _pickBank() async {
+    final picked = await showModalBottomSheet<BankType>(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (_) => _BankPicker(selected: _bank),
+    );
+    if (picked != null) setState(() => _bank = picked);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isCredit = _cardType == CardType.credit;
+    final accent = isCredit ? const Color(0xFF4A3FD4) : const Color(0xFFACCFA3);
+
+    return Scaffold(
+      backgroundColor: const Color(0xFFF5F6FA),
+      appBar: AppBar(),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SizedBox(height: 8),
+
+            // Kart önizleme
+            CardPreviewWidget(
+              lastFour: _lastFour,
+              bank: _bank,
+              cardType: _cardType,
+            ),
+            const SizedBox(height: 24),
+
+            // Kart türü
+            _SectionLabel('Kart Türü'),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                Expanded(
+                  child: _TypeChip(
+                    label: 'Banka Kartı',
+                    icon: Icons.account_balance_wallet_outlined,
+                    isSelected: _cardType == CardType.debit,
+                    color: const Color(0xFFACCFA3),
+                    onTap: () => setState(() => _cardType = CardType.debit),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: _TypeChip(
+                    label: 'Kredi Kartı',
+                    icon: Icons.credit_card_outlined,
+                    isSelected: _cardType == CardType.credit,
+                    color: const Color(0xFF4A3FD4),
+                    onTap: () => setState(() => _cardType = CardType.credit),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 20),
+
+            // Form alanları
+            _SectionLabel('Kart Bilgileri'),
+            const SizedBox(height: 8),
+            _FormCard(
+              children: [
+                // Son 4 hane
+                _FormField(
+                  icon: Icons.credit_card_outlined,
+                  label: 'Son 4 Hane',
+                  child: TextField(
+                    controller: _digitController,
+                    keyboardType: TextInputType.number,
+                    maxLength: 4,
+                    textAlign: TextAlign.right,
+                    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
+                    ),
+                    decoration: const InputDecoration(
+                      counterText: '',
+                      border: InputBorder.none,
+                      isDense: true,
+                      contentPadding: EdgeInsets.zero,
+                      hintText: '0000',
+                    ),
+                  ),
+                ),
+                _divider(),
+                // Banka seçimi
+                GestureDetector(
+                  onTap: _pickBank,
+                  child: _FormField(
+                    icon: Icons.account_balance_outlined,
+                    label: 'Banka',
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        Text(
+                          _bank.label,
+                          style: const TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                        const SizedBox(width: 4),
+                        const Icon(
+                          Icons.chevron_right_rounded,
+                          size: 18,
+                          color: Colors.black38,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 32),
+
+            // Kaydet butonu
+            SizedBox(
+              width: double.infinity,
+              height: 50,
+              child: ElevatedButton(
+                onPressed: _isSaving ? null : _save,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: accent,
+                  foregroundColor: Colors.white,
+                  elevation: 0,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                ),
+                child: _isSaving
+                    ? const SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
+                      )
+                    : const Text(
+                        'Kaydet',
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+              ),
+            ),
+            const SizedBox(height: 24),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _divider() => const Divider(
+    height: 0,
+    thickness: 0.5,
+    indent: 52,
+    endIndent: 0,
+    color: Color(0x1A000000),
+  );
+}
+
+// ── Banka seçici bottom sheet ─────────────────────────────────────────────────
+
+class _BankPicker extends StatelessWidget {
+  final BankType selected;
+  const _BankPicker({required this.selected});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const SizedBox(height: 12),
+        Container(
+          width: 36,
+          height: 4,
+          decoration: BoxDecoration(
+            color: Colors.black12,
+            borderRadius: BorderRadius.circular(2),
+          ),
+        ),
+        const SizedBox(height: 16),
+        const Text(
+          'Banka Seç',
+          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+        ),
+        const SizedBox(height: 8),
+        Flexible(
+          child: ListView(
+            shrinkWrap: true,
+            children: BankType.values.map((b) {
+              return ListTile(
+                leading: Container(
+                  width: 36,
+                  height: 36,
+                  decoration: BoxDecoration(
+                    color: b.color.withOpacity(0.1),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    Icons.account_balance_outlined,
+                    size: 18,
+                    color: b.color,
+                  ),
+                ),
+                title: Text(b.label, style: const TextStyle(fontSize: 14)),
+                trailing: b == selected
+                    ? const Icon(Icons.check_rounded, color: Color(0xFFACCFA3))
+                    : null,
+                onTap: () => Navigator.pop(context, b),
+              );
+            }).toList(),
+          ),
+        ),
+        const SizedBox(height: 16),
+      ],
+    );
+  }
+}
+
+// ── Yardımcı widget'lar ───────────────────────────────────────────────────────
+
+class _SectionLabel extends StatelessWidget {
+  final String text;
+  const _SectionLabel(this.text);
+
+  @override
+  Widget build(BuildContext context) => Text(
+    text,
+    style: TextStyle(
+      fontSize: 12,
+      fontWeight: FontWeight.w500,
+      color: Colors.black.withOpacity(0.45),
+      letterSpacing: 0.3,
+    ),
+  );
+}
+
+class _FormCard extends StatelessWidget {
+  final List<Widget> children;
+  const _FormCard({required this.children});
+
+  @override
+  Widget build(BuildContext context) => Container(
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(16),
+      border: Border.all(color: Colors.black.withOpacity(0.06), width: 0.5),
+    ),
+    child: Column(children: children),
+  );
+}
+
+// SONRA — child SizedBox ile kısıtlandı
+class _FormField extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final Widget child;
+  const _FormField({
+    required this.icon,
+    required this.label,
+    required this.child,
+  });
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+    child: Row(
+      children: [
+        Icon(icon, size: 20, color: Colors.black38),
+        const SizedBox(width: 12),
+        Text(
+          label,
+          style: TextStyle(fontSize: 13, color: Colors.black.withOpacity(0.45)),
+        ),
+        const Spacer(),
+        SizedBox(width: 120, child: child), // ← sabit genişlik
+      ],
+    ),
+  );
+}
+
+class _TypeChip extends StatelessWidget {
+  final String label;
+  final IconData icon;
+  final bool isSelected;
+  final Color color;
+  final VoidCallback onTap;
+  const _TypeChip({
+    required this.label,
+    required this.icon,
+    required this.isSelected,
+    required this.color,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    onTap: onTap,
+    child: AnimatedContainer(
+      duration: const Duration(milliseconds: 180),
+      padding: const EdgeInsets.symmetric(vertical: 12),
+      decoration: BoxDecoration(
+        color: isSelected ? color : Colors.white,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(
+          color: isSelected ? color : Colors.black.withOpacity(0.08),
+          width: 0.5,
+        ),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            icon,
+            size: 20,
+            color: isSelected ? Colors.white : Colors.black45,
+          ),
+          const SizedBox(height: 4),
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w500,
+              color: isSelected ? Colors.white : Colors.black45,
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}

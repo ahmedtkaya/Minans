@@ -1,0 +1,18 @@
+enum BankType {
+  garantiBbva,
+  vakifbank,
+  halkbank,
+  isbank,
+  yapikredi,
+  akbank,
+  ziraatbank,
+  denizbank,
+  finansbank,
+  teb,
+  sekerbank,
+  ingbank,
+  hsbc,
+  kuveytturk,
+  albaraka,
+  other,
+}

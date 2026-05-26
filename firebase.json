@@ -1,0 +1,31 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "my-financial-b11de",
+          "appId": "1:966471104453:android:e8721a863fd84c40d23dac",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "ios": {
+        "default": {
+          "projectId": "my-financial-b11de",
+          "appId": "1:966471104453:ios:d10d68f642e31624d23dac",
+          "uploadDebugSymbols": false,
+          "fileOutput": "ios/Runner/GoogleService-Info.plist"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "my-financial-b11de",
+          "configurations": {
+            "android": "1:966471104453:android:e8721a863fd84c40d23dac",
+            "ios": "1:966471104453:ios:d10d68f642e31624d23dac",
+            "web": "1:966471104453:web:7aa60cca8ad1075cd23dac"
+          }
+        }
+      }
+    }
+  }
+}

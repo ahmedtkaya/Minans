@@ -1,0 +1,61 @@
+import 'package:flutter/material.dart';
+import '../models/enums/category_enum.dart';
+
+extension CategoryExtension on Category {
+  String get label {
+    switch (this) {
+      case Category.food:
+        return "Yemek";
+      case Category.shopping:
+        return "Alışveriş";
+      case Category.transport:
+        return "Ulaşım";
+      case Category.entertainment:
+        return "Eğlence";
+      case Category.health:
+        return "Sağlık";
+      case Category.other:
+        return "Diğer";
+      case Category.creditcard:
+        // TODO: Handle this case.
+        return "Kredi Kartı Ödemesi";
+      case Category.savings:
+        // TODO: Handle this case.
+        return "Birikim";
+      case Category.salary:
+        return "Maaş";
+    }
+  }
+
+  IconData get icon {
+    switch (this) {
+      case Category.food:
+        return Icons.restaurant;
+      case Category.shopping:
+        return Icons.shopping_bag;
+      case Category.transport:
+        return Icons.directions_car;
+      case Category.entertainment:
+        return Icons.movie;
+      case Category.health:
+        return Icons.health_and_safety;
+      case Category.other:
+        return Icons.category;
+      case Category.creditcard:
+        return Icons.credit_card;
+      case Category.savings:
+        return Icons.savings;
+      case Category.salary:
+        return Icons.money;
+    }
+  }
+}
+
+extension CategoryParser on String {
+  Category toCategory() {
+    return Category.values.firstWhere(
+      (e) => e.name == this,
+      orElse: () => Category.other,
+    );
+  }
+}

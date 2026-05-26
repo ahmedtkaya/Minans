@@ -1,0 +1,216 @@
+import 'package:flutter/material.dart';
+import '../widgets/add_transactions_page/header.dart';
+import '../widgets/add_transactions_page/type_toggle.dart';
+import '../widgets/add_transactions_page/amount_card.dart';
+import '../widgets/add_transactions_page/category_field.dart';
+import '../widgets/add_transactions_page/date_field.dart';
+import '../widgets/add_transactions_page/note_field.dart';
+import '../widgets/add_transactions_page/save_button.dart';
+
+import '../models/enums/category_enum.dart';
+import '../services/firestore_service.dart';
+import '../models/transaction_model.dart';
+
+class AddTransactionPage extends StatefulWidget {
+  const AddTransactionPage({super.key});
+
+  @override
+  State<AddTransactionPage> createState() => _AddTransactionPageState();
+}
+
+class _AddTransactionPageState extends State<AddTransactionPage> {
+  String selectedType = "expense";
+  Category selectedCategory = Category.food;
+  DateTime selectedDate = DateTime.now();
+  bool showSuccess = false;
+
+  final TextEditingController amountController = TextEditingController();
+  final TextEditingController noteController = TextEditingController();
+
+  final _service = FirestoreService();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFFF5F6FA),
+      body: SafeArea(
+        child: Column(
+          children: [
+            Header(onClose: () => Navigator.pop(context)),
+
+            const SizedBox(height: 10),
+
+            TypeToggle(
+              selectedType: selectedType,
+              onChanged: (val) => setState(() => selectedType = val),
+            ),
+
+            const SizedBox(height: 20),
+
+            AmountCard(controller: amountController),
+
+            const SizedBox(height: 10),
+
+            CategoryField(
+              selectedCategory: selectedCategory,
+              onSelect: (cat) => setState(() => selectedCategory = cat),
+            ),
+
+            const SizedBox(height: 10),
+
+            DateField(
+              selectedDate: selectedDate,
+              onSelect: (date) => setState(() => selectedDate = date),
+            ),
+
+            const SizedBox(height: 12),
+
+            NoteField(controller: noteController),
+
+            _buildSuccessIndicator(),
+
+            const Spacer(),
+
+            SaveButton(onPressed: _saveTransaction),
+
+            const SizedBox(height: 16),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // ================= SAVE =================
+
+  Future<void> _saveTransaction() async {
+    final text = amountController.text.replaceAll(",", ".").trim();
+
+    // ❗ boş kontrol
+    if (text.isEmpty) {
+      _showMessage("Tutar boş olamaz", isError: true);
+      return;
+    }
+
+    final amount = double.tryParse(text);
+
+    // ❗ geçersiz sayı
+    if (amount == null || amount <= 0) {
+      _showMessage("Geçerli bir tutar gir", isError: true);
+      return;
+    }
+
+    try {
+      final tx = TransactionModel(
+        id: "",
+        amount: amount,
+        type: selectedType,
+        category: selectedCategory.name,
+        note: noteController.text.trim(),
+        date: selectedDate,
+      );
+
+      await _service.addTransaction(tx);
+
+      setState(() {
+        showSuccess = true;
+      });
+
+      // 1.5 saniye sonra kapat
+      Future.delayed(const Duration(milliseconds: 500), () { //1500 idi
+        if (mounted) {
+          setState(() {
+            showSuccess = false;
+          });
+        }
+      });
+
+      await Future.delayed(const Duration(milliseconds: 300)); //800 idi
+
+      if (Navigator.canPop(context)) {
+        Navigator.pop(context);
+      }
+
+      // 💡 opsiyonel: form temizleme
+      amountController.clear();
+      noteController.clear();
+    } catch (e) {
+      _showMessage("Kayıt sırasında hata oluştu", isError: true);
+    }
+  }
+
+  // ================= MESSAGE =================
+
+  void _showMessage(String message, {bool isError = false}) {
+    final color = isError ? Colors.red : const Color(0xFF4CAF50);
+    final icon = isError ? Icons.error_outline : Icons.check_circle;
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        duration: const Duration(seconds: 2),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        behavior: SnackBarBehavior.floating,
+        margin: const EdgeInsets.all(16),
+        content: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          decoration: BoxDecoration(
+            color: color,
+            borderRadius: BorderRadius.circular(16),
+            boxShadow: [
+              BoxShadow(
+                color: color.withOpacity(0.3),
+                blurRadius: 10,
+                offset: const Offset(0, 4),
+              ),
+            ],
+          ),
+          child: Row(
+            children: [
+              Icon(icon, color: Colors.white),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  message,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSuccessIndicator() {
+    return AnimatedOpacity(
+      duration: const Duration(milliseconds: 100), //300 idi
+      opacity: showSuccess ? 1 : 0,
+      child: AnimatedScale(
+        duration: const Duration(milliseconds: 100), //300 idi
+        scale: showSuccess ? 1 : 0.5,
+        child: Container(
+          margin: const EdgeInsets.only(top: 12),
+          width: 60,
+          height: 60,
+          decoration: BoxDecoration(
+            color: const Color(0xFF4CAF50),
+            shape: BoxShape.circle,
+            boxShadow: [
+              BoxShadow(
+                color: Colors.green.withOpacity(0.4),
+                blurRadius: 12,
+                offset: const Offset(0, 4),
+              ),
+            ],
+          ),
+          child: const Center(
+            child: Icon(Icons.check, color: Colors.white, size: 30),
+          ),
+        ),
+      ),
+    );
+  }
+}
