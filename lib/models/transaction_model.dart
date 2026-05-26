@@ -7,6 +7,7 @@ class TransactionModel {
   final String category;
   final String? note;
   final DateTime date;
+  final String? cardId;
 
   TransactionModel({
     required this.id,
@@ -15,6 +16,7 @@ class TransactionModel {
     required this.category,
     this.note,
     required this.date,
+    this.cardId,
   });
 
   factory TransactionModel.fromMap(String id, Map<String, dynamic> data) {
@@ -25,6 +27,7 @@ class TransactionModel {
       category: data['category'] ?? "",
       note: data['note'] ?? "",
       date: (data['date'] as Timestamp).toDate(),
+      cardId: data['cardId'],
     );
   }
 
@@ -35,6 +38,7 @@ class TransactionModel {
       'category': category,
       'note': note,
       'date': date,
+      if (cardId != null) 'cardId': cardId,
     };
   }
 }

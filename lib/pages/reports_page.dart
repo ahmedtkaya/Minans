@@ -3,9 +3,9 @@ import '../models/enums/time_filter_enum.dart';
 import '../services/firestore_service.dart';
 import '../widgets/dashboard_page/dashboard_header.dart';
 import '../widgets/report_page/filter_row.dart';
-import '../widgets/report_page/summary_cards.dart';
 import '../widgets/report_page/trend_chart.dart';
 import '../widgets/report_page/top_categories.dart';
+import '../widgets/report_page/card_spending_widget.dart';
 
 class ReportPage extends StatefulWidget {
   const ReportPage({super.key});
@@ -33,13 +33,17 @@ class _ReportPageState extends State<ReportPage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const SizedBox(height: 4),
+
                     FilterRow(
                       selected: _filter,
                       onChanged: (f) => setState(() => _filter = f),
                     ),
-                    const SizedBox(height: 16),
-                    SummaryCards(service: _service, filter: _filter),
                     const SizedBox(height: 20),
+
+                    CardSpendingWidget(service: _service, filter: _filter),
+                    const SizedBox(height: 24),
+
+                    // Harcama trendi
                     const Text(
                       'Harcama Trendi',
                       style: TextStyle(
@@ -50,6 +54,8 @@ class _ReportPageState extends State<ReportPage> {
                     const SizedBox(height: 12),
                     TrendChart(service: _service, filter: _filter),
                     const SizedBox(height: 24),
+
+                    // En çok harcama
                     const Text(
                       'En Çok Harcama',
                       style: TextStyle(

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'add_card_page.dart';
+import 'cards_page.dart';
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
@@ -59,16 +59,16 @@ class ProfilePage extends StatelessWidget {
               const SizedBox(height: 28),
 
               // Kartlarım
-              _SectionLabel('Kartlarım'),
+              _SectionLabel('Ödeme Araçları'),
               const SizedBox(height: 8),
               _MenuCard(
                 children: [
                   _MenuItem(
                     icon: Icons.credit_card_outlined,
-                    label: 'Kart Ekle',
+                    label: 'Kartlarım',
                     onTap: () => Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (_) => const AddCardPage()),
+                      MaterialPageRoute(builder: (_) => const CardsPage()),
                     ),
                   ),
                 ],

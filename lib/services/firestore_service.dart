@@ -493,6 +493,27 @@ class FirestoreService {
     }
   }
 
+  Stream<Map<String, double>> getExpenseByCard(TimeFilterType filter) {
+    return _db.collection(_transactions).snapshots().map((s) {
+      final start = _getStartDate(filter);
+      final Map<String, double> result = {};
+
+      for (final doc in s.docs) {
+        final data = doc.data();
+        if (data['type'] != 'expense') continue;
+
+        final date = (data['date'] as Timestamp).toDate();
+        if (!_isAfterStart(date, start)) continue;
+
+        final amount = _parseAmount(data['amount']);
+        final cardId = data['cardId']?.toString() ?? 'cash';
+
+        result[cardId] = (result[cardId] ?? 0) + amount;
+      }
+      return result;
+    });
+  }
+
   /// Seçili filtreye göre en yüksek gider kategorileri.
   Stream<Map<String, double>> getTopCategories(TimeFilterType filter) =>
       getExpenseByCategory(filter); // aynı mantık, alias olarak kullanılabilir

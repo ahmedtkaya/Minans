@@ -6,10 +6,12 @@ import '../widgets/add_transactions_page/category_field.dart';
 import '../widgets/add_transactions_page/date_field.dart';
 import '../widgets/add_transactions_page/note_field.dart';
 import '../widgets/add_transactions_page/save_button.dart';
+import '../widgets/add_transactions_page/card_selector.dart';
 
 import '../models/enums/category_enum.dart';
 import '../services/firestore_service.dart';
 import '../models/transaction_model.dart';
+import '../models/card_model.dart';
 
 class AddTransactionPage extends StatefulWidget {
   const AddTransactionPage({super.key});
@@ -23,11 +25,19 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
   Category selectedCategory = Category.food;
   DateTime selectedDate = DateTime.now();
   bool showSuccess = false;
+  String? selectedCardId;
 
   final TextEditingController amountController = TextEditingController();
   final TextEditingController noteController = TextEditingController();
 
   final _service = FirestoreService();
+  late final Stream<List<CardModel>> _cardsStream;
+
+  @override
+  void initState() {
+    super.initState();
+    _cardsStream = _service.getCards();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -36,40 +46,79 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
       body: SafeArea(
         child: Column(
           children: [
-            Header(onClose: () => Navigator.pop(context)),
+            Expanded(
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    Header(onClose: () => Navigator.pop(context)),
 
-            const SizedBox(height: 10),
+                    const SizedBox(height: 10),
 
-            TypeToggle(
-              selectedType: selectedType,
-              onChanged: (val) => setState(() => selectedType = val),
+                    TypeToggle(
+                      selectedType: selectedType,
+                      onChanged: (val) => setState(() {
+                        selectedType = val;
+                        selectedCardId = null;
+                      }),
+                    ),
+
+                    const SizedBox(height: 20),
+
+                    AmountCard(controller: amountController),
+
+                    const SizedBox(height: 10),
+
+                    if (selectedType == "expense")
+                      StreamBuilder<List<CardModel>>(
+                        stream: _cardsStream,
+                        builder: (context, snapshot) {
+                          if (snapshot.connectionState ==
+                              ConnectionState.waiting) {
+                            return const SizedBox(
+                              height: 90,
+                              child: Center(child: CircularProgressIndicator()),
+                            );
+                          }
+
+                          if (!snapshot.hasData || snapshot.data!.isEmpty) {
+                            return const SizedBox(
+                              height: 50,
+                              child: Center(child: Text("Kayıtlı kart yok")),
+                            );
+                          }
+
+                          return CardSelector(
+                            cards: snapshot.data!,
+                            selectedCardId: selectedCardId,
+                            onSelect: (card) =>
+                                setState(() => selectedCardId = card.id),
+                          );
+                        },
+                      ),
+
+                    if (selectedType == "expense") const SizedBox(height: 10),
+
+                    CategoryField(
+                      selectedCategory: selectedCategory,
+                      onSelect: (cat) => setState(() => selectedCategory = cat),
+                    ),
+
+                    const SizedBox(height: 10),
+
+                    DateField(
+                      selectedDate: selectedDate,
+                      onSelect: (date) => setState(() => selectedDate = date),
+                    ),
+
+                    const SizedBox(height: 12),
+
+                    NoteField(controller: noteController),
+
+                    _buildSuccessIndicator(),
+                  ],
+                ),
+              ),
             ),
-
-            const SizedBox(height: 20),
-
-            AmountCard(controller: amountController),
-
-            const SizedBox(height: 10),
-
-            CategoryField(
-              selectedCategory: selectedCategory,
-              onSelect: (cat) => setState(() => selectedCategory = cat),
-            ),
-
-            const SizedBox(height: 10),
-
-            DateField(
-              selectedDate: selectedDate,
-              onSelect: (date) => setState(() => selectedDate = date),
-            ),
-
-            const SizedBox(height: 12),
-
-            NoteField(controller: noteController),
-
-            _buildSuccessIndicator(),
-
-            const Spacer(),
 
             SaveButton(onPressed: _saveTransaction),
 
@@ -99,6 +148,12 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
       return;
     }
 
+    // ❗ expense için kart kontrolü
+    if (selectedType == "expense" && selectedCardId == null) {
+      _showMessage("Lütfen bir kart seçin", isError: true);
+      return;
+    }
+
     try {
       final tx = TransactionModel(
         id: "",
@@ -107,6 +162,7 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
         category: selectedCategory.name,
         note: noteController.text.trim(),
         date: selectedDate,
+        cardId: selectedType == "expense" ? selectedCardId : null,
       );
 
       await _service.addTransaction(tx);
@@ -116,7 +172,8 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
       });
 
       // 1.5 saniye sonra kapat
-      Future.delayed(const Duration(milliseconds: 500), () { //1500 idi
+      Future.delayed(const Duration(milliseconds: 500), () {
+        //1500 idi
         if (mounted) {
           setState(() {
             showSuccess = false;
