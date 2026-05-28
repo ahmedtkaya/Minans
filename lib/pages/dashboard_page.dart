@@ -20,31 +20,35 @@ class _DashboardPageState extends State<DashboardPage> {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Column(
-        children: [
-          DashboardHeader(),
+    return Scaffold(
+      body: SafeArea(
+        child: Column(
+          children: [
+            DashboardHeader(),
 
-          Expanded(
-            child: SingleChildScrollView(
-              child: Column(
-                children: [
-                  TimeFilter(
-                    selected: selectedFilter,
-                    onChanged: (val) {
-                      setState(() => selectedFilter = val);
-                    },
-                  ),
+            Expanded(
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const SizedBox(height: 8),
+                    TimeFilter(
+                      selected: selectedFilter,
+                      onChanged: (f) {
+                        setState(() => selectedFilter = f);
+                      },
+                    ),
 
-                  BalanceCard(),
-                  IncomeExpenseCards(filter: selectedFilter),
-                  // ExpenseChart(filter: selectedFilter),
-                  TransactionList(),
-                ],
+                    BalanceCard(),
+                    IncomeExpenseCards(filter: selectedFilter),
+                    // ExpenseChart(filter: selectedFilter),
+                    TransactionList(),
+                  ],
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

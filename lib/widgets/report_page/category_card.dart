@@ -97,8 +97,9 @@ class CategoryCard extends StatelessWidget {
       'health': 'Sağlık',
       'entertainment': 'Eğlence',
       'education': 'Eğitim',
-      'clothing': 'Giyim',
-      'bills': 'Faturalar',
+      'shopping': 'Alışveriş',
+      'savings': 'Birikim',
+      'creditcard': 'Kredi Kartı',
       'other': 'Diğer',
       'asset_sale': 'Varlık Satışı',
     };
@@ -117,12 +118,12 @@ class CategoryCard extends StatelessWidget {
         return Icons.favorite_border_rounded;
       case 'entertainment':
         return Icons.sports_esports_outlined;
-      case 'education':
-        return Icons.school_outlined;
-      case 'clothing':
-        return Icons.checkroom_outlined;
-      case 'bills':
-        return Icons.receipt_long_outlined;
+      case 'shopping':
+        return Icons.shopping_bag;
+      case 'savings':
+        return Icons.savings;
+      case 'creditcard':
+        return Icons.credit_card;
       default:
         return Icons.category_outlined;
     }
@@ -140,11 +141,11 @@ class CategoryCard extends StatelessWidget {
         return const Color(0xFFFCEBEB);
       case 'entertainment':
         return const Color(0xFFEEEDFE);
-      case 'education':
+      case 'shopping':
         return const Color(0xFFEAF3DE);
-      case 'clothing':
+      case 'savings':
         return const Color(0xFFFBEAF0);
-      case 'bills':
+      case 'creditcard':
         return const Color(0xFFF1EFE8);
       default:
         return const Color(0xFFF1EFE8);

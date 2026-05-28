@@ -23,7 +23,7 @@ class TransactionList extends StatelessWidget {
                 style: TextStyle(fontWeight: FontWeight.w600),
               ),
               const Spacer(),
-              Text("Detay", style: TextStyle(color: Colors.deepPurple)),
+              // Text("Detay", style: TextStyle(color: Colors.deepPurple)),
             ],
           ),
 

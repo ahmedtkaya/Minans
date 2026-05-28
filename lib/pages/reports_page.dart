@@ -44,16 +44,16 @@ class _ReportPageState extends State<ReportPage> {
                     const SizedBox(height: 24),
 
                     // Harcama trendi
-                    const Text(
-                      'Harcama Trendi',
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    TrendChart(service: _service, filter: _filter),
-                    const SizedBox(height: 24),
+                    // const Text(
+                    //   'Harcama Trendi',
+                    //   style: TextStyle(
+                    //     fontSize: 14,
+                    //     fontWeight: FontWeight.w600,
+                    //   ),
+                    // ),
+                    // const SizedBox(height: 12),
+                    // TrendChart(service: _service, filter: _filter),
+                    // const SizedBox(height: 24),
 
                     // En çok harcama
                     const Text(

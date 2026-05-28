@@ -33,7 +33,7 @@ class TopCategories extends StatelessWidget {
         final sorted = snapshot.data!.entries.toList()
           ..sort((a, b) => b.value.compareTo(a.value));
 
-        final top3 = sorted.take(3).toList();
+        final top3 = sorted.take(8).toList();
         final total = sorted.fold<double>(0, (s, e) => s + e.value);
 
         return Column(
