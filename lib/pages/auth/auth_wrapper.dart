@@ -1,18 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import '../../services/auth_service.dart';
 import '../main_page.dart';
 import 'login_page.dart';
 
-class AuthWrapper extends StatelessWidget {
+class AuthWrapper extends StatefulWidget {
   const AuthWrapper({super.key});
+
+  @override
+  State<AuthWrapper> createState() => _AuthWrapperState();
+}
+
+class _AuthWrapperState extends State<AuthWrapper> {
+  // Stream bir kez oluşturulur, rebuild'lerde sıfırlanmaz
+  final Stream<User?> _authStream = FirebaseAuth.instance.authStateChanges();
 
   @override
   Widget build(BuildContext context) {
     return StreamBuilder<User?>(
-      stream: AuthService().authStateChanges,
+      stream: _authStream,
       builder: (context, snapshot) {
-        // Bağlantı bekleniyor
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const Scaffold(
             backgroundColor: Color(0xFFF5F6FA),
@@ -25,12 +31,10 @@ class AuthWrapper extends StatelessWidget {
           );
         }
 
-        // Kullanıcı giriş yaptıysa → MainPage
         if (snapshot.hasData && snapshot.data != null) {
           return const MainPage();
         }
 
-        // Giriş yapılmadıysa → LoginPage
         return const LoginPage();
       },
     );

@@ -50,7 +50,40 @@ class _RegisterPageState extends State<RegisterPage> {
         email: _emailCtrl.text,
         password: _passwordCtrl.text,
       );
-      // AuthWrapper otomatik yönlendirir
+
+      // Kayıt sonrası oturumu kapat → kullanıcı login ekranından giriş yapsın
+      await _auth.signOut();
+
+      if (!mounted) return;
+
+      // Başarı mesajı
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: const Row(
+            children: [
+              Icon(
+                Icons.check_circle_outline_rounded,
+                color: Colors.white,
+                size: 20,
+              ),
+              SizedBox(width: 10),
+              Text('Hesabın oluşturuldu! Giriş yapabilirsin.'),
+            ],
+          ),
+          backgroundColor: const Color(0xFFACCFA3),
+          behavior: SnackBarBehavior.floating,
+          duration: const Duration(seconds: 3),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+        ),
+      );
+
+      // Login sayfasına yönlendir
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (_) => const LoginPage()),
+      );
     } catch (e) {
       _showError(e.toString());
     } finally {
@@ -82,23 +115,19 @@ class _RegisterPageState extends State<RegisterPage> {
 
               // Logo
               Container(
-                width: 72,
-                height: 72,
+                width: 152,
+                height: 152,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFACCFA3),
+                  // color: const Color(0xFFACCFA3),
                   borderRadius: BorderRadius.circular(22),
                 ),
-                child: const Icon(
-                  Icons.savings_outlined,
-                  size: 36,
-                  color: Colors.white,
-                ),
+                child: Image.asset('assets/logo.png', height: 350),
               ),
               const SizedBox(height: 16),
-              const Text(
-                'Minans',
-                style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700),
-              ),
+              // const Text(
+              //   'Minans',
+              //   style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700),
+              // ),
               const SizedBox(height: 6),
               Text(
                 'Yeni hesap oluştur',

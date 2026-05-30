@@ -65,23 +65,19 @@ class _LoginPageState extends State<LoginPage> {
 
               // Logo
               Container(
-                width: 72,
-                height: 72,
+                width: 152,
+                height: 152,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFACCFA3),
+                  // color: const Color(0xFFACCFA3),
                   borderRadius: BorderRadius.circular(22),
                 ),
-                child: const Icon(
-                  Icons.savings_outlined,
-                  size: 36,
-                  color: Colors.white,
-                ),
+                child: Image.asset('assets/logo.png', height: 350),
               ),
               const SizedBox(height: 16),
-              const Text(
-                'Minans',
-                style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700),
-              ),
+              // const Text(
+              //   'Minans',
+              //   style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700),
+              // ),
               const SizedBox(height: 6),
               Text(
                 'Hesabına giriş yap',
