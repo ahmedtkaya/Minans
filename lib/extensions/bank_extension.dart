@@ -21,7 +21,7 @@ extension BankTypeExtension on BankType {
       case BankType.denizbank:
         return 'Denizbank';
       case BankType.finansbank:
-        return 'QNB Finansbank';
+        return 'QNB';
       case BankType.teb:
         return 'TEB';
       case BankType.sekerbank:

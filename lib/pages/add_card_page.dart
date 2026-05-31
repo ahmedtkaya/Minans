@@ -250,53 +250,97 @@ class _BankPicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        const SizedBox(height: 12),
-        Container(
-          width: 36,
-          height: 4,
-          decoration: BoxDecoration(
-            color: Colors.black12,
-            borderRadius: BorderRadius.circular(2),
+    return Container(
+      color: Colors.white,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const SizedBox(height: 12),
+          Container(
+            width: 36,
+            height: 4,
+            decoration: BoxDecoration(
+              color: Colors.black12,
+              borderRadius: BorderRadius.circular(2),
+            ),
           ),
-        ),
-        const SizedBox(height: 16),
-        const Text(
-          'Banka Seç',
-          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-        ),
-        const SizedBox(height: 8),
-        Flexible(
-          child: ListView(
-            shrinkWrap: true,
-            children: BankType.values.map((b) {
-              return ListTile(
-                leading: Container(
-                  width: 36,
-                  height: 36,
-                  decoration: BoxDecoration(
-                    color: b.color.withOpacity(0.1),
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(
-                    Icons.account_balance_outlined,
-                    size: 18,
-                    color: b.color,
-                  ),
-                ),
-                title: Text(b.label, style: const TextStyle(fontSize: 14)),
-                trailing: b == selected
-                    ? const Icon(Icons.check_rounded, color: Color(0xFFACCFA3))
-                    : null,
-                onTap: () => Navigator.pop(context, b),
-              );
-            }).toList(),
+          const SizedBox(height: 16),
+          const Text(
+            'Banka Seç',
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
           ),
-        ),
-        const SizedBox(height: 16),
-      ],
+          const SizedBox(height: 16),
+          Container(
+            color: Colors.white,
+            constraints: BoxConstraints(
+              maxHeight: MediaQuery.of(context).size.height * 0.5,
+            ),
+            child: GridView.count(
+              crossAxisCount: 4,
+              shrinkWrap: true,
+              mainAxisSpacing: 12,
+              crossAxisSpacing: 12,
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              physics: const BouncingScrollPhysics(),
+              childAspectRatio: 0.9,
+              children: BankType.values.map((b) {
+                final isSelected = b == selected;
+                return GestureDetector(
+                  onTap: () => Navigator.pop(context, b),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: isSelected ? b.color.withOpacity(0.15) : Colors.grey[100],
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: isSelected ? b.color : Colors.transparent,
+                        width: 2,
+                      ),
+                    ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Container(
+                          width: 40,
+                          height: 40,
+                          decoration: BoxDecoration(
+                            color: b.color.withOpacity(0.15),
+                            shape: BoxShape.circle,
+                          ),
+                          child: Icon(
+                            Icons.account_balance_outlined,
+                            size: 20,
+                            color: b.color,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          b.label,
+                          style: const TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w500,
+                          ),
+                          textAlign: TextAlign.center,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        if (isSelected) ...[
+                          const SizedBox(height: 4),
+                          const Icon(
+                            Icons.check_rounded,
+                            color: Color(0xFFACCFA3),
+                            size: 16,
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                );
+              }).toList(),
+            ),
+          ),
+          const SizedBox(height: 16),
+        ],
+      ),
     );
   }
 }

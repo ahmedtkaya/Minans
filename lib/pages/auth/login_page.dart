@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../services/auth_service.dart';
 import '../../widgets/auth/auth_text_field.dart';
+import '../main_page.dart';
 import 'register_page.dart';
 
 class LoginPage extends StatefulWidget {
@@ -33,7 +34,14 @@ class _LoginPageState extends State<LoginPage> {
 
     try {
       await _auth.login(email: _emailCtrl.text, password: _passwordCtrl.text);
-      // AuthWrapper otomatik yönlendirir
+
+      if (!mounted) return;
+
+      // Başarılı giriş — tüm stack'i temizleyip MainPage'e git
+      Navigator.of(context).pushAndRemoveUntil(
+        MaterialPageRoute(builder: (_) => const MainPage()),
+        (route) => false,
+      );
     } catch (e) {
       _showError(e.toString());
     } finally {
@@ -63,7 +71,6 @@ class _LoginPageState extends State<LoginPage> {
             children: [
               const SizedBox(height: 56),
 
-              // Logo
               Container(
                 width: 152,
                 height: 152,
@@ -73,11 +80,7 @@ class _LoginPageState extends State<LoginPage> {
                 ),
                 child: Image.asset('assets/logo.png', height: 350),
               ),
-              const SizedBox(height: 16),
-              // const Text(
-              //   'Minans',
-              //   style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700),
-              // ),
+
               const SizedBox(height: 6),
               Text(
                 'Hesabına giriş yap',
@@ -88,7 +91,6 @@ class _LoginPageState extends State<LoginPage> {
               ),
               const SizedBox(height: 40),
 
-              // Form
               AuthTextField(
                 label: 'E-posta',
                 hint: 'ornek@mail.com',
@@ -106,7 +108,6 @@ class _LoginPageState extends State<LoginPage> {
               ),
               const SizedBox(height: 24),
 
-              // Giriş butonu
               SizedBox(
                 width: double.infinity,
                 height: 50,
@@ -140,7 +141,6 @@ class _LoginPageState extends State<LoginPage> {
               ),
               const SizedBox(height: 20),
 
-              // Kayıt ol
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
