@@ -101,6 +101,7 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
                     CategoryField(
                       selectedCategory: selectedCategory,
                       onSelect: (cat) => setState(() => selectedCategory = cat),
+                      selectedType: selectedType,
                     ),
 
                     const SizedBox(height: 10),

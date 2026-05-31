@@ -8,5 +8,5 @@ enum Category {
   creditcard,
   savings,
   salary,
-  
+  bonus,
 }

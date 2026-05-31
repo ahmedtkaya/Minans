@@ -24,6 +24,8 @@ extension CategoryExtension on Category {
         return "Birikim";
       case Category.salary:
         return "Maaş";
+      case Category.bonus:
+        return "Prim";
     }
   }
 
@@ -47,6 +49,8 @@ extension CategoryExtension on Category {
         return Icons.savings;
       case Category.salary:
         return Icons.money;
+      case Category.bonus:
+        return Icons.money_sharp;
     }
   }
 }
