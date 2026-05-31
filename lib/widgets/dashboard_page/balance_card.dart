@@ -9,7 +9,7 @@ class BalanceCard extends StatelessWidget {
     final service = FirestoreService();
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 10),
       child: Container(
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(

@@ -12,7 +12,7 @@ class IncomeExpenseCards extends StatelessWidget {
     final service = FirestoreService();
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 5),
       child: StreamBuilder<Map<String, double>>(
         stream: service.getIncomeExpense(filter),
         builder: (context, snapshot) {

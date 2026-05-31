@@ -7,6 +7,7 @@ import '../widgets/dashboard_page/balance_card.dart';
 import '../widgets/dashboard_page/income_expense_cards.dart';
 import '../widgets/dashboard_page/expense_chart.dart';
 import '../widgets/dashboard_page/transaction_list.dart';
+import '../widgets/report_page/filter_row.dart';
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
@@ -28,11 +29,12 @@ class _DashboardPageState extends State<DashboardPage> {
 
             Expanded(
               child: SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const SizedBox(height: 8),
-                    TimeFilter(
+                    FilterRow(
                       selected: selectedFilter,
                       onChanged: (f) {
                         setState(() => selectedFilter = f);
