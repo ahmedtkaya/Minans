@@ -1,4 +1,4 @@
-package com.example.my_financial_v1
+package com.felsoft.minans
 
 import io.flutter.embedding.android.FlutterActivity
 

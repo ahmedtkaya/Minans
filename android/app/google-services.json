@@ -7,9 +7,9 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:966471104453:android:e8721a863fd84c40d23dac",
+        "mobilesdk_app_id": "1:966471104453:android:031849de981f0cfcd23dac",
         "android_client_info": {
-          "package_name": "com.example.my_financial_v1"
+          "package_name": "com.felsoft.minans"
         }
       },
       "oauth_client": [],
