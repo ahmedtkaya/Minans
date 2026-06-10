@@ -12,7 +12,7 @@ class TransactionList extends StatelessWidget {
     final service = FirestoreService();
 
     return Padding(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 16),
       child: Column(
         children: [
           // HEADER

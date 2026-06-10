@@ -6,6 +6,7 @@ import '../widgets/report_page/filter_row.dart';
 import '../widgets/report_page/trend_chart.dart';
 import '../widgets/report_page/top_categories.dart';
 import '../widgets/report_page/card_spending_widget.dart';
+import '../widgets/report_page/category_pie_chart.dart';
 
 class ReportPage extends StatefulWidget {
   const ReportPage({super.key});
@@ -41,6 +42,18 @@ class _ReportPageState extends State<ReportPage> {
                     const SizedBox(height: 20),
 
                     CardSpendingWidget(service: _service, filter: _filter),
+                    const SizedBox(height: 24),
+
+                    // Harcama dağılımı
+                    const Text(
+                      'Harcama Dağılımı',
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    CategoryPieChart(service: _service, filter: _filter),
                     const SizedBox(height: 24),
 
                     // Harcama trendi

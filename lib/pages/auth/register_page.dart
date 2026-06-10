@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../services/auth_service.dart';
 import '../../widgets/auth/auth_text_field.dart';
+import '../main_page.dart';
 import 'login_page.dart';
 
 class RegisterPage extends StatefulWidget {
@@ -51,38 +52,14 @@ class _RegisterPageState extends State<RegisterPage> {
         password: _passwordCtrl.text,
       );
 
-      // Kayıt sonrası oturumu kapat → kullanıcı login ekranından giriş yapsın
-      await _auth.signOut();
-
       if (!mounted) return;
 
-      // Başarı mesajı
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: const Row(
-            children: [
-              Icon(
-                Icons.check_circle_outline_rounded,
-                color: Colors.white,
-                size: 20,
-              ),
-              SizedBox(width: 10),
-              Text('Hesabın oluşturuldu! Giriş yapabilirsin.'),
-            ],
-          ),
-          backgroundColor: const Color(0xFFACCFA3),
-          behavior: SnackBarBehavior.floating,
-          duration: const Duration(seconds: 3),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-        ),
-      );
-
-      // Login sayfasına yönlendir
-      Navigator.pushReplacement(
+      // Kayıt, kullanıcıyı otomatik oturum açmış hale getirir →
+      // doğrudan anasayfaya geç, hoşgeldin mesajı göster
+      Navigator.pushAndRemoveUntil(
         context,
-        MaterialPageRoute(builder: (_) => const LoginPage()),
+        MaterialPageRoute(builder: (_) => const MainPage(showWelcome: true)),
+        (route) => false,
       );
     } catch (e) {
       _showError(e.toString());

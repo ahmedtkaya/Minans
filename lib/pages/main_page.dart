@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:my_financial_v1/pages/profile_page.dart';
+import '../widgets/common/top_banner.dart';
 import '../widgets/dashboard_page/bottom_navbar.dart';
 import 'dashboard_page.dart';
 import 'reports_page.dart';
 import 'savings_page.dart';
-import 'reports_page.dart';
-import 'profile_page.dart';
 
 class MainPage extends StatefulWidget {
-  const MainPage({super.key});
+  /// Kayıt sonrası açılışta üstte "Hoşgeldiniz" mesajı gösterir.
+  final bool showWelcome;
+
+  const MainPage({super.key, this.showWelcome = false});
 
   @override
   State<MainPage> createState() => _MainPageState();
@@ -16,6 +18,18 @@ class MainPage extends StatefulWidget {
 
 class _MainPageState extends State<MainPage> {
   int selectedIndex = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.showWelcome) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          TopBanner.show(context, "Minans'a Hoşgeldiniz 👋");
+        }
+      });
+    }
+  }
 
   final pages = [
     const DashboardPage(),

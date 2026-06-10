@@ -69,6 +69,10 @@ class GroqService {
     try {
       final data = await _fetchLast3Months();
 
+      // Hiç işlem yoksa (yeni hesap) API'ye gitme →
+      // boş liste UI'da "Henüz yeterli veri yok" olarak gösterilir
+      if ((data['transactionCount'] as int) == 0) return [];
+
       final prompt =
           '''
 Sen uzman bir kişisel finans analiz asistanısın.
