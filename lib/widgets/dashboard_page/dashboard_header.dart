@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../pages/add_transaction_page.dart';
+import '../../pages/notification_page.dart';
 
 class DashboardHeader extends StatelessWidget {
   /// Varsayılan davranış: AddTransactionPage'e gider.
@@ -36,7 +37,19 @@ class DashboardHeader extends StatelessWidget {
 
           const Spacer(),
 
-          const Icon(Icons.notifications_none),
+          GestureDetector(
+            onTap:
+                onAddTap ??
+                () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const NotificationsPage()),
+                ),
+            child: const Icon(
+              Icons.notifications_rounded,
+              color: Colors.black,
+              size: 20,
+            ),
+          ),
 
           const SizedBox(width: 12),
 
