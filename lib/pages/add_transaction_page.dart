@@ -7,11 +7,13 @@ import '../widgets/add_transactions_page/date_field.dart';
 import '../widgets/add_transactions_page/note_field.dart';
 import '../widgets/add_transactions_page/save_button.dart';
 import '../widgets/add_transactions_page/card_selector.dart';
+import '../widgets/add_transactions_page/recurring_payment_selector.dart';
 
 import '../models/enums/category_enum.dart';
 import '../services/firestore_service.dart';
 import '../models/transaction_model.dart';
 import '../models/card_model.dart';
+import '../models/recurring_payment_model.dart';
 
 class AddTransactionPage extends StatefulWidget {
   const AddTransactionPage({super.key});
@@ -26,17 +28,37 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
   DateTime selectedDate = DateTime.now();
   bool showSuccess = false;
   String? selectedCardId;
+  String? selectedRecurringId;
 
   final TextEditingController amountController = TextEditingController();
   final TextEditingController noteController = TextEditingController();
 
   final _service = FirestoreService();
   late final Stream<List<CardModel>> _cardsStream;
+  late final Stream<List<RecurringPaymentModel>> _recurringStream;
 
   @override
   void initState() {
     super.initState();
     _cardsStream = _service.getCards();
+    _recurringStream = _service.watchRecurringPayments();
+  }
+
+  void _applyRecurringPayment(RecurringPaymentModel payment) {
+    setState(() {
+      if (selectedRecurringId == payment.id) {
+        // tekrar dokununca seçimi kaldır
+        selectedRecurringId = null;
+        amountController.clear();
+        noteController.clear();
+        return;
+      }
+      selectedRecurringId = payment.id;
+      amountController.text = payment.amount.toStringAsFixed(2);
+      noteController.text = payment.title;
+      selectedCategory =
+          payment.type == 'income' ? Category.salary : Category.other;
+    });
   }
 
   @override
@@ -59,10 +81,34 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
                       onChanged: (val) => setState(() {
                         selectedType = val;
                         selectedCardId = null;
+                        selectedRecurringId = null;
                       }),
                     ),
 
                     const SizedBox(height: 20),
+
+                    // Sabit ödemeler — seçili tipe göre filtrelenir
+                    StreamBuilder<List<RecurringPaymentModel>>(
+                      stream: _recurringStream,
+                      builder: (context, snapshot) {
+                        final payments = (snapshot.data ?? [])
+                            .where((p) => p.type == selectedType)
+                            .toList();
+
+                        if (payments.isEmpty) return const SizedBox.shrink();
+
+                        return Column(
+                          children: [
+                            RecurringPaymentSelector(
+                              payments: payments,
+                              selectedPaymentId: selectedRecurringId,
+                              onSelect: _applyRecurringPayment,
+                            ),
+                            const SizedBox(height: 16),
+                          ],
+                        );
+                      },
+                    ),
 
                     AmountCard(controller: amountController),
 

@@ -4,6 +4,7 @@ import '../services/auth_service.dart';
 import '../models/user_model.dart';
 import 'auth/login_page.dart';
 import 'cards_page.dart';
+import 'recurring_payments_page.dart';
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
@@ -90,6 +91,16 @@ class ProfilePage extends StatelessWidget {
                     onTap: () => Navigator.push(
                       context,
                       MaterialPageRoute(builder: (_) => const CardsPage()),
+                    ),
+                  ),
+                  _MenuItem(
+                    icon: Icons.repeat_rounded,
+                    label: 'Sabit Ödemeler',
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const RecurringPaymentsPage(),
+                      ),
                     ),
                   ),
                 ],

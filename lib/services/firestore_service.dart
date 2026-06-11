@@ -5,6 +5,7 @@ import '../models/enums/time_filter_enum.dart';
 import '../models/transaction_model.dart';
 import '../models/goal_model.dart';
 import '../models/card_model.dart';
+import '../models/recurring_payment_model.dart';
 
 class FirestoreService {
   final FirebaseFirestore _db = FirebaseFirestore.instance;
@@ -14,6 +15,7 @@ class FirestoreService {
   static const String _goals = 'goals';
   static const String _assets = 'assets';
   static const String _cards = 'cards';
+  static const String _recurringPayments = 'recurring_payments';
 
   // ─── Kullanıcıya özel koleksiyon yolu ────────────────────────────────────
   // Tüm sorgular bu üzerinden gidiyor. UID değişirse otomatik doğru yolu bulur.
@@ -416,6 +418,40 @@ class FirestoreService {
       await _col(_cards).doc(id).delete();
     } catch (e) {
       throw Exception('Kart silinemedi: $e');
+    }
+  }
+
+  // ─── Sabit Ödemeler ───────────────────────────────────────────────────────
+
+  Future<void> addRecurringPayment(RecurringPaymentModel payment) async {
+    try {
+      final docRef = _col(_recurringPayments).doc();
+      await docRef.set({
+        ...payment.toMap(),
+        'id': docRef.id,
+        'createdAt': FieldValue.serverTimestamp(),
+      });
+    } catch (e) {
+      throw Exception('Sabit ödeme eklenemedi: $e');
+    }
+  }
+
+  Stream<List<RecurringPaymentModel>> watchRecurringPayments() {
+    return _col(_recurringPayments)
+        .orderBy('createdAt', descending: true)
+        .snapshots()
+        .map(
+          (s) => s.docs
+              .map((d) => RecurringPaymentModel.fromMap(d.id, d.data()))
+              .toList(),
+        );
+  }
+
+  Future<void> deleteRecurringPayment(String id) async {
+    try {
+      await _col(_recurringPayments).doc(id).delete();
+    } catch (e) {
+      throw Exception('Sabit ödeme silinemedi: $e');
     }
   }
 }
