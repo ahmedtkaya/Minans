@@ -80,18 +80,14 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
                             );
                           }
 
-                          if (!snapshot.hasData || snapshot.data!.isEmpty) {
-                            return const SizedBox(
-                              height: 50,
-                              child: Center(child: Text("Kayıtlı kart yok")),
-                            );
-                          }
-
                           return CardSelector(
-                            cards: snapshot.data!,
+                            cards: snapshot.data ?? [],
                             selectedCardId: selectedCardId,
                             onSelect: (card) =>
                                 setState(() => selectedCardId = card.id),
+                            onSelectCash: () => setState(
+                              () => selectedCardId = CardSelector.cashId,
+                            ),
                           );
                         },
                       ),
@@ -149,9 +145,9 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
       return;
     }
 
-    // ❗ expense için kart kontrolü
+    // ❗ expense için ödeme yöntemi kontrolü
     if (selectedType == "expense" && selectedCardId == null) {
-      _showMessage("Lütfen bir kart seçin", isError: true);
+      _showMessage("Lütfen kart veya nakit seçin", isError: true);
       return;
     }
 
@@ -163,7 +159,11 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
         category: selectedCategory.name,
         note: noteController.text.trim(),
         date: selectedDate,
-        cardId: selectedType == "expense" ? selectedCardId : null,
+        // nakit seçilirse cardId kaydedilmez; raporlar cardId'siz
+        // harcamaları zaten "Nakit" olarak gösteriyor
+        cardId: selectedType == "expense" && selectedCardId != CardSelector.cashId
+            ? selectedCardId
+            : null,
       );
 
       await _service.addTransaction(tx);

@@ -3,32 +3,37 @@ import '../../models/card_model.dart';
 import '../../extensions/bank_extension.dart';
 
 class CardSelector extends StatelessWidget {
+  static const String cashId = 'cash';
+
   final List<CardModel> cards;
   final String? selectedCardId;
   final Function(CardModel) onSelect;
+  final VoidCallback onSelectCash;
 
   const CardSelector({
     super.key,
     required this.cards,
     required this.selectedCardId,
     required this.onSelect,
+    required this.onSelectCash,
   });
 
   @override
   Widget build(BuildContext context) {
-    if (cards.isEmpty) {
-      return const SizedBox();
-    }
-
     return SizedBox(
       height: 90,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
 
         padding: const EdgeInsets.symmetric(horizontal: 16),
-        itemCount: cards.length,
+        itemCount: cards.length + 1,
         itemBuilder: (_, index) {
-          final card = cards[index];
+          // ilk eleman: nakit seçeneği
+          if (index == 0) {
+            return _buildCashTile();
+          }
+
+          final card = cards[index - 1];
 
           final isSelected = selectedCardId == card.id;
 
@@ -108,6 +113,69 @@ class CardSelector extends StatelessWidget {
             ),
           );
         },
+      ),
+    );
+  }
+
+  Widget _buildCashTile() {
+    final isSelected = selectedCardId == cashId;
+
+    return GestureDetector(
+      onTap: onSelectCash,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 150),
+        width: 170,
+        margin: const EdgeInsets.only(right: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        decoration: BoxDecoration(
+          color: const Color(0xFF888780),
+          borderRadius: BorderRadius.circular(18),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            // üst satır: icon + seçim
+            Row(
+              children: [
+                const Icon(
+                  Icons.money_rounded,
+                  color: Colors.white,
+                  size: 16,
+                ),
+                const Spacer(),
+                if (isSelected)
+                  const Icon(
+                    Icons.check_circle,
+                    color: Colors.white,
+                    size: 16,
+                  ),
+              ],
+            ),
+
+            // başlık
+            const Text(
+              'Nakit',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 14,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+
+            // alt satır
+            Text(
+              'NAKİT ÖDEME',
+              style: TextStyle(
+                color: Colors.white.withOpacity(0.7),
+                fontSize: 9,
+                letterSpacing: 0.8,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
