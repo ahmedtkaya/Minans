@@ -17,6 +17,45 @@ class GroqService {
   CollectionReference<Map<String, dynamic>> _col(String name) =>
       _db.collection('users').doc(_uid).collection(name);
 
+  /// Son üretilen analizin tutulduğu doküman.
+  DocumentReference<Map<String, dynamic>> get _insightsDoc =>
+      _col('ai_insights').doc('latest');
+
+  /// En son [analyzeExpenses] çağrısının sonucu önbellekten mi geldi?
+  /// UI'da "günlük limit" bilgilendirmesi için kullanılır.
+  bool lastResultFromCache = false;
+
+  String get _todayKey {
+    final n = DateTime.now();
+    return '${n.year}-'
+        '${n.month.toString().padLeft(2, '0')}-'
+        '${n.day.toString().padLeft(2, '0')}';
+  }
+
+  // ─────────────────────────────────────────────
+  // Günlük analiz önbelleği (kullanıcı başı günde 1)
+  // ─────────────────────────────────────────────
+
+  /// Bugün üretilmiş bir analiz varsa döner, yoksa null.
+  Future<List<AiInsight>?> _cachedTodayInsights() async {
+    final doc = await _insightsDoc.get();
+    final data = doc.data();
+    if (data == null || data['dateKey'] != _todayKey) return null;
+
+    final list = (data['insights'] as List<dynamic>? ?? []);
+    return list
+        .map((e) => AiInsight.fromMap(Map<String, dynamic>.from(e as Map)))
+        .toList();
+  }
+
+  Future<void> _saveInsights(List<AiInsight> insights) async {
+    await _insightsDoc.set({
+      'dateKey': _todayKey,
+      'generatedAt': FieldValue.serverTimestamp(),
+      'insights': insights.map((e) => e.toMap()).toList(),
+    });
+  }
+
   // ─────────────────────────────────────────────
   // Son 3 ay verisi
   // ─────────────────────────────────────────────
@@ -67,6 +106,15 @@ class GroqService {
 
   Future<List<AiInsight>> analyzeExpenses() async {
     try {
+      // Günlük limit: kullanıcı başına günde 1 analiz.
+      // Bugün üretilmiş bir analiz varsa API'ye gitme, Firestore'dan oku.
+      final cached = await _cachedTodayInsights();
+      if (cached != null) {
+        lastResultFromCache = true;
+        return cached;
+      }
+      lastResultFromCache = false;
+
       final data = await _fetchLast3Months();
 
       // Hiç işlem yoksa (yeni hesap) API'ye gitme →
@@ -201,7 +249,7 @@ ${jsonEncode(data)}
 
       final List<dynamic> parsed = jsonDecode(jsonStr);
 
-      return parsed.map((item) {
+      final insights = parsed.map((item) {
         final typeStr = item['type'] as String;
 
         final type = InsightType.values.firstWhere(
@@ -211,6 +259,11 @@ ${jsonEncode(data)}
 
         return AiInsight(type: type, title: item['title'], body: item['body']);
       }).toList();
+
+      // Başarılı analizi kaydet → aynı gün tekrar API'ye gidilmez.
+      await _saveInsights(insights);
+
+      return insights;
     } catch (e) {
       print(e);
       rethrow;

@@ -43,6 +43,22 @@ class _NotificationsPageState extends State<NotificationsPage> {
     }
   }
 
+  /// Yenile butonu: günlük limit nedeniyle sonuç önbellekten geldiyse
+  /// kullanıcıyı bilgilendirir (yeni API çağrısı yapılmaz).
+  Future<void> _refresh() async {
+    await _load();
+    if (!mounted) return;
+    if (_gemini.lastResultFromCache) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Günlük analiz hakkınızı kullandınız. Yeni analiz için yarın tekrar deneyin.',
+          ),
+        ),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -85,7 +101,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
                       color: Color(0xFFACCFA3),
                       size: 22,
                     ),
-              onPressed: _loading ? null : _load,
+              onPressed: _loading ? null : _refresh,
             ),
           ),
         ],

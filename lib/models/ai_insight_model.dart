@@ -11,6 +11,21 @@ class AiInsight {
     required this.body,
   });
 
+  Map<String, dynamic> toMap() => {
+    'type': type.name,
+    'title': title,
+    'body': body,
+  };
+
+  factory AiInsight.fromMap(Map<String, dynamic> map) => AiInsight(
+    type: InsightType.values.firstWhere(
+      (t) => t.name == map['type'],
+      orElse: () => InsightType.trend,
+    ),
+    title: map['title'] as String? ?? '',
+    body: map['body'] as String? ?? '',
+  );
+
   String get tag {
     switch (type) {
       case InsightType.warning:
