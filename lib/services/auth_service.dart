@@ -1,6 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import '../models/user_model.dart';
+import 'notification_service.dart';
 
 class AuthService {
   final FirebaseAuth _auth = FirebaseAuth.instance;
@@ -41,6 +42,8 @@ class AuthService {
 
       await credential.user!.updateDisplayName(user.fullName);
 
+      await NotificationService.login(credential.user!.uid);
+
       return user;
     } on FirebaseAuthException catch (e) {
       throw _authError(e.code);
@@ -67,6 +70,8 @@ class AuthService {
         throw 'Kullanıcı bilgisi bulunamadı.';
       }
 
+      await NotificationService.login(credential.user!.uid);
+
       return UserModel.fromMap(credential.user!.uid, doc.data()!);
     } on FirebaseAuthException catch (e) {
       throw _authError(e.code);
@@ -79,6 +84,7 @@ class AuthService {
 
   Future<void> signOut() async {
     try {
+      await NotificationService.logout();
       await _auth.signOut();
     } catch (e) {
       throw 'Çıkış yapılırken hata oluştu.';

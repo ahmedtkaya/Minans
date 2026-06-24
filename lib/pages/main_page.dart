@@ -1,5 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:my_financial_v1/pages/profile_page.dart';
+import '../models/transaction_model.dart';
+import '../services/firestore_service.dart';
+import '../services/notification_service.dart';
 import '../widgets/common/top_banner.dart';
 import '../widgets/dashboard_page/bottom_navbar.dart';
 import 'dashboard_page.dart';
@@ -19,6 +24,9 @@ class MainPage extends StatefulWidget {
 class _MainPageState extends State<MainPage> {
   int selectedIndex = 0;
 
+  // Transaction'ları dinleyip "harcama yok" akşam hatırlatmalarını senkronlar.
+  StreamSubscription<List<TransactionModel>>? _txSub;
+
   @override
   void initState() {
     super.initState();
@@ -29,6 +37,16 @@ class _MainPageState extends State<MainPage> {
         }
       });
     }
+
+    _txSub = FirestoreService().watchTransactions().listen(
+      (txs) => NotificationService.syncNoSpendReminders(txs),
+    );
+  }
+
+  @override
+  void dispose() {
+    _txSub?.cancel();
+    super.dispose();
   }
 
   final pages = [

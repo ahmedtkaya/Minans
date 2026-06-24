@@ -24,9 +24,10 @@ Plain Flutter + Firebase, no state-management library — pages use `StatefulWid
 - `lib/main.dart` → `AuthWrapper` (`lib/pages/auth/`) gates on FirebaseAuth state, then `MainPage` hosts the tabbed pages (Dashboard, Reports, Savings, Profile).
 - `lib/services/` — all backend access lives here, not in widgets:
   - `firestore_service.dart` — single service for all Firestore CRUD. **All user data is namespaced under `users/{uid}/{collection}`** via the `_col()` helper (collections: `transactions`, `goals`, `assets`, `cards`). Amounts are stored loosely-typed; use its `_parseAmount`-style defensive parsing when reading.
-  - `gemini_service.dart` — despite the filename, contains `GroqService`: calls the Groq chat API to generate AI insights from the last 3 months of transactions, persisting results to the `ai_insights` collection. The API key is hardcoded in this file.
+  - `gemini_service.dart` — despite the filename, contains `GroqService`: calls the Groq chat API to generate AI insights from the last 3 months of transactions, persisting results to the `ai_insights` collection. The API key is hardcoded in this file. **One analysis per user per day**: if today's insight already exists it is served from Firestore instead of hitting the API.
   - `market_price_service.dart` — fetches USD/EUR/gold→TRY rates from the free fawazahmed0 currency API (CDN primary, Cloudflare fallback, no key).
-  - `auth_service.dart` — FirebaseAuth wrapper.
+  - `notification_service.dart` — static `NotificationService` over two channels: **OneSignal** push (app-id hardcoded) for panel-scheduled campaigns, and **flutter_local_notifications** for a conditional "no spend today" reminder at 22:00. `init()` (called once in `main.dart`) boots OneSignal + the timezone DB + the local plugin; `login(uid)`/`logout()` bind the OneSignal subscription to the Firebase uid and are wired into `auth_service.dart`. `MainPage` subscribes to the transaction stream and calls `syncNoSpendReminders` reactively — it (re)schedules or cancels the next 7 days' 22:00 reminders depending on whether each day already has an expense.
+  - `auth_service.dart` — FirebaseAuth wrapper; also calls `NotificationService.login/logout` on sign-in/out.
 - `lib/models/` — data models with `toMap`/`fromMap` for Firestore; `lib/models/enums/` holds enums (bank, category, card type, asset type, time filter) whose UI labels/colors/icons live in `lib/extensions/`.
 - `lib/widgets/` — widgets are grouped in subfolders named after the page that uses them (e.g. `widgets/dashboard_page/`, `widgets/add_transactions_page/`). New page-specific widgets go in a matching folder.
 - Time filtering (today/week/month/year) is a recurring pattern: `TimeFilterType` enum + `_getStartDate` logic in `FirestoreService`.
@@ -36,3 +37,4 @@ Plain Flutter + Firebase, no state-management library — pages use `StatefulWid
 - UI strings, comments, and error messages are in Turkish — keep new ones consistent.
 - Service methods wrap Firestore errors in `throw Exception('… eklenemedi/silinemedi: $e')`-style messages.
 - Crashlytics captures fatal Flutter errors (set up in `main.dart`).
+- Local notifications require Android setup that's easy to miss: `POST_NOTIFICATIONS` + `RECEIVE_BOOT_COMPLETED` permissions and the flutter_local_notifications boot receivers in `AndroidManifest.xml`, plus core-library desugaring in `android/app/build.gradle.kts`.
