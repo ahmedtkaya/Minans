@@ -6,6 +6,7 @@ import '../widgets/asset_page/asset_list_tile.dart';
 import '../widgets/asset_page/asset_summary.dart';
 import '../widgets/dashboard_page/dashboard_header.dart';
 import 'add_asset_page.dart';
+import 'all_assets_page.dart';
 
 class AssetsScreen extends StatefulWidget {
   const AssetsScreen({super.key});
@@ -110,7 +111,12 @@ class _AssetsScreenState extends State<AssetsScreen> {
                                 ),
                                 if (assets.length > 4)
                                   GestureDetector(
-                                    onTap: () {},
+                                    onTap: () => Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (_) => const AllAssetsPage(),
+                                      ),
+                                    ),
                                     child: const Text(
                                       'Tümünü Gör',
                                       style: TextStyle(
