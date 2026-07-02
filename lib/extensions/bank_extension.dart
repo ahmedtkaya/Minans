@@ -75,4 +75,42 @@ extension BankTypeExtension on BankType {
         return const Color(0xFF888780);
     }
   }
+
+  /// Banka logosu asset yolu; logosu olmayan banka (Diğer) için null döner.
+  String? get logoAsset {
+    switch (this) {
+      case BankType.garantiBbva:
+        return 'assets/garanti.png';
+      case BankType.vakifbank:
+        return 'assets/vakif.png';
+      case BankType.halkbank:
+        return 'assets/halkbank.png';
+      case BankType.isbank:
+        return 'assets/isbank.png';
+      case BankType.yapikredi:
+        return 'assets/yapikredi.png';
+      case BankType.akbank:
+        return 'assets/akbank.png';
+      case BankType.ziraatbank:
+        return 'assets/ziraat.png';
+      case BankType.denizbank:
+        return 'assets/denizbank.png';
+      case BankType.finansbank:
+        return 'assets/qnb.png';
+      case BankType.teb:
+        return 'assets/teb.png';
+      case BankType.sekerbank:
+        return 'assets/sekerbank.png';
+      case BankType.ingbank:
+        return 'assets/ing.png';
+      case BankType.hsbc:
+        return 'assets/hsbc.png';
+      case BankType.kuveytturk:
+        return 'assets/kuveytturk.png';
+      case BankType.albaraka:
+        return 'assets/albarakaturk.png';
+      case BankType.other:
+        return null;
+    }
+  }
 }

@@ -302,15 +302,31 @@ class _BankPicker extends StatelessWidget {
                         Container(
                           width: 40,
                           height: 40,
+                          padding: b.logoAsset != null
+                              ? const EdgeInsets.all(6)
+                              : null,
                           decoration: BoxDecoration(
-                            color: b.color.withOpacity(0.15),
+                            color: b.logoAsset != null
+                                ? Colors.white
+                                : b.color.withOpacity(0.15),
                             shape: BoxShape.circle,
                           ),
-                          child: Icon(
-                            Icons.account_balance_outlined,
-                            size: 20,
-                            color: b.color,
-                          ),
+                          child: b.logoAsset != null
+                              ? Image.asset(
+                                  b.logoAsset!,
+                                  fit: BoxFit.contain,
+                                  cacheWidth: 112,
+                                  errorBuilder: (_, _, _) => Icon(
+                                    Icons.account_balance_outlined,
+                                    size: 20,
+                                    color: b.color,
+                                  ),
+                                )
+                              : Icon(
+                                  Icons.account_balance_outlined,
+                                  size: 20,
+                                  color: b.color,
+                                ),
                         ),
                         const SizedBox(height: 8),
                         Text(
