@@ -127,14 +127,35 @@ class _MiniCard extends StatelessWidget {
                     color: Colors.white,
                   ),
                 )
-              : Container(
-                  width: 24,
-                  height: 18,
-                  decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.3),
-                    borderRadius: BorderRadius.circular(3),
-                  ),
-                ),
+              : bank!.logoAsset != null
+                  // Banka logosu; logosu olmayan banka için çip görünümü
+                  ? Container(
+                      width: 28,
+                      height: 28,
+                      padding: const EdgeInsets.all(4),
+                      decoration: const BoxDecoration(
+                        color: Colors.white,
+                        shape: BoxShape.circle,
+                      ),
+                      child: Image.asset(
+                        bank.logoAsset!,
+                        fit: BoxFit.contain,
+                        cacheWidth: 112,
+                        errorBuilder: (_, _, _) => Icon(
+                          Icons.account_balance_outlined,
+                          size: 14,
+                          color: bank.color,
+                        ),
+                      ),
+                    )
+                  : Container(
+                      width: 24,
+                      height: 18,
+                      decoration: BoxDecoration(
+                        color: Colors.white.withOpacity(0.3),
+                        borderRadius: BorderRadius.circular(3),
+                      ),
+                    ),
           const Spacer(),
           Text(
             isCash ? 'Nakit' : '**** ${cardModel!.lastFourDigits}',

@@ -140,15 +140,35 @@ class _CardTile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Çip
-                Container(
-                  width: 30,
-                  height: 22,
-                  decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.3),
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                ),
+                // Banka logosu; logosu olmayan banka için çip görünümü
+                bank.logoAsset != null
+                    ? Container(
+                        width: 36,
+                        height: 36,
+                        padding: const EdgeInsets.all(5),
+                        decoration: const BoxDecoration(
+                          color: Colors.white,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Image.asset(
+                          bank.logoAsset!,
+                          fit: BoxFit.contain,
+                          cacheWidth: 112,
+                          errorBuilder: (_, _, _) => Icon(
+                            Icons.account_balance_outlined,
+                            size: 18,
+                            color: bank.color,
+                          ),
+                        ),
+                      )
+                    : Container(
+                        width: 30,
+                        height: 22,
+                        decoration: BoxDecoration(
+                          color: Colors.white.withOpacity(0.3),
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                      ),
                 const SizedBox(height: 14),
                 Text(
                   '**** **** **** ${card.lastFourDigits}',

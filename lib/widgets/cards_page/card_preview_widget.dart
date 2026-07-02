@@ -30,15 +30,35 @@ class CardPreviewWidget extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Çip
-          Container(
-            width: 36,
-            height: 28,
-            decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.3),
-              borderRadius: BorderRadius.circular(5),
-            ),
-          ),
+          // Banka logosu; logosu olmayan banka için çip görünümü
+          bank.logoAsset != null
+              ? Container(
+                  width: 40,
+                  height: 40,
+                  padding: const EdgeInsets.all(6),
+                  decoration: const BoxDecoration(
+                    color: Colors.white,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Image.asset(
+                    bank.logoAsset!,
+                    fit: BoxFit.contain,
+                    cacheWidth: 112,
+                    errorBuilder: (_, _, _) => Icon(
+                      Icons.account_balance_outlined,
+                      size: 20,
+                      color: bank.color,
+                    ),
+                  ),
+                )
+              : Container(
+                  width: 36,
+                  height: 28,
+                  decoration: BoxDecoration(
+                    color: Colors.white.withOpacity(0.3),
+                    borderRadius: BorderRadius.circular(5),
+                  ),
+                ),
           const SizedBox(height: 20),
 
           // Kart numarası

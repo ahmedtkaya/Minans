@@ -29,8 +29,11 @@ class _RecurringPaymentsPageState extends State<RecurringPaymentsPage> {
           ),
         ),
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new_rounded,
-              size: 18, color: Colors.black87),
+          icon: const Icon(
+            Icons.arrow_back_ios_new_rounded,
+            size: 18,
+            color: Colors.black87,
+          ),
           onPressed: () => Navigator.pop(context),
         ),
       ),
@@ -102,8 +105,10 @@ class _RecurringPaymentsPageState extends State<RecurringPaymentsPage> {
                   : const Color(0xFFE24B4A);
 
               return Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 14,
+                ),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(16),
@@ -197,8 +202,7 @@ class _RecurringPaymentsPageState extends State<RecurringPaymentsPage> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('İptal',
-                style: TextStyle(color: Colors.black54)),
+            child: const Text('İptal', style: TextStyle(color: Colors.black54)),
           ),
           TextButton(
             onPressed: () async {
@@ -208,20 +212,27 @@ class _RecurringPaymentsPageState extends State<RecurringPaymentsPage> {
               } catch (e) {
                 if (mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Silme sırasında hata oluştu')),
+                    const SnackBar(
+                      content: Text('Silme sırasında hata oluştu'),
+                    ),
                   );
                 }
               }
             },
-            child: const Text('Sil',
-                style: TextStyle(
-                    color: Color(0xFFE24B4A), fontWeight: FontWeight.w600)),
+            child: const Text(
+              'Sil',
+              style: TextStyle(
+                color: Color(0xFFE24B4A),
+                fontWeight: FontWeight.w600,
+              ),
+            ),
           ),
         ],
       ),
     );
   }
 
+  //Sabit Ödeme Ekleme Modalı
   void _showAddSheet(BuildContext context) {
     final titleController = TextEditingController();
     final amountController = TextEditingController();
@@ -249,8 +260,7 @@ class _RecurringPaymentsPageState extends State<RecurringPaymentsPage> {
                 const Center(
                   child: Text(
                     'Sabit Ödeme Ekle',
-                    style:
-                        TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
                   ),
                 ),
                 const SizedBox(height: 20),
@@ -283,8 +293,9 @@ class _RecurringPaymentsPageState extends State<RecurringPaymentsPage> {
                 _sheetField(
                   controller: amountController,
                   hint: 'Tutar (₺)',
-                  keyboardType:
-                      const TextInputType.numberWithOptions(decimal: true),
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
                 ),
                 const SizedBox(height: 20),
 
@@ -330,7 +341,9 @@ class _RecurringPaymentsPageState extends State<RecurringPaymentsPage> {
                       } catch (e) {
                         if (sheetContext.mounted) {
                           _showError(
-                              sheetContext, 'Kayıt sırasında hata oluştu');
+                            sheetContext,
+                            'Kayıt sırasında hata oluştu',
+                          );
                         }
                       }
                     },
@@ -414,8 +427,10 @@ class _RecurringPaymentsPageState extends State<RecurringPaymentsPage> {
         ),
         filled: true,
         fillColor: Colors.white,
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 14,
+        ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
           borderSide: BorderSide.none,

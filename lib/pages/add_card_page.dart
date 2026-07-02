@@ -227,6 +227,14 @@ class _AddCardPageState extends State<AddCardPage> {
               ),
             ),
             const SizedBox(height: 24),
+            const Text(
+              " - Yalnızca hatırlatmak amacıyla kartınızın son dört hanesini giriniz.",
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w500,
+                color: Colors.grey,
+              ),
+            ),
           ],
         ),
       ),
@@ -289,7 +297,9 @@ class _BankPicker extends StatelessWidget {
                   onTap: () => Navigator.pop(context, b),
                   child: Container(
                     decoration: BoxDecoration(
-                      color: isSelected ? b.color.withOpacity(0.15) : Colors.grey[100],
+                      color: isSelected
+                          ? b.color.withOpacity(0.15)
+                          : Colors.grey[100],
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
                         color: isSelected ? b.color : Colors.transparent,
