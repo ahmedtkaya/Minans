@@ -4,6 +4,7 @@ import '../../models/enums/time_filter_enum.dart';
 import '../../models/enums/bank_enum.dart';
 import '../../extensions/bank_extension.dart';
 import '../../services/firestore_service.dart';
+import '../../theme/app_colors.dart';
 
 class CardSpendingWidget extends StatelessWidget {
   final FirestoreService service;
@@ -48,7 +49,7 @@ class CardSpendingWidget extends StatelessWidget {
                     'Henüz harcama yok.',
                     style: TextStyle(
                       fontSize: 13,
-                      color: Colors.black.withOpacity(0.4),
+                      color: context.colors.textSecondary,
                     ),
                   ),
                 ),

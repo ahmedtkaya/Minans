@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../theme/app_colors.dart';
 
 class TotalSummaryCard extends StatelessWidget {
   final double quantity;
@@ -22,7 +23,7 @@ class TotalSummaryCard extends StatelessWidget {
       margin: const EdgeInsets.symmetric(horizontal: 16),
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.colors.surface,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
           color: Theme.of(context).colorScheme.outline.withOpacity(0.12),
@@ -80,7 +81,7 @@ class TotalSummaryCard extends StatelessWidget {
                   fontWeight: FontWeight.w700,
                   color: isEmpty
                       ? Theme.of(context).colorScheme.onSurface.withOpacity(0.3)
-                      : const Color(0xFFACCFA3),
+                      : AppColors.accent,
                 ),
               ),
             ],

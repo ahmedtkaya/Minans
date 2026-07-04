@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../models/enums/asset_type_enum.dart';
 import '../../extensions/asset_type_extension.dart';
+import '../../theme/app_colors.dart';
 
 class AssetTypeToggle extends StatelessWidget {
   final AssetType selected;
@@ -29,7 +30,7 @@ class AssetTypeToggle extends StatelessWidget {
           return Container(
             padding: EdgeInsets.all(padding),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.colors.surface,
               borderRadius: BorderRadius.circular(22),
             ),
             child: Stack(
@@ -44,7 +45,7 @@ class AssetTypeToggle extends StatelessWidget {
                   width: indicatorWidth,
                   child: Container(
                     decoration: BoxDecoration(
-                      color: const Color(0xFFACCFA3),
+                      color: AppColors.accent,
                       borderRadius: BorderRadius.circular(18),
                     ),
                   ),
@@ -68,7 +69,7 @@ class AssetTypeToggle extends StatelessWidget {
                                 size: 18,
                                 color: isSelected
                                     ? Colors.white
-                                    : Colors.black54,
+                                    : context.colors.textSecondary,
                               ),
                               const SizedBox(width: 8),
                               AnimatedDefaultTextStyle(
@@ -76,7 +77,7 @@ class AssetTypeToggle extends StatelessWidget {
                                 style: TextStyle(
                                   color: isSelected
                                       ? Colors.white
-                                      : Colors.black54,
+                                      : context.colors.textSecondary,
                                   fontWeight: FontWeight.w600,
                                   fontSize: 14,
                                 ),

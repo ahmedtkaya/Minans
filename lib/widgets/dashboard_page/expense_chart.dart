@@ -3,6 +3,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:my_financial_v1/extensions/category_extension.dart';
 import '../../services/firestore_service.dart';
 import '../../models/enums/time_filter_enum.dart';
+import '../../theme/app_colors.dart';
 
 class ExpenseChart extends StatelessWidget {
   final TimeFilterType filter;
@@ -18,7 +19,7 @@ class ExpenseChart extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.colors.surface,
           borderRadius: BorderRadius.circular(20),
         ),
         child: StreamBuilder<Map<String, double>>(

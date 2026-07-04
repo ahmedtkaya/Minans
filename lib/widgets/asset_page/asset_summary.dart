@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../models/asset_model.dart';
 import '../../services/market_price_service.dart';
+import '../../theme/app_colors.dart';
 
 class AssetSummaryRow extends StatefulWidget {
   final List<AssetModel> assets;
@@ -208,7 +209,7 @@ class _SpotCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.colors.surface,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
           color: Theme.of(context).colorScheme.outline.withOpacity(0.12),
@@ -266,14 +267,12 @@ class _HoldingCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final hasPrice = value != null && profit != null;
     final isPos = hasPrice && profit! >= 0;
-    final profitColor = isPos
-        ? const Color(0xFF1D9E75)
-        : const Color(0xFFE24B4A);
+    final profitColor = isPos ? const Color(0xFF1D9E75) : AppColors.danger;
 
     return Container(
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.colors.surface,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
           color: Theme.of(context).colorScheme.outline.withOpacity(0.12),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../theme/app_colors.dart';
 
 class AuthTextField extends StatefulWidget {
   final String label;
@@ -31,14 +32,14 @@ class _AuthTextFieldState extends State<AuthTextField> {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.colors.surface,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: Colors.black.withOpacity(0.08), width: 0.5),
+        border: Border.all(color: context.colors.cardBorder, width: 0.5),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
       child: Row(
         children: [
-          Icon(widget.icon, size: 20, color: Colors.black38),
+          Icon(widget.icon, size: 20, color: context.colors.textTertiary),
           const SizedBox(width: 10),
           Expanded(
             child: Column(
@@ -49,7 +50,7 @@ class _AuthTextFieldState extends State<AuthTextField> {
                   widget.label,
                   style: TextStyle(
                     fontSize: 11,
-                    color: Colors.black.withOpacity(0.45),
+                    color: context.colors.textSecondary,
                   ),
                 ),
                 TextField(
@@ -61,7 +62,7 @@ class _AuthTextFieldState extends State<AuthTextField> {
                   decoration: InputDecoration(
                     hintText: widget.hint,
                     hintStyle: TextStyle(
-                      color: Colors.black.withOpacity(0.3),
+                      color: context.colors.textTertiary,
                       fontSize: 14,
                     ),
                     border: InputBorder.none,
@@ -80,7 +81,7 @@ class _AuthTextFieldState extends State<AuthTextField> {
                     ? Icons.visibility_off_outlined
                     : Icons.visibility_outlined,
                 size: 18,
-                color: Colors.black38,
+                color: context.colors.textTertiary,
               ),
             ),
         ],

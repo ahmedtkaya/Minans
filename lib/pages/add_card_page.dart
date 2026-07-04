@@ -5,6 +5,7 @@ import '../models/enums/bank_enum.dart';
 import '../models/enums/card_type_enum.dart';
 import '../extensions/bank_extension.dart';
 import '../services/firestore_service.dart';
+import '../theme/app_colors.dart';
 import '../widgets/cards_page/card_preview_widget.dart';
 
 class AddCardPage extends StatefulWidget {
@@ -66,7 +67,7 @@ class _AddCardPageState extends State<AddCardPage> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(msg),
-        backgroundColor: const Color(0xFFE24B4A),
+        backgroundColor: AppColors.danger,
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
@@ -87,10 +88,9 @@ class _AddCardPageState extends State<AddCardPage> {
   @override
   Widget build(BuildContext context) {
     final isCredit = _cardType == CardType.credit;
-    final accent = isCredit ? const Color(0xFF4A3FD4) : const Color(0xFFACCFA3);
+    final accent = isCredit ? const Color(0xFF4A3FD4) : AppColors.accent;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F6FA),
       appBar: AppBar(),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -117,7 +117,7 @@ class _AddCardPageState extends State<AddCardPage> {
                     label: 'Banka Kartı',
                     icon: Icons.account_balance_wallet_outlined,
                     isSelected: _cardType == CardType.debit,
-                    color: const Color(0xFFACCFA3),
+                    color: AppColors.accent,
                     onTap: () => setState(() => _cardType = CardType.debit),
                   ),
                 ),
@@ -181,10 +181,10 @@ class _AddCardPageState extends State<AddCardPage> {
                           ),
                         ),
                         const SizedBox(width: 4),
-                        const Icon(
+                        Icon(
                           Icons.chevron_right_rounded,
                           size: 18,
-                          color: Colors.black38,
+                          color: context.colors.textTertiary,
                         ),
                       ],
                     ),
@@ -227,12 +227,12 @@ class _AddCardPageState extends State<AddCardPage> {
               ),
             ),
             const SizedBox(height: 24),
-            const Text(
+            Text(
               " - Yalnızca hatırlatmak amacıyla kartınızın son dört hanesini giriniz.",
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w500,
-                color: Colors.grey,
+                color: context.colors.textSecondary,
               ),
             ),
           ],
@@ -241,12 +241,12 @@ class _AddCardPageState extends State<AddCardPage> {
     );
   }
 
-  Widget _divider() => const Divider(
+  Widget _divider() => Divider(
     height: 0,
     thickness: 0.5,
     indent: 52,
     endIndent: 0,
-    color: Color(0x1A000000),
+    color: context.colors.cardBorder,
   );
 }
 
@@ -259,7 +259,7 @@ class _BankPicker extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: Colors.white,
+      color: context.colors.surface,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -268,7 +268,7 @@ class _BankPicker extends StatelessWidget {
             width: 36,
             height: 4,
             decoration: BoxDecoration(
-              color: Colors.black12,
+              color: context.colors.cardBorder,
               borderRadius: BorderRadius.circular(2),
             ),
           ),
@@ -279,7 +279,7 @@ class _BankPicker extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           Container(
-            color: Colors.white,
+            color: context.colors.surface,
             constraints: BoxConstraints(
               maxHeight: MediaQuery.of(context).size.height * 0.5,
             ),
@@ -299,7 +299,7 @@ class _BankPicker extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: isSelected
                           ? b.color.withOpacity(0.15)
-                          : Colors.grey[100],
+                          : context.colors.surfaceVariant,
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
                         color: isSelected ? b.color : Colors.transparent,
@@ -353,7 +353,7 @@ class _BankPicker extends StatelessWidget {
                           const SizedBox(height: 4),
                           const Icon(
                             Icons.check_rounded,
-                            color: Color(0xFFACCFA3),
+                            color: AppColors.accent,
                             size: 16,
                           ),
                         ],
@@ -383,7 +383,7 @@ class _SectionLabel extends StatelessWidget {
     style: TextStyle(
       fontSize: 12,
       fontWeight: FontWeight.w500,
-      color: Colors.black.withOpacity(0.45),
+      color: context.colors.textSecondary,
       letterSpacing: 0.3,
     ),
   );
@@ -396,9 +396,9 @@ class _FormCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     decoration: BoxDecoration(
-      color: Colors.white,
+      color: context.colors.surface,
       borderRadius: BorderRadius.circular(16),
-      border: Border.all(color: Colors.black.withOpacity(0.06), width: 0.5),
+      border: Border.all(color: context.colors.cardBorder, width: 0.5),
     ),
     child: Column(children: children),
   );
@@ -420,11 +420,11 @@ class _FormField extends StatelessWidget {
     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
     child: Row(
       children: [
-        Icon(icon, size: 20, color: Colors.black38),
+        Icon(icon, size: 20, color: context.colors.textTertiary),
         const SizedBox(width: 12),
         Text(
           label,
-          style: TextStyle(fontSize: 13, color: Colors.black.withOpacity(0.45)),
+          style: TextStyle(fontSize: 13, color: context.colors.textSecondary),
         ),
         const Spacer(),
         SizedBox(width: 120, child: child), // ← sabit genişlik
@@ -454,10 +454,10 @@ class _TypeChip extends StatelessWidget {
       duration: const Duration(milliseconds: 180),
       padding: const EdgeInsets.symmetric(vertical: 12),
       decoration: BoxDecoration(
-        color: isSelected ? color : Colors.white,
+        color: isSelected ? color : context.colors.surface,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
-          color: isSelected ? color : Colors.black.withOpacity(0.08),
+          color: isSelected ? color : context.colors.cardBorder,
           width: 0.5,
         ),
       ),
@@ -467,7 +467,7 @@ class _TypeChip extends StatelessWidget {
           Icon(
             icon,
             size: 20,
-            color: isSelected ? Colors.white : Colors.black45,
+            color: isSelected ? Colors.white : context.colors.textSecondary,
           ),
           const SizedBox(height: 4),
           Text(
@@ -475,7 +475,7 @@ class _TypeChip extends StatelessWidget {
             style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w500,
-              color: isSelected ? Colors.white : Colors.black45,
+              color: isSelected ? Colors.white : context.colors.textSecondary,
             ),
           ),
         ],

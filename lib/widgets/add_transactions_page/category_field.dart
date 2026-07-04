@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../models/enums/category_enum.dart';
 import '../../extensions/category_extension.dart';
+import '../../theme/app_colors.dart';
 
 class CategoryField extends StatelessWidget {
   final Category selectedCategory;
@@ -46,17 +47,17 @@ class CategoryField extends StatelessWidget {
               width: 110,
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: context.colors.surface,
                 borderRadius: BorderRadius.circular(26),
                 border: Border.all(
                   color: isSelected
-                      ? const Color(0xFFACCFA3)
-                      : Colors.grey.shade200,
+                      ? AppColors.accent
+                      : context.colors.cardBorder,
                   width: isSelected ? 2 : 1,
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.03),
+                    color: context.colors.shadow,
                     blurRadius: 12,
                     offset: const Offset(0, 4),
                   ),
@@ -88,7 +89,7 @@ class CategoryField extends StatelessWidget {
                       fontWeight: isSelected
                           ? FontWeight.w700
                           : FontWeight.w500,
-                      color: Colors.black.withOpacity(0.78),
+                      color: context.colors.textPrimary,
                     ),
                   ),
                 ],

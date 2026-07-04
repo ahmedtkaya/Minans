@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../theme/app_colors.dart';
 
 /// Seçilen tarih aralığını bildirir. `start`/`end` null ise sınır yok demektir.
 typedef DateRangeChanged = void Function(DateTime? start, DateTime? end);
@@ -95,7 +96,7 @@ class _DateRangeDropdownState extends State<DateRangeDropdown> {
     return PopupMenuButton<_RangePreset>(
       onSelected: _onSelected,
       offset: const Offset(0, 44),
-      color: Colors.white,
+      color: context.colors.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(14),
       ),
@@ -113,7 +114,7 @@ class _DateRangeDropdownState extends State<DateRangeDropdown> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.colors.surface,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
             color: Theme.of(context).colorScheme.outline.withOpacity(0.15),
@@ -140,7 +141,7 @@ class _DateRangeDropdownState extends State<DateRangeDropdown> {
             Icon(
               Icons.keyboard_arrow_down_rounded,
               size: 20,
-              color: Colors.black.withOpacity(0.45),
+              color: context.colors.textSecondary,
             ),
           ],
         ),

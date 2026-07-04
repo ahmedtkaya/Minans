@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../models/recurring_payment_model.dart';
+import '../../theme/app_colors.dart';
 
 class RecurringPaymentSelector extends StatelessWidget {
   final List<RecurringPaymentModel> payments;
@@ -20,14 +21,14 @@ class RecurringPaymentSelector extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Text(
             'Sabit Ödemeler',
             style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w600,
-              color: Colors.black87,
+              color: context.colors.textPrimary,
             ),
           ),
         ),
@@ -44,7 +45,7 @@ class RecurringPaymentSelector extends StatelessWidget {
               final isIncome = payment.type == 'income';
               final color = isIncome
                   ? const Color(0xFF4CAF50)
-                  : const Color(0xFFE24B4A);
+                  : AppColors.danger;
 
               return GestureDetector(
                 onTap: () => onSelect(payment),
@@ -56,12 +57,12 @@ class RecurringPaymentSelector extends StatelessWidget {
                     vertical: 10,
                   ),
                   decoration: BoxDecoration(
-                    color: isSelected ? color : Colors.white,
+                    color: isSelected ? color : context.colors.surface,
                     borderRadius: BorderRadius.circular(14),
                     border: Border.all(
                       color: isSelected
                           ? color
-                          : Colors.black.withOpacity(0.08),
+                          : context.colors.cardBorder,
                       width: 0.5,
                     ),
                   ),
@@ -78,7 +79,9 @@ class RecurringPaymentSelector extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
-                          color: isSelected ? Colors.white : Colors.black87,
+                          color: isSelected
+                              ? Colors.white
+                              : context.colors.textPrimary,
                         ),
                       ),
                       const SizedBox(width: 6),

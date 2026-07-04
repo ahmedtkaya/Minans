@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../models/ai_insight_model.dart';
 import '../../services/gemini_service.dart';
+import '../../theme/app_colors.dart';
 import 'insight_card.dart';
 
 class ExpenseAnalysisSheet extends StatefulWidget {
@@ -82,9 +83,9 @@ class _ExpenseAnalysisSheetState extends State<ExpenseAnalysisSheet> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
-        color: Color(0xFFF5F6FA),
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      decoration: BoxDecoration(
+        color: context.colors.surface,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
       ),
       child: Column(
         children: [
@@ -95,7 +96,7 @@ class _ExpenseAnalysisSheetState extends State<ExpenseAnalysisSheet> {
             width: 40,
             height: 4,
             decoration: BoxDecoration(
-              color: Colors.black.withOpacity(0.15),
+              color: context.colors.cardBorder,
               borderRadius: BorderRadius.circular(2),
             ),
           ),
@@ -106,14 +107,14 @@ class _ExpenseAnalysisSheetState extends State<ExpenseAnalysisSheet> {
             child: Row(
               children: [
                 const SizedBox(width: 48), // sağdaki butonla simetri
-                const Expanded(
+                Expanded(
                   child: Text(
                     'Harcama Analizi',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 17,
                       fontWeight: FontWeight.w600,
-                      color: Colors.black87,
+                      color: context.colors.textPrimary,
                     ),
                   ),
                 ),
@@ -124,12 +125,12 @@ class _ExpenseAnalysisSheetState extends State<ExpenseAnalysisSheet> {
                           height: 18,
                           child: CircularProgressIndicator(
                             strokeWidth: 2,
-                            color: Color(0xFFACCFA3),
+                            color: AppColors.accent,
                           ),
                         )
                       : const Icon(
                           Icons.refresh_rounded,
-                          color: Color(0xFFACCFA3),
+                          color: AppColors.accent,
                           size: 22,
                         ),
                   onPressed: _loading ? null : _refresh,
@@ -151,7 +152,7 @@ class _ExpenseAnalysisSheetState extends State<ExpenseAnalysisSheet> {
           mainAxisSize: MainAxisSize.min,
           children: [
             const CircularProgressIndicator(
-              color: Color(0xFFACCFA3),
+              color: AppColors.accent,
               strokeWidth: 2,
             ),
             const SizedBox(height: 16),
@@ -159,7 +160,7 @@ class _ExpenseAnalysisSheetState extends State<ExpenseAnalysisSheet> {
               'Harcamalarınız analiz ediliyor...',
               style: TextStyle(
                 fontSize: 13,
-                color: Colors.black.withOpacity(0.45),
+                color: context.colors.textSecondary,
               ),
             ),
           ],
@@ -177,7 +178,7 @@ class _ExpenseAnalysisSheetState extends State<ExpenseAnalysisSheet> {
               Icon(
                 Icons.wifi_off_rounded,
                 size: 40,
-                color: Colors.black.withOpacity(0.2),
+                color: context.colors.textTertiary,
               ),
               const SizedBox(height: 12),
               Text(
@@ -185,7 +186,7 @@ class _ExpenseAnalysisSheetState extends State<ExpenseAnalysisSheet> {
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w500,
-                  color: Colors.black.withOpacity(0.6),
+                  color: context.colors.textSecondary,
                 ),
               ),
               const SizedBox(height: 8),
@@ -193,7 +194,7 @@ class _ExpenseAnalysisSheetState extends State<ExpenseAnalysisSheet> {
                 onPressed: _load,
                 child: const Text(
                   'Tekrar Dene',
-                  style: TextStyle(color: Color(0xFFACCFA3)),
+                  style: TextStyle(color: AppColors.accent),
                 ),
               ),
             ],
@@ -206,7 +207,7 @@ class _ExpenseAnalysisSheetState extends State<ExpenseAnalysisSheet> {
       return _centeredState(
         Text(
           'Henüz yeterli veri yok.',
-          style: TextStyle(fontSize: 13, color: Colors.black.withOpacity(0.4)),
+          style: TextStyle(fontSize: 13, color: context.colors.textSecondary),
         ),
       );
     }
@@ -222,7 +223,7 @@ class _ExpenseAnalysisSheetState extends State<ExpenseAnalysisSheet> {
             'Son 3 ay · Minans AI analizi',
             style: TextStyle(
               fontSize: 12,
-              color: Colors.black.withOpacity(0.4),
+              color: context.colors.textSecondary,
             ),
           ),
         ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../models/enums/time_filter_enum.dart';
+import '../../theme/app_colors.dart';
 
 class TimeFilter extends StatelessWidget {
   final TimeFilterType selected;
@@ -31,12 +32,10 @@ class TimeFilter extends StatelessWidget {
               margin: const EdgeInsets.only(right: 6),
               padding: const EdgeInsets.symmetric(vertical: 9),
               decoration: BoxDecoration(
-                color: isActive ? const Color(0xFFACCFA3) : Colors.white,
+                color: isActive ? AppColors.accent : context.colors.surface,
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(
-                  color: isActive
-                      ? const Color(0xFFACCFA3)
-                      : Colors.transparent,
+                  color: isActive ? AppColors.accent : Colors.transparent,
                   width: 0.5,
                 ),
               ),
@@ -46,7 +45,9 @@ class TimeFilter extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w500,
-                  color: isActive ? Colors.white : Colors.black54,
+                  color: isActive
+                      ? Colors.white
+                      : context.colors.textSecondary,
                 ),
               ),
             ),

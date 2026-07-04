@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import '../services/auth_service.dart';
+import '../services/theme_service.dart';
+import '../theme/app_colors.dart';
 import '../models/user_model.dart';
 import 'auth/login_page.dart';
 import 'cards_page.dart';
@@ -12,7 +14,6 @@ class ProfilePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F6FA),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -42,15 +43,15 @@ class ProfilePage extends StatelessWidget {
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: const Color(0xFFACCFA3),
+                            color: AppColors.accent,
                             width: 2,
                           ),
-                          color: Colors.white,
+                          color: context.colors.surface,
                         ),
                         child: const Icon(
                           Icons.person_outline_rounded,
                           size: 28,
-                          color: Color(0xFFACCFA3),
+                          color: AppColors.accent,
                         ),
                       ),
                       const SizedBox(width: 14),
@@ -59,17 +60,18 @@ class ProfilePage extends StatelessWidget {
                         children: [
                           Text(
                             name,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.w600,
+                              color: context.colors.textPrimary,
                             ),
                           ),
                           const SizedBox(height: 2),
                           Text(
                             email,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 13,
-                              color: Colors.black45,
+                              color: context.colors.textSecondary,
                             ),
                           ),
                         ],
@@ -107,6 +109,19 @@ class ProfilePage extends StatelessWidget {
               ),
               const SizedBox(height: 24),
 
+              // Görünüm
+              _SectionLabel('Görünüm'),
+              const SizedBox(height: 8),
+              _MenuCard(
+                children: const [
+                  _MenuSwitchItem(
+                    icon: Icons.dark_mode_outlined,
+                    label: 'Karanlık Mod',
+                  ),
+                ],
+              ),
+              const SizedBox(height: 24),
+
               // Hesap
               _SectionLabel('Hesap'),
               const SizedBox(height: 8),
@@ -115,9 +130,9 @@ class ProfilePage extends StatelessWidget {
                   _MenuItem(
                     icon: Icons.logout_rounded,
                     label: 'Çıkış Yap',
-                    labelColor: const Color(0xFFE24B4A),
-                    iconColor: const Color(0xFFE24B4A),
-                    iconBg: const Color(0xFFE24B4A).withOpacity(0.1),
+                    labelColor: AppColors.danger,
+                    iconColor: AppColors.danger,
+                    iconBg: AppColors.danger.withOpacity(0.1),
                     onTap: () => _confirmSignOut(context),
                   ),
                 ],
@@ -134,13 +149,13 @@ class ProfilePage extends StatelessWidget {
     showDialog(
       context: context,
       barrierColor: Colors.black.withOpacity(0.4),
-      builder: (_) => Dialog(
+      builder: (dialogContext) => Dialog(
         backgroundColor: Colors.transparent,
         elevation: 0,
         child: Container(
           padding: const EdgeInsets.all(24),
           decoration: BoxDecoration(
-            color: const Color(0xFFF5F6FA),
+            color: dialogContext.colors.surface,
             borderRadius: BorderRadius.circular(24),
           ),
           child: Column(
@@ -151,21 +166,25 @@ class ProfilePage extends StatelessWidget {
                 width: 56,
                 height: 56,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFE24B4A).withOpacity(0.1),
+                  color: AppColors.danger.withOpacity(0.1),
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(
                   Icons.logout_rounded,
                   size: 26,
-                  color: Color(0xFFE24B4A),
+                  color: AppColors.danger,
                 ),
               ),
               const SizedBox(height: 16),
 
               // Başlık
-              const Text(
+              Text(
                 'Çıkış Yap',
-                style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+                style: TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w700,
+                  color: dialogContext.colors.textPrimary,
+                ),
               ),
               const SizedBox(height: 8),
 
@@ -176,7 +195,7 @@ class ProfilePage extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 14,
                   height: 1.5,
-                  color: Colors.black.withOpacity(0.5),
+                  color: dialogContext.colors.textSecondary,
                 ),
               ),
               const SizedBox(height: 24),
@@ -186,24 +205,24 @@ class ProfilePage extends StatelessWidget {
                 children: [
                   Expanded(
                     child: GestureDetector(
-                      onTap: () => Navigator.pop(context),
+                      onTap: () => Navigator.pop(dialogContext),
                       child: Container(
                         padding: const EdgeInsets.symmetric(vertical: 13),
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: dialogContext.colors.surfaceVariant,
                           borderRadius: BorderRadius.circular(14),
                           border: Border.all(
-                            color: Colors.black.withOpacity(0.08),
+                            color: dialogContext.colors.cardBorder,
                             width: 0.5,
                           ),
                         ),
-                        child: const Center(
+                        child: Center(
                           child: Text(
                             'İptal',
                             style: TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.w500,
-                              color: Colors.black87,
+                              color: dialogContext.colors.textPrimary,
                             ),
                           ),
                         ),
@@ -214,7 +233,7 @@ class ProfilePage extends StatelessWidget {
                   Expanded(
                     child: GestureDetector(
                       onTap: () async {
-                        Navigator.pop(context);
+                        Navigator.pop(dialogContext);
                         await AuthService().signOut();
                         if (context.mounted) {
                           Navigator.of(context).pushAndRemoveUntil(
@@ -228,7 +247,7 @@ class ProfilePage extends StatelessWidget {
                       child: Container(
                         padding: const EdgeInsets.symmetric(vertical: 13),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFE24B4A),
+                          color: AppColors.danger,
                           borderRadius: BorderRadius.circular(14),
                         ),
                         child: const Center(
@@ -263,10 +282,10 @@ class _SectionLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Text(
     text,
-    style: const TextStyle(
+    style: TextStyle(
       fontSize: 13,
       fontWeight: FontWeight.w600,
-      color: Colors.black87,
+      color: context.colors.textPrimary,
     ),
   );
 }
@@ -278,9 +297,9 @@ class _MenuCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     decoration: BoxDecoration(
-      color: Colors.white,
+      color: context.colors.surface,
       borderRadius: BorderRadius.circular(16),
-      border: Border.all(color: Colors.black.withOpacity(0.06), width: 0.5),
+      border: Border.all(color: context.colors.cardBorder, width: 0.5),
     ),
     child: Column(children: children),
   );
@@ -315,13 +334,13 @@ class _MenuItem extends StatelessWidget {
             width: 34,
             height: 34,
             decoration: BoxDecoration(
-              color: iconBg ?? const Color(0xFFACCFA3).withOpacity(0.15),
+              color: iconBg ?? AppColors.accent.withOpacity(0.15),
               shape: BoxShape.circle,
             ),
             child: Icon(
               icon,
               size: 18,
-              color: iconColor ?? const Color(0xFFACCFA3),
+              color: iconColor ?? AppColors.accent,
             ),
           ),
           const SizedBox(width: 12),
@@ -331,17 +350,67 @@ class _MenuItem extends StatelessWidget {
               style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w500,
-                color: labelColor ?? Colors.black87,
+                color: labelColor ?? context.colors.textPrimary,
               ),
             ),
           ),
           Icon(
             Icons.chevron_right_rounded,
             size: 18,
-            color: (iconColor ?? Colors.black26).withOpacity(0.4),
+            color: (iconColor ?? context.colors.textTertiary).withOpacity(0.4),
           ),
         ],
       ),
     ),
+  );
+}
+
+class _MenuSwitchItem extends StatelessWidget {
+  final IconData icon;
+  final String label;
+
+  const _MenuSwitchItem({required this.icon, required this.label});
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder<ThemeMode>(
+    valueListenable: ThemeService.themeMode,
+    builder: (context, mode, _) {
+      final isDark = mode == ThemeMode.dark;
+      return InkWell(
+        onTap: () => ThemeService.setDark(!isDark),
+        borderRadius: BorderRadius.circular(16),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          child: Row(
+            children: [
+              Container(
+                width: 34,
+                height: 34,
+                decoration: BoxDecoration(
+                  color: AppColors.accent.withOpacity(0.15),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(icon, size: 18, color: AppColors.accent),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                    color: context.colors.textPrimary,
+                  ),
+                ),
+              ),
+              Switch(
+                value: isDark,
+                onChanged: ThemeService.setDark,
+              ),
+            ],
+          ),
+        ),
+      );
+    },
   );
 }

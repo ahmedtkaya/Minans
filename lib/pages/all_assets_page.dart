@@ -3,6 +3,7 @@ import '../models/asset_model.dart';
 import '../services/firestore_service.dart';
 import '../widgets/asset_page/asset_detail_card.dart';
 import '../widgets/asset_page/date_range_dropdown.dart';
+import '../theme/app_colors.dart';
 
 class AllAssetsPage extends StatefulWidget {
   const AllAssetsPage({super.key});
@@ -19,12 +20,11 @@ class _AllAssetsPageState extends State<AllAssetsPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F6FA),
       appBar: AppBar(
-        backgroundColor: const Color(0xFFF5F6FA),
+        backgroundColor: context.colors.scaffoldBg,
         elevation: 0,
         scrolledUnderElevation: 0,
-        foregroundColor: Colors.black,
+        foregroundColor: context.colors.textPrimary,
         title: const Text(
           'Varlık Detayları',
           style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600),

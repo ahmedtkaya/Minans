@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../models/asset_model.dart';
+import '../../theme/app_colors.dart';
 
 class AssetDetailCard extends StatelessWidget {
   final AssetModel asset;
@@ -9,15 +10,13 @@ class AssetDetailCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final isSell = asset.transactionType == AssetTransactionType.sell;
     final totalValue = asset.quantity * asset.buyPrice;
-    final accentColor = isSell
-        ? const Color(0xFFE24B4A)
-        : const Color(0xFF1D9E75);
+    final accentColor = isSell ? AppColors.danger : const Color(0xFF1D9E75);
 
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.colors.surface,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
           color: Theme.of(context).colorScheme.outline.withOpacity(0.12),
@@ -79,27 +78,34 @@ class AssetDetailCard extends StatelessWidget {
           const SizedBox(height: 12),
 
           // Detay satırları
-          _detailRow('Miktar', '${_fmtQty(asset.quantity)} ${_unit(asset.type)}'),
+          _detailRow(
+            context,
+            'Miktar',
+            '${_fmtQty(asset.quantity)} ${_unit(asset.type)}',
+          ),
           const SizedBox(height: 8),
           _detailRow(
+            context,
             isSell ? 'Satış Fiyatı' : 'Alış Fiyatı',
             '₺ ${_fmtTl(asset.buyPrice)}',
           ),
           const SizedBox(height: 8),
           _detailRow(
+            context,
             'Toplam Tutar',
             '${isSell ? '-' : '+'}₺ ${_fmtTl(totalValue)}',
             valueColor: accentColor,
             valueWeight: FontWeight.w600,
           ),
           const SizedBox(height: 8),
-          _detailRow('Tarih', _fmtDate(asset.date)),
+          _detailRow(context, 'Tarih', _fmtDate(asset.date)),
         ],
       ),
     );
   }
 
   Widget _detailRow(
+    BuildContext context,
     String label,
     String value, {
     Color? valueColor,
@@ -112,7 +118,7 @@ class AssetDetailCard extends StatelessWidget {
           label,
           style: TextStyle(
             fontSize: 13,
-            color: Colors.black.withOpacity(0.5),
+            color: context.colors.textSecondary,
           ),
         ),
         Text(
@@ -120,7 +126,7 @@ class AssetDetailCard extends StatelessWidget {
           style: TextStyle(
             fontSize: 13,
             fontWeight: valueWeight,
-            color: valueColor ?? Colors.black.withOpacity(0.85),
+            color: valueColor ?? context.colors.textPrimary,
           ),
         ),
       ],

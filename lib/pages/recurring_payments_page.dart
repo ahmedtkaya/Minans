@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/recurring_payment_model.dart';
 import '../services/firestore_service.dart';
+import '../theme/app_colors.dart';
 
 class RecurringPaymentsPage extends StatefulWidget {
   const RecurringPaymentsPage({super.key});
@@ -15,30 +16,28 @@ class _RecurringPaymentsPageState extends State<RecurringPaymentsPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F6FA),
       appBar: AppBar(
-        backgroundColor: const Color(0xFFF5F6FA),
         elevation: 0,
         centerTitle: true,
-        title: const Text(
+        title: Text(
           'Sabit Ödemeler',
           style: TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.w600,
-            color: Colors.black87,
+            color: context.colors.textPrimary,
           ),
         ),
         leading: IconButton(
-          icon: const Icon(
+          icon: Icon(
             Icons.arrow_back_ios_new_rounded,
             size: 18,
-            color: Colors.black87,
+            color: context.colors.textPrimary,
           ),
           onPressed: () => Navigator.pop(context),
         ),
       ),
       floatingActionButton: FloatingActionButton(
-        backgroundColor: const Color(0xFFACCFA3),
+        backgroundColor: AppColors.accent,
         onPressed: () => _showAddSheet(context),
         child: const Icon(Icons.add, color: Colors.white),
       ),
@@ -60,22 +59,22 @@ class _RecurringPaymentsPageState extends State<RecurringPaymentsPage> {
                     width: 64,
                     height: 64,
                     decoration: BoxDecoration(
-                      color: const Color(0xFFACCFA3).withOpacity(0.15),
+                      color: AppColors.accent.withOpacity(0.15),
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(
                       Icons.repeat_rounded,
                       size: 28,
-                      color: Color(0xFFACCFA3),
+                      color: AppColors.accent,
                     ),
                   ),
                   const SizedBox(height: 16),
-                  const Text(
+                  Text(
                     'Henüz sabit ödeme yok',
                     style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w600,
-                      color: Colors.black87,
+                      color: context.colors.textPrimary,
                     ),
                   ),
                   const SizedBox(height: 6),
@@ -85,7 +84,7 @@ class _RecurringPaymentsPageState extends State<RecurringPaymentsPage> {
                     style: TextStyle(
                       fontSize: 13,
                       height: 1.5,
-                      color: Colors.black.withOpacity(0.45),
+                      color: context.colors.textSecondary,
                     ),
                   ),
                 ],
@@ -102,7 +101,7 @@ class _RecurringPaymentsPageState extends State<RecurringPaymentsPage> {
               final isIncome = p.type == 'income';
               final color = isIncome
                   ? const Color(0xFF4CAF50)
-                  : const Color(0xFFE24B4A);
+                  : AppColors.danger;
 
               return Container(
                 padding: const EdgeInsets.symmetric(
@@ -110,10 +109,10 @@ class _RecurringPaymentsPageState extends State<RecurringPaymentsPage> {
                   vertical: 14,
                 ),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: context.colors.surface,
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
-                    color: Colors.black.withOpacity(0.06),
+                    color: context.colors.cardBorder,
                     width: 0.5,
                   ),
                 ),
@@ -141,10 +140,10 @@ class _RecurringPaymentsPageState extends State<RecurringPaymentsPage> {
                         children: [
                           Text(
                             p.title,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.w600,
-                              color: Colors.black87,
+                              color: context.colors.textPrimary,
                             ),
                           ),
                           const SizedBox(height: 2),
@@ -152,7 +151,7 @@ class _RecurringPaymentsPageState extends State<RecurringPaymentsPage> {
                             isIncome ? 'Gelir' : 'Gider',
                             style: TextStyle(
                               fontSize: 12,
-                              color: Colors.black.withOpacity(0.4),
+                              color: context.colors.textSecondary,
                             ),
                           ),
                         ],
@@ -171,7 +170,7 @@ class _RecurringPaymentsPageState extends State<RecurringPaymentsPage> {
                       icon: Icon(
                         Icons.delete_outline_rounded,
                         size: 20,
-                        color: Colors.black.withOpacity(0.3),
+                        color: context.colors.textTertiary,
                       ),
                       onPressed: () => _confirmDelete(context, p),
                     ),
@@ -188,8 +187,8 @@ class _RecurringPaymentsPageState extends State<RecurringPaymentsPage> {
   void _confirmDelete(BuildContext context, RecurringPaymentModel payment) {
     showDialog(
       context: context,
-      builder: (_) => AlertDialog(
-        backgroundColor: const Color(0xFFF5F6FA),
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: dialogContext.colors.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: const Text(
           'Sabit Ödemeyi Sil',
@@ -202,7 +201,10 @@ class _RecurringPaymentsPageState extends State<RecurringPaymentsPage> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('İptal', style: TextStyle(color: Colors.black54)),
+            child: Text(
+              'İptal',
+              style: TextStyle(color: context.colors.textSecondary),
+            ),
           ),
           TextButton(
             onPressed: () async {
@@ -222,7 +224,7 @@ class _RecurringPaymentsPageState extends State<RecurringPaymentsPage> {
             child: const Text(
               'Sil',
               style: TextStyle(
-                color: Color(0xFFE24B4A),
+                color: AppColors.danger,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -249,9 +251,11 @@ class _RecurringPaymentsPageState extends State<RecurringPaymentsPage> {
           ),
           child: Container(
             padding: const EdgeInsets.all(24),
-            decoration: const BoxDecoration(
-              color: Color(0xFFF5F6FA),
-              borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+            decoration: BoxDecoration(
+              color: sheetContext.colors.surface,
+              borderRadius: const BorderRadius.vertical(
+                top: Radius.circular(24),
+              ),
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -278,7 +282,7 @@ class _RecurringPaymentsPageState extends State<RecurringPaymentsPage> {
                     _typeChip(
                       label: 'Gider',
                       selected: type == 'expense',
-                      color: const Color(0xFFE24B4A),
+                      color: AppColors.danger,
                       onTap: () => setSheetState(() => type = 'expense'),
                     ),
                   ],
@@ -303,7 +307,7 @@ class _RecurringPaymentsPageState extends State<RecurringPaymentsPage> {
                   width: double.infinity,
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFFACCFA3),
+                      backgroundColor: AppColors.accent,
                       padding: const EdgeInsets.symmetric(vertical: 14),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(14),
@@ -370,7 +374,7 @@ class _RecurringPaymentsPageState extends State<RecurringPaymentsPage> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
-        backgroundColor: const Color(0xFFE24B4A),
+        backgroundColor: AppColors.danger,
         behavior: SnackBarBehavior.floating,
       ),
     );
@@ -389,10 +393,10 @@ class _RecurringPaymentsPageState extends State<RecurringPaymentsPage> {
           duration: const Duration(milliseconds: 150),
           padding: const EdgeInsets.symmetric(vertical: 12),
           decoration: BoxDecoration(
-            color: selected ? color : Colors.white,
+            color: selected ? color : context.colors.surfaceVariant,
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
-              color: selected ? color : Colors.black.withOpacity(0.08),
+              color: selected ? color : context.colors.cardBorder,
               width: 0.5,
             ),
           ),
@@ -402,7 +406,7 @@ class _RecurringPaymentsPageState extends State<RecurringPaymentsPage> {
               style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
-                color: selected ? Colors.white : Colors.black87,
+                color: selected ? Colors.white : context.colors.textPrimary,
               ),
             ),
           ),
@@ -423,10 +427,10 @@ class _RecurringPaymentsPageState extends State<RecurringPaymentsPage> {
         hintText: hint,
         hintStyle: TextStyle(
           fontSize: 14,
-          color: Colors.black.withOpacity(0.35),
+          color: context.colors.textTertiary,
         ),
         filled: true,
-        fillColor: Colors.white,
+        fillColor: context.colors.inputFill,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 16,
           vertical: 14,

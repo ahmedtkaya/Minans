@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../models/ai_insight_model.dart';
+import '../../theme/app_colors.dart';
 
 class InsightCard extends StatelessWidget {
   final AiInsight insight;
@@ -13,9 +14,9 @@ class InsightCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.colors.surface,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.black.withOpacity(0.06), width: 0.5),
+        border: Border.all(color: context.colors.cardBorder, width: 0.5),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -58,7 +59,7 @@ class InsightCard extends StatelessWidget {
             style: TextStyle(
               fontSize: 13,
               height: 1.5,
-              color: Colors.black.withOpacity(0.5),
+              color: context.colors.textSecondary,
             ),
           ),
         ],

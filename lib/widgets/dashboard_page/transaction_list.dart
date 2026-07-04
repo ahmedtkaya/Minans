@@ -3,6 +3,7 @@ import 'package:my_financial_v1/extensions/category_extension.dart';
 import '../../services/firestore_service.dart';
 import '../../models/transaction_model.dart';
 import 'transaction_item.dart';
+import '../../theme/app_colors.dart';
 
 class TransactionList extends StatelessWidget {
   const TransactionList({super.key});
@@ -44,7 +45,7 @@ class TransactionList extends StatelessWidget {
                   width: double.infinity,
                   padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: context.colors.surface,
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: const Center(child: Text("Henüz işlem yok")),

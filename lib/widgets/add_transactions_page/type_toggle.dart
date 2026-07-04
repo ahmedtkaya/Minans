@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../theme/app_colors.dart';
 
 class TypeToggle extends StatelessWidget {
   final String selectedType;
@@ -17,7 +18,7 @@ class TypeToggle extends StatelessWidget {
       child: Container(
         height: 48,
         decoration: BoxDecoration(
-          color: const Color(0xFFE9E9EF),
+          color: context.colors.surfaceVariant,
           borderRadius: BorderRadius.circular(16),
         ),
         child: LayoutBuilder(
@@ -37,7 +38,7 @@ class TypeToggle extends StatelessWidget {
                     width: width / 2,
                     margin: const EdgeInsets.all(4),
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: context.colors.surface,
                       borderRadius: BorderRadius.circular(12),
                     ),
                   ),
@@ -46,8 +47,8 @@ class TypeToggle extends StatelessWidget {
                 // TEXT BUTTONS
                 Row(
                   children: [
-                    _buildItem("expense", "Gider"),
-                    _buildItem("income", "Gelir"),
+                    _buildItem(context, "expense", "Gider"),
+                    _buildItem(context, "income", "Gelir"),
                   ],
                 ),
               ],
@@ -58,7 +59,7 @@ class TypeToggle extends StatelessWidget {
     );
   }
 
-  Widget _buildItem(String type, String label) {
+  Widget _buildItem(BuildContext context, String type, String label) {
     final isSelected = selectedType == type;
 
     return Expanded(
@@ -69,7 +70,9 @@ class TypeToggle extends StatelessWidget {
             label,
             style: TextStyle(
               fontWeight: FontWeight.w600,
-              color: isSelected ? Colors.black : Colors.grey,
+              color: isSelected
+                  ? context.colors.textPrimary
+                  : context.colors.textSecondary,
             ),
           ),
         ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../theme/app_colors.dart';
 
 class DateField extends StatelessWidget {
   final DateTime selectedDate;
@@ -19,15 +20,18 @@ class DateField extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: context.colors.surface,
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: Colors.grey.shade200),
+            border: Border.all(color: context.colors.cardBorder),
           ),
           child: Row(
             children: [
               const Icon(Icons.calendar_today, color: Color(0xFFFFC85C)),
               const SizedBox(width: 12),
-              const Text("Tarih", style: TextStyle(color: Colors.grey)),
+              Text(
+                "Tarih",
+                style: TextStyle(color: context.colors.textSecondary),
+              ),
               const Spacer(),
               Text(
                 _formatDate(selectedDate),
@@ -54,9 +58,11 @@ class DateField extends StatelessWidget {
           builder: (context, setStateModal) {
             return Container(
               padding: const EdgeInsets.all(20),
-              decoration: const BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
+              decoration: BoxDecoration(
+                color: context.colors.surface,
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(30),
+                ),
               ),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -67,7 +73,7 @@ class DateField extends StatelessWidget {
                     height: 4,
                     margin: const EdgeInsets.only(bottom: 16),
                     decoration: BoxDecoration(
-                      color: Colors.grey[300],
+                      color: context.colors.cardBorder,
                       borderRadius: BorderRadius.circular(2),
                     ),
                   ),
@@ -83,8 +89,14 @@ class DateField extends StatelessWidget {
                   // 🔥 QUICK ACTIONS
                   Row(
                     children: [
-                      _quickButton("Bugün", DateTime.now(), setStateModal),
                       _quickButton(
+                        context,
+                        "Bugün",
+                        DateTime.now(),
+                        setStateModal,
+                      ),
+                      _quickButton(
+                        context,
                         "Dün",
                         DateTime.now().subtract(const Duration(days: 1)),
                         setStateModal,
@@ -97,10 +109,9 @@ class DateField extends StatelessWidget {
                   // 🔥 CALENDAR
                   Theme(
                     data: Theme.of(context).copyWith(
-                      colorScheme: const ColorScheme.light(
-                        primary: Color(0xFFACCFA3),
+                      colorScheme: Theme.of(context).colorScheme.copyWith(
+                        primary: AppColors.accent,
                         onPrimary: Colors.white,
-                        onSurface: Colors.black,
                       ),
                     ),
                     child: CalendarDatePicker(
@@ -121,7 +132,7 @@ class DateField extends StatelessWidget {
                     height: 55,
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFFACCFA3),
+                        backgroundColor: AppColors.accent,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(18),
                         ),
@@ -152,7 +163,12 @@ class DateField extends StatelessWidget {
   }
 
   // 🔥 QUICK BUTTON
-  Widget _quickButton(String title, DateTime date, Function setStateModal) {
+  Widget _quickButton(
+    BuildContext context,
+    String title,
+    DateTime date,
+    Function setStateModal,
+  ) {
     return Expanded(
       child: GestureDetector(
         onTap: () {
@@ -164,7 +180,7 @@ class DateField extends StatelessWidget {
           margin: const EdgeInsets.symmetric(horizontal: 4),
           padding: const EdgeInsets.symmetric(vertical: 10),
           decoration: BoxDecoration(
-            color: Colors.grey.shade100,
+            color: context.colors.surfaceVariant,
             borderRadius: BorderRadius.circular(14),
           ),
           child: Center(

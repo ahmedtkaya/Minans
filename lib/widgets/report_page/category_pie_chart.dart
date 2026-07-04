@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
 import '../../models/enums/time_filter_enum.dart';
 import '../../services/firestore_service.dart';
+import '../../theme/app_colors.dart';
 
 class CategoryPieChart extends StatefulWidget {
   final FirestoreService service;
@@ -33,10 +34,10 @@ class _CategoryPieChartState extends State<CategoryPieChart> {
         return Container(
           padding: const EdgeInsets.fromLTRB(16, 20, 16, 16),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: context.colors.surface,
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
-              color: Colors.black.withOpacity(0.06),
+              color: context.colors.cardBorder,
               width: 0.5,
             ),
           ),
@@ -48,7 +49,7 @@ class _CategoryPieChartState extends State<CategoryPieChart> {
                       'Veri bulunamadı.',
                       style: TextStyle(
                         fontSize: 13,
-                        color: Colors.black.withOpacity(0.35),
+                        color: context.colors.textTertiary,
                       ),
                     ),
                   ),
@@ -115,9 +116,9 @@ class _CategoryPieChartState extends State<CategoryPieChart> {
                                 fontWeight: isTouched
                                     ? FontWeight.w600
                                     : FontWeight.w400,
-                                color: Colors.black.withOpacity(
-                                  isTouched ? 0.8 : 0.5,
-                                ),
+                                color: isTouched
+                                    ? context.colors.textPrimary
+                                    : context.colors.textSecondary,
                               ),
                             ),
                           ],
@@ -159,7 +160,7 @@ class _CategoryPieChartState extends State<CategoryPieChart> {
     final amount = showCategory ? sorted[_touched].value : total;
     final color = showCategory
         ? _color(sorted[_touched].key)
-        : const Color(0xFFE24B4A);
+        : AppColors.danger;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -168,7 +169,7 @@ class _CategoryPieChartState extends State<CategoryPieChart> {
           label,
           style: TextStyle(
             fontSize: 11,
-            color: Colors.black.withOpacity(0.45),
+            color: context.colors.textSecondary,
           ),
         ),
         const SizedBox(height: 2),

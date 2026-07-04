@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../services/auth_service.dart';
+import '../../theme/app_colors.dart';
 import '../../widgets/auth/auth_text_field.dart';
 import '../main_page.dart';
 import 'register_page.dart';
@@ -53,7 +54,7 @@ class _LoginPageState extends State<LoginPage> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(msg),
-        backgroundColor: const Color(0xFFE24B4A),
+        backgroundColor: AppColors.danger,
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
@@ -63,7 +64,6 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F6FA),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -86,7 +86,7 @@ class _LoginPageState extends State<LoginPage> {
                 'Hesabına giriş yap',
                 style: TextStyle(
                   fontSize: 14,
-                  color: Colors.black.withOpacity(0.45),
+                  color: context.colors.textSecondary,
                 ),
               ),
               const SizedBox(height: 40),
@@ -114,7 +114,7 @@ class _LoginPageState extends State<LoginPage> {
                 child: ElevatedButton(
                   onPressed: _isLoading ? null : _login,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFACCFA3),
+                    backgroundColor: AppColors.accent,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
@@ -148,7 +148,7 @@ class _LoginPageState extends State<LoginPage> {
                     'Hesabın yok mu? ',
                     style: TextStyle(
                       fontSize: 13,
-                      color: Colors.black.withOpacity(0.45),
+                      color: context.colors.textSecondary,
                     ),
                   ),
                   GestureDetector(
@@ -161,7 +161,7 @@ class _LoginPageState extends State<LoginPage> {
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFFACCFA3),
+                        color: AppColors.accent,
                       ),
                     ),
                   ),

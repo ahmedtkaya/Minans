@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import '../../theme/app_colors.dart';
 
 class AmountCard extends StatelessWidget {
   final TextEditingController controller;
@@ -14,14 +15,17 @@ class AmountCard extends StatelessWidget {
         width: double.infinity,
         padding: const EdgeInsets.symmetric(vertical: 30),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.colors.surface,
           borderRadius: BorderRadius.circular(24),
         ),
         child: Column(
           children: [
-            const Text(
+            Text(
               "Miktar",
-              style: TextStyle(color: Colors.grey, fontSize: 14),
+              style: TextStyle(
+                color: context.colors.textSecondary,
+                fontSize: 14,
+              ),
             ),
             const SizedBox(height: 10),
 
@@ -38,12 +42,12 @@ class AmountCard extends StatelessWidget {
 
               textAlign: TextAlign.center,
               style: const TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 border: InputBorder.none,
                 hintText: "₺ 0.00",
                 hintStyle: TextStyle(
                   fontSize: 28, // 🔥 büyüttük
-                  color: Colors.grey,
+                  color: context.colors.textTertiary,
                 ),
               ),
             ),

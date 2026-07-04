@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../pages/add_asset_page.dart';
+import '../../theme/app_colors.dart';
 
 class AssetsAppBar extends StatelessWidget implements PreferredSizeWidget {
   const AssetsAppBar({super.key});
@@ -18,16 +19,16 @@ class AssetsAppBar extends StatelessWidget implements PreferredSizeWidget {
         style: TextStyle(
           fontSize: 18,
           fontWeight: FontWeight.w600,
-          color: Color(0xFFACCFA3),
+          color: AppColors.accent,
         ),
       ),
       centerTitle: true,
       actions: [
         IconButton(
-          icon: const Icon(
+          icon: Icon(
             Icons.notifications_outlined,
             size: 22,
-            color: Colors.black,
+            color: context.colors.textPrimary,
           ),
           onPressed: () {},
         ),
@@ -38,9 +39,9 @@ class AssetsAppBar extends StatelessWidget implements PreferredSizeWidget {
               width: 36,
               height: 36,
               decoration: BoxDecoration(
-                color: Color(0xFFACCFA3),
+                color: AppColors.accent,
                 shape: BoxShape.circle,
-                border: Border.all(color: Color(0xFFACCFA3)),
+                border: Border.all(color: AppColors.accent),
               ),
               child: const Icon(Icons.add, size: 20, color: Colors.white),
             ),

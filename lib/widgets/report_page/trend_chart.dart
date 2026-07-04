@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
 import '../../models/enums/time_filter_enum.dart';
 import '../../services/firestore_service.dart';
+import '../../theme/app_colors.dart';
 
 class TrendChart extends StatefulWidget {
   final FirestoreService service;
@@ -55,10 +56,10 @@ class _TrendChartState extends State<TrendChart> {
         return Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: context.colors.surface,
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
-              color: Colors.black.withOpacity(0.06),
+              color: context.colors.cardBorder,
               width: 0.5,
             ),
           ),
@@ -71,7 +72,7 @@ class _TrendChartState extends State<TrendChart> {
                         child: Text(
                           'Veri yok',
                           style: TextStyle(
-                            color: Colors.black.withOpacity(0.3),
+                            color: context.colors.textTertiary,
                             fontSize: 13,
                           ),
                         ),
@@ -122,7 +123,7 @@ class _TrendChartState extends State<TrendChart> {
                           '${labels[e.key]}  %${pct.toStringAsFixed(0)}',
                           style: TextStyle(
                             fontSize: 11,
-                            color: Colors.black.withOpacity(0.5),
+                            color: context.colors.textSecondary,
                           ),
                         ),
                       ],

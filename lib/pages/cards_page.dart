@@ -3,6 +3,7 @@ import '../models/card_model.dart';
 import '../models/enums/card_type_enum.dart';
 import '../extensions/bank_extension.dart';
 import '../services/firestore_service.dart';
+import '../theme/app_colors.dart';
 import 'add_card_page.dart';
 
 class CardsPage extends StatelessWidget {
@@ -13,24 +14,23 @@ class CardsPage extends StatelessWidget {
     final service = FirestoreService();
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F6FA),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(
+          icon: Icon(
             Icons.arrow_back_ios_new,
             size: 18,
-            color: Colors.black87,
+            color: context.colors.textPrimary,
           ),
           onPressed: () => Navigator.pop(context),
         ),
-        title: const Text(
+        title: Text(
           'Kartlarım',
           style: TextStyle(
             fontSize: 17,
             fontWeight: FontWeight.w600,
-            color: Colors.black87,
+            color: context.colors.textPrimary,
           ),
         ),
         centerTitle: true,
@@ -42,7 +42,7 @@ class CardsPage extends StatelessWidget {
                 width: 34,
                 height: 34,
                 decoration: const BoxDecoration(
-                  color: Color(0xFFACCFA3),
+                  color: AppColors.accent,
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(Icons.add, size: 18, color: Colors.white),
@@ -73,13 +73,13 @@ class CardsPage extends StatelessWidget {
                     width: 64,
                     height: 64,
                     decoration: BoxDecoration(
-                      color: const Color(0xFFACCFA3).withOpacity(0.15),
+                      color: AppColors.accent.withOpacity(0.15),
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(
                       Icons.credit_card_outlined,
                       size: 30,
-                      color: Color(0xFFACCFA3),
+                      color: AppColors.accent,
                     ),
                   ),
                   const SizedBox(height: 14),
@@ -92,7 +92,7 @@ class CardsPage extends StatelessWidget {
                     'Sağ üstteki + ile kart ekleyebilirsin',
                     style: TextStyle(
                       fontSize: 13,
-                      color: Colors.black.withOpacity(0.4),
+                      color: context.colors.textSecondary,
                     ),
                   ),
                 ],
@@ -242,7 +242,10 @@ class _CardTile extends StatelessWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('İptal', style: TextStyle(color: Colors.black54)),
+            child: Text(
+              'İptal',
+              style: TextStyle(color: context.colors.textSecondary),
+            ),
           ),
           TextButton(
             onPressed: () async {
@@ -252,7 +255,7 @@ class _CardTile extends StatelessWidget {
             child: const Text(
               'Sil',
               style: TextStyle(
-                color: Color(0xFFE24B4A),
+                color: AppColors.danger,
                 fontWeight: FontWeight.w600,
               ),
             ),

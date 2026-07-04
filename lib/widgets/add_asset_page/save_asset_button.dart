@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../theme/app_colors.dart';
 
 class SaveAssetButton extends StatelessWidget {
   final VoidCallback? onPressed;
@@ -14,7 +15,7 @@ class SaveAssetButton extends StatelessWidget {
         height: 56,
         child: ElevatedButton(
           style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFFACCFA3),
+            backgroundColor: AppColors.accent,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(18),
             ),

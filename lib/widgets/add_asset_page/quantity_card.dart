@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../theme/app_colors.dart';
 
 class QuantityCard extends StatelessWidget {
   final TextEditingController controller;
@@ -12,7 +13,7 @@ class QuantityCard extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.colors.surface,
           borderRadius: BorderRadius.circular(24),
         ),
         child: TextField(
@@ -20,10 +21,10 @@ class QuantityCard extends StatelessWidget {
           keyboardType: TextInputType.number,
           textAlign: TextAlign.center,
           style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-          decoration: const InputDecoration(
+          decoration: InputDecoration(
             border: InputBorder.none,
             hintText: "Adet/Miktar",
-            hintStyle: TextStyle(color: Colors.grey),
+            hintStyle: TextStyle(color: context.colors.textTertiary),
           ),
         ),
       ),

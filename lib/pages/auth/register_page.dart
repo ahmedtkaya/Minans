@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../services/auth_service.dart';
+import '../../theme/app_colors.dart';
 import '../../widgets/auth/auth_text_field.dart';
 import '../main_page.dart';
 import 'login_page.dart';
@@ -72,7 +73,7 @@ class _RegisterPageState extends State<RegisterPage> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(msg),
-        backgroundColor: const Color(0xFFE24B4A),
+        backgroundColor: AppColors.danger,
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
@@ -82,7 +83,6 @@ class _RegisterPageState extends State<RegisterPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F6FA),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -110,7 +110,7 @@ class _RegisterPageState extends State<RegisterPage> {
                 'Yeni hesap oluştur',
                 style: TextStyle(
                   fontSize: 14,
-                  color: Colors.black.withOpacity(0.45),
+                  color: context.colors.textSecondary,
                 ),
               ),
               const SizedBox(height: 36),
@@ -164,7 +164,7 @@ class _RegisterPageState extends State<RegisterPage> {
                 child: ElevatedButton(
                   onPressed: _isLoading ? null : _register,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFACCFA3),
+                    backgroundColor: AppColors.accent,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
@@ -199,7 +199,7 @@ class _RegisterPageState extends State<RegisterPage> {
                     'Zaten hesabın var mı? ',
                     style: TextStyle(
                       fontSize: 13,
-                      color: Colors.black.withOpacity(0.45),
+                      color: context.colors.textSecondary,
                     ),
                   ),
                   GestureDetector(
@@ -212,7 +212,7 @@ class _RegisterPageState extends State<RegisterPage> {
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFFACCFA3),
+                        color: AppColors.accent,
                       ),
                     ),
                   ),

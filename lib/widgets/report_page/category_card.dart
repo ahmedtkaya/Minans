@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../theme/app_colors.dart';
 
 class CategoryCard extends StatelessWidget {
   final String category;
@@ -18,9 +19,9 @@ class CategoryCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.colors.surface,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.black.withOpacity(0.06), width: 0.5),
+        border: Border.all(color: context.colors.cardBorder, width: 0.5),
       ),
       child: Column(
         children: [
@@ -69,7 +70,7 @@ class CategoryCard extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFFE24B4A),
+                  color: AppColors.danger,
                 ),
               ),
             ],
@@ -80,7 +81,7 @@ class CategoryCard extends StatelessWidget {
             child: LinearProgressIndicator(
               value: percent / 100,
               minHeight: 4,
-              backgroundColor: Colors.black.withOpacity(0.06),
+              backgroundColor: context.colors.cardBorder,
               valueColor: AlwaysStoppedAnimation<Color>(_iconColor(category)),
             ),
           ),

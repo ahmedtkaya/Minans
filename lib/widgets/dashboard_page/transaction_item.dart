@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../theme/app_colors.dart';
 
 class TransactionItem extends StatelessWidget {
   final String title;
@@ -26,14 +27,14 @@ class TransactionItem extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.colors.surface,
         borderRadius: BorderRadius.circular(18),
       ),
       child: Row(
         children: [
           // ICON
           CircleAvatar(
-            backgroundColor: Colors.grey.shade200,
+            backgroundColor: context.colors.surfaceVariant,
             child: Icon(icon),
           ),
 

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../pages/add_transaction_page.dart';
 import '../notifications/expense_analysis_sheet.dart';
+import '../../theme/app_colors.dart';
 
 class DashboardHeader extends StatelessWidget {
   /// Varsayılan davranış: AddTransactionPage'e gider.
@@ -22,7 +23,7 @@ class DashboardHeader extends StatelessWidget {
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
-                color: Color(0xFFACCFA3),
+                color: AppColors.accent,
               ),
             ),
           ),
@@ -34,9 +35,9 @@ class DashboardHeader extends StatelessWidget {
               children: [
                 GestureDetector(
                   onTap: onAddTap ?? () => ExpenseAnalysisSheet.show(context),
-                  child: const Icon(
+                  child: Icon(
                     Icons.notifications_rounded,
-                    color: Colors.black,
+                    color: context.colors.textPrimary,
                     size: 20,
                   ),
                 ),
@@ -56,7 +57,7 @@ class DashboardHeader extends StatelessWidget {
                     width: 36,
                     height: 36,
                     decoration: const BoxDecoration(
-                      color: Color(0xFFACCFA3),
+                      color: AppColors.accent,
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(Icons.add, color: Colors.white, size: 20),

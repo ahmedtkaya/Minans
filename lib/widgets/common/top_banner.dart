@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import '../../theme/app_colors.dart';
 
 /// Ekranın üstünden kayarak gelen, birkaç saniye sonra
 /// kendiliğinden kaybolan bildirim banner'ı.
@@ -83,11 +84,11 @@ class _TopBannerWidgetState extends State<_TopBannerWidget>
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             decoration: BoxDecoration(
-              color: const Color(0xFFACCFA3),
+              color: AppColors.accent,
               borderRadius: BorderRadius.circular(14),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.12),
+                  color: context.colors.shadow,
                   blurRadius: 12,
                   offset: const Offset(0, 4),
                 ),

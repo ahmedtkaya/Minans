@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../models/asset_model.dart';
+import '../../theme/app_colors.dart';
 
 class AssetListTile extends StatelessWidget {
   final AssetModel asset;
@@ -9,15 +10,13 @@ class AssetListTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final isSell = asset.transactionType == AssetTransactionType.sell;
     final totalValue = asset.quantity * asset.buyPrice;
-    final accentColor = isSell
-        ? const Color(0xFFE24B4A)
-        : const Color(0xFF1D9E75);
+    final accentColor = isSell ? AppColors.danger : const Color(0xFF1D9E75);
 
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.colors.surface,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
           color: Theme.of(context).colorScheme.outline.withOpacity(0.12),

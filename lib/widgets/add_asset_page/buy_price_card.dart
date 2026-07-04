@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../theme/app_colors.dart';
 
 class BuyPriceCard extends StatelessWidget {
   final TextEditingController controller;
@@ -17,7 +18,7 @@ class BuyPriceCard extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.colors.surface,
           borderRadius: BorderRadius.circular(24),
         ),
         child: TextField(
@@ -25,10 +26,10 @@ class BuyPriceCard extends StatelessWidget {
           keyboardType: TextInputType.number,
           textAlign: TextAlign.center,
           style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-          decoration: const InputDecoration(
+          decoration: InputDecoration(
             border: InputBorder.none,
             hintText: "Alış / Satış Fiyatı",
-            hintStyle: TextStyle(color: Colors.grey),
+            hintStyle: TextStyle(color: context.colors.textTertiary),
           ),
         ),
       ),

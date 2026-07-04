@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../models/enums/time_filter_enum.dart';
 import '../../services/firestore_service.dart';
+import '../../theme/app_colors.dart';
 
 class SummaryCards extends StatelessWidget {
   final FirestoreService service;
@@ -22,7 +23,7 @@ class SummaryCards extends StatelessWidget {
               child: _SummaryCard(
                 label: 'Toplam Gider',
                 value: '₺ ${_fmt(expense)}',
-                valueColor: const Color(0xFFE24B4A),
+                valueColor: AppColors.danger,
               ),
             ),
             const SizedBox(width: 10),
@@ -60,9 +61,9 @@ class _SummaryCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.colors.surface,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: Colors.black.withOpacity(0.06), width: 0.5),
+        border: Border.all(color: context.colors.cardBorder, width: 0.5),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

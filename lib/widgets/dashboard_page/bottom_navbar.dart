@@ -53,6 +53,8 @@
 // }
 import 'package:flutter/material.dart';
 
+import '../../theme/app_colors.dart';
+
 class BottomNavBar extends StatelessWidget {
   final int selectedIndex;
   final ValueChanged<int> onTap;
@@ -89,14 +91,14 @@ class BottomNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      decoration: BoxDecoration(
+        color: context.colors.navBarBg,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
         boxShadow: [
           BoxShadow(
-            color: Color(0x0A000000),
+            color: context.colors.shadow,
             blurRadius: 12,
-            offset: Offset(0, -2),
+            offset: const Offset(0, -2),
           ),
         ],
       ),
@@ -109,7 +111,8 @@ class BottomNavBar extends StatelessWidget {
               final index = e.key;
               final item = e.value;
               final isActive = index == selectedIndex;
-              const activeColor = Color(0xFFACCFA3);
+              const activeColor = AppColors.accent;
+              final inactiveColor = context.colors.navBarInactive;
 
               return Expanded(
                 child: GestureDetector(
@@ -121,7 +124,7 @@ class BottomNavBar extends StatelessWidget {
                       Icon(
                         isActive ? item.activeIcon : item.icon,
                         size: 24,
-                        color: isActive ? activeColor : Colors.black38,
+                        color: isActive ? activeColor : inactiveColor,
                       ),
                       const SizedBox(height: 3),
                       Text(
@@ -131,7 +134,7 @@ class BottomNavBar extends StatelessWidget {
                           fontWeight: isActive
                               ? FontWeight.w500
                               : FontWeight.w400,
-                          color: isActive ? activeColor : Colors.black38,
+                          color: isActive ? activeColor : inactiveColor,
                         ),
                       ),
                     ],

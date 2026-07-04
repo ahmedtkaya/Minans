@@ -59,8 +59,6 @@ class _MainPageState extends State<MainPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F6FA),
-
       body: pages[selectedIndex],
 
       bottomNavigationBar: BottomNavBar(

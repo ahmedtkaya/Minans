@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../services/firestore_service.dart';
 import '../../models/enums/time_filter_enum.dart';
+import '../../theme/app_colors.dart';
 
 class IncomeExpenseCards extends StatelessWidget {
   final TimeFilterType filter;
@@ -23,6 +24,7 @@ class IncomeExpenseCards extends StatelessWidget {
             children: [
               Expanded(
                 child: _card(
+                  context,
                   title: "Gelir",
                   amount: income,
                   icon: Icons.arrow_downward,
@@ -32,6 +34,7 @@ class IncomeExpenseCards extends StatelessWidget {
               const SizedBox(width: 10),
               Expanded(
                 child: _card(
+                  context,
                   title: "Gider",
                   amount: expense,
                   icon: Icons.arrow_upward,
@@ -45,7 +48,8 @@ class IncomeExpenseCards extends StatelessWidget {
     );
   }
 
-  Widget _card({
+  Widget _card(
+    BuildContext context, {
     required String title,
     required double amount,
     required IconData icon,
@@ -54,7 +58,7 @@ class IncomeExpenseCards extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.colors.surface,
         borderRadius: BorderRadius.circular(18),
       ),
       child: Row(
