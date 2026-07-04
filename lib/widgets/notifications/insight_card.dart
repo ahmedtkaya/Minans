@@ -8,94 +8,79 @@ class InsightCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = _colors(insight.type);
+    final c = context.colors;
+    final accent = _accent(context, insight.type);
 
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: context.colors.surface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: context.colors.cardBorder, width: 0.5),
+        color: c.surface,
+        borderRadius: BorderRadius.circular(AppColors.radiusM),
+        border: Border.all(color: c.cardBorder),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Tag
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+            padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
             decoration: BoxDecoration(
-              color: colors.bg,
-              borderRadius: BorderRadius.circular(8),
+              color: accent.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(AppColors.radiusS),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(_icon(insight.type), size: 12, color: colors.text),
-                const SizedBox(width: 4),
+                Icon(_icon(insight.type), size: 12, color: accent),
+                const SizedBox(width: 5),
                 Text(
                   insight.tag,
                   style: TextStyle(
                     fontSize: 11,
-                    fontWeight: FontWeight.w500,
-                    color: colors.text,
+                    fontWeight: FontWeight.w700,
+                    color: accent,
                   ),
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 8),
-
-          // Başlık
+          const SizedBox(height: 9),
           Text(
             insight.title,
-            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w700,
+              color: c.textPrimary,
+            ),
           ),
           const SizedBox(height: 4),
-
-          // Açıklama
           Text(
             insight.body,
-            style: TextStyle(
-              fontSize: 13,
-              height: 1.5,
-              color: context.colors.textSecondary,
-            ),
+            style: TextStyle(fontSize: 13, height: 1.55, color: c.textSecondary),
           ),
         ],
       ),
     );
   }
 
-  ({Color bg, Color text}) _colors(InsightType type) {
+  Color _accent(BuildContext context, InsightType type) {
+    final c = context.colors;
     switch (type) {
       case InsightType.warning:
-        return (
-          bg: const Color.fromARGB(255, 248, 37, 0),
-          text: const Color.fromARGB(255, 255, 255, 255),
-        );
+        return c.expense;
       case InsightType.suggestion:
-        return (
-          bg: const Color.fromARGB(255, 238, 155, 12),
-          text: const Color.fromARGB(255, 255, 255, 255),
-        );
+        return c.gold;
       case InsightType.positive:
-        return (
-          bg: const Color.fromARGB(255, 95, 163, 6),
-          text: const Color.fromARGB(255, 255, 255, 255),
-        );
+        return c.income;
       case InsightType.trend:
-        return (
-          bg: const Color.fromARGB(255, 8, 77, 142),
-          text: const Color.fromARGB(255, 255, 255, 255),
-        );
+        return c.chart[7];
     }
   }
 
   IconData _icon(InsightType type) {
     switch (type) {
       case InsightType.warning:
-        return Icons.trending_up_rounded;
+        return Icons.warning_amber_rounded;
       case InsightType.suggestion:
         return Icons.lightbulb_outline_rounded;
       case InsightType.positive:

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../models/asset_model.dart';
 import '../../theme/app_colors.dart';
+import '../../utils/money.dart';
 
 class AssetListTile extends StatelessWidget {
   final AssetModel asset;
@@ -8,94 +9,75 @@ class AssetListTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = context.colors;
     final isSell = asset.transactionType == AssetTransactionType.sell;
     final totalValue = asset.quantity * asset.buyPrice;
-    final accentColor = isSell ? AppColors.danger : const Color(0xFF1D9E75);
+    final accentColor = isSell ? c.expense : c.income;
+    final iconColor = _iconColor(context, asset.type);
 
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      margin: const EdgeInsets.symmetric(vertical: 5),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
       decoration: BoxDecoration(
-        color: context.colors.surface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: Theme.of(context).colorScheme.outline.withOpacity(0.12),
-          width: 0.5,
-        ),
+        color: c.surface,
+        borderRadius: BorderRadius.circular(AppColors.radiusM),
+        border: Border.all(color: c.cardBorder),
       ),
       child: Row(
         children: [
-          // İkon
           Container(
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-              color: _iconBg(asset.type),
-              shape: BoxShape.circle,
+              color: iconColor.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(AppColors.radiusS),
             ),
-            child: Icon(
-              _iconData(asset.type),
-              color: _iconColor(asset.type),
-              size: 22,
-            ),
+            child: Icon(_iconData(asset.type), color: iconColor, size: 22),
           ),
-          const SizedBox(width: 14),
-
-          // İsim + miktar
+          const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   _label(asset.type),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 14,
-                    fontWeight: FontWeight.w500,
+                    fontWeight: FontWeight.w700,
+                    color: c.textPrimary,
                   ),
                 ),
                 const SizedBox(height: 2),
                 Text(
                   '${_fmtQty(asset.quantity)} ${_unit(asset.type)}',
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: Theme.of(
-                      context,
-                    ).colorScheme.onSurface.withOpacity(0.5),
-                  ),
+                  style: TextStyle(fontSize: 12, color: c.textTertiary),
                 ),
               ],
             ),
           ),
-
-          // Fiyat + alım/satım rozeti
           Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    '${isSell ? '-' : '+'}₺ ${_fmtTl(totalValue)}',
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: accentColor,
-                    ),
-                  ),
-                ],
+              Text(
+                formatTRY(isSell ? -totalValue : totalValue, sign: true),
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                  color: accentColor,
+                ),
               ),
               const SizedBox(height: 3),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
                 decoration: BoxDecoration(
-                  color: accentColor.withOpacity(0.1),
-                  borderRadius: BorderRadius.circular(6),
+                  color: accentColor.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(AppColors.radiusS),
                 ),
                 child: Text(
                   isSell ? 'Satım' : 'Alım',
                   style: TextStyle(
                     fontSize: 10,
-                    fontWeight: FontWeight.w500,
+                    fontWeight: FontWeight.w700,
                     color: accentColor,
                   ),
                 ),
@@ -146,35 +128,19 @@ class AssetListTile extends StatelessWidget {
     }
   }
 
-  Color _iconBg(String type) {
+  Color _iconColor(BuildContext context, String type) {
+    final c = context.colors;
     switch (type) {
       case 'gold':
-        return const Color(0xFFFEF3DC);
+        return c.gold;
       case 'usd':
-        return const Color(0xFFDCF5EE);
+        return c.income;
       case 'eur':
-        return const Color(0xFFE6F1FB);
+        return c.chart[7];
       default:
-        return const Color(0xFFF1EFE8);
+        return c.textSecondary;
     }
   }
-
-  Color _iconColor(String type) {
-    switch (type) {
-      case 'gold':
-        return const Color(0xFFBA7517);
-      case 'usd':
-        return const Color(0xFF0F6E56);
-      case 'eur':
-        return const Color(0xFF185FA5);
-      default:
-        return const Color(0xFF5F5E5A);
-    }
-  }
-
-  String _fmtTl(double v) => v
-      .toStringAsFixed(0)
-      .replaceAllMapped(RegExp(r'(\d)(?=(\d{3})+(?!\d))'), (m) => '${m[1]}.');
 
   String _fmtQty(double v) =>
       v % 1 == 0 ? v.toStringAsFixed(0) : v.toStringAsFixed(2);

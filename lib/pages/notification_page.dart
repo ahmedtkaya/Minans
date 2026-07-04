@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../models/ai_insight_model.dart';
 import '../services/gemini_service.dart';
 import '../theme/app_colors.dart';
+import '../widgets/common/app_ui.dart';
 import '../widgets/notifications/insight_card.dart';
 
 class NotificationsPage extends StatefulWidget {
@@ -75,30 +76,30 @@ class _NotificationsPageState extends State<NotificationsPage> {
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
-          'Harcama Analizi',
+          'AI Analiz',
           style: TextStyle(
             fontSize: 17,
-            fontWeight: FontWeight.w600,
+            fontWeight: FontWeight.w700,
             color: context.colors.textPrimary,
           ),
         ),
-        centerTitle: true,
+        centerTitle: false,
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: 8),
             child: IconButton(
               icon: _loading
-                  ? const SizedBox(
+                  ? SizedBox(
                       width: 18,
                       height: 18,
                       child: CircularProgressIndicator(
                         strokeWidth: 2,
-                        color: AppColors.accent,
+                        color: context.colors.accent,
                       ),
                     )
-                  : const Icon(
+                  : Icon(
                       Icons.refresh_rounded,
-                      color: AppColors.accent,
+                      color: context.colors.accent,
                       size: 22,
                     ),
               onPressed: _loading ? null : _refresh,
@@ -116,8 +117,8 @@ class _NotificationsPageState extends State<NotificationsPage> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const CircularProgressIndicator(
-              color: AppColors.accent,
+            CircularProgressIndicator(
+              color: context.colors.accent,
               strokeWidth: 2,
             ),
             const SizedBox(height: 16),
@@ -157,9 +158,9 @@ class _NotificationsPageState extends State<NotificationsPage> {
               const SizedBox(height: 8),
               TextButton(
                 onPressed: _load,
-                child: const Text(
+                child: Text(
                   'Tekrar Dene',
-                  style: TextStyle(color: AppColors.accent),
+                  style: TextStyle(color: context.colors.accent),
                 ),
               ),
             ],
@@ -180,19 +181,59 @@ class _NotificationsPageState extends State<NotificationsPage> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        // Bilgi satırı
-        Padding(
-          padding: const EdgeInsets.only(bottom: 12),
-          child: Text(
-            'Son 3 ay · Minans AI analizi',
-            style: TextStyle(
-              fontSize: 12,
-              color: context.colors.textSecondary,
-            ),
-          ),
-        ),
+        _aiBanner(),
+        const SizedBox(height: 4),
+        const SectionHeader(title: 'Öngörüler'),
         ..._insights.map((i) => InsightCard(insight: i)),
       ],
+    );
+  }
+
+  Widget _aiBanner() {
+    final c = context.colors;
+    return HeroCard(
+      padding: const EdgeInsets.all(18),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.auto_awesome, size: 19),
+              const SizedBox(width: 8),
+              const Expanded(
+                child: Text(
+                  'Minans AI',
+                  style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700),
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                decoration: BoxDecoration(
+                  color: c.onHero.withValues(alpha: 0.16),
+                  borderRadius: BorderRadius.circular(999),
+                ),
+                child: const Text(
+                  'YENİ',
+                  style: TextStyle(
+                    fontSize: 10,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0.5,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Text(
+            'Son 3 ayın harcama alışkanlıklarını analiz ettim. Aşağıdaki öngörüler bugünkü verilerine göre hazırlandı.',
+            style: TextStyle(
+              fontSize: 13,
+              height: 1.6,
+              color: c.onHero.withValues(alpha: 0.92),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

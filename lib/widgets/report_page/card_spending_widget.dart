@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../models/card_model.dart';
 import '../../models/enums/time_filter_enum.dart';
-import '../../models/enums/bank_enum.dart';
 import '../../extensions/bank_extension.dart';
 import '../../services/firestore_service.dart';
 import '../../theme/app_colors.dart';
@@ -56,8 +55,6 @@ class CardSpendingWidget extends StatelessWidget {
               );
             }
 
-            final total = entries.fold(0.0, (s, e) => s + e.value);
-
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -102,7 +99,7 @@ class _MiniCard extends StatelessWidget {
     final isCredit = cardModel?.cardType == 'credit';
     final bg = isCash
         ? const Color(0xFF888780)
-        : (isCredit ? const Color(0xFF4A3FD4) : bank!.color);
+        : bank!.color;
 
     return Container(
       width: 150,
@@ -119,7 +116,7 @@ class _MiniCard extends StatelessWidget {
                   width: 28,
                   height: 28,
                   decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.2),
+                    color: Colors.white.withValues(alpha: 0.2),
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(
@@ -153,7 +150,7 @@ class _MiniCard extends StatelessWidget {
                       width: 24,
                       height: 18,
                       decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.3),
+                        color: Colors.white.withValues(alpha: 0.3),
                         borderRadius: BorderRadius.circular(3),
                       ),
                     ),
@@ -174,7 +171,7 @@ class _MiniCard extends StatelessWidget {
                 : '${bank!.label} · ${isCredit ? 'Kredi' : 'Banka'}',
             style: TextStyle(
               fontSize: 10,
-              color: Colors.white.withOpacity(0.75),
+              color: Colors.white.withValues(alpha: 0.75),
             ),
             overflow: TextOverflow.ellipsis,
           ),

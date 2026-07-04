@@ -11,15 +11,14 @@ class AppTheme {
   static ThemeData get dark => _build(Brightness.dark, AppColors.dark);
 
   static ThemeData _build(Brightness brightness, AppColors colors) {
-    final isDark = brightness == Brightness.dark;
     final colorScheme = ColorScheme.fromSeed(
-      seedColor: AppColors.accent,
+      seedColor: colors.accent,
       brightness: brightness,
       surface: colors.surface,
     );
 
     return ThemeData(
-      fontFamily: 'Roboto',
+      fontFamily: 'SpaceGrotesk',
       brightness: brightness,
       colorScheme: colorScheme,
       scaffoldBackgroundColor: colors.scaffoldBg,
@@ -29,28 +28,38 @@ class AppTheme {
         elevation: 0,
         systemOverlayStyle: overlayStyle(brightness),
       ),
-      dialogTheme: DialogThemeData(backgroundColor: colors.surface),
+      dialogTheme: DialogThemeData(
+        backgroundColor: colors.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppColors.radiusL),
+        ),
+      ),
       bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: colors.surface,
         modalBackgroundColor: colors.surface,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(AppColors.radiusL),
+          ),
+        ),
       ),
       switchTheme: SwitchThemeData(
         thumbColor: WidgetStateProperty.resolveWith(
-          (states) =>
-              states.contains(WidgetState.selected) ? Colors.white : null,
+          (states) => states.contains(WidgetState.selected)
+              ? colors.onAccent
+              : null,
         ),
         trackColor: WidgetStateProperty.resolveWith(
-          (states) => states.contains(WidgetState.selected)
-              ? AppColors.accent
-              : null,
+          (states) =>
+              states.contains(WidgetState.selected) ? colors.accent : null,
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(fillColor: colors.inputFill),
       dividerColor: colors.cardBorder,
       datePickerTheme: DatePickerThemeData(
         backgroundColor: colors.surface,
-        headerBackgroundColor: AppColors.accent,
-        headerForegroundColor: isDark ? Colors.black87 : Colors.white,
+        headerBackgroundColor: colors.accent,
+        headerForegroundColor: colors.onAccent,
       ),
     );
   }

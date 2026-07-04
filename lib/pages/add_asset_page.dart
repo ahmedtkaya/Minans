@@ -176,7 +176,7 @@ class _AddAssetPageState extends State<AddAssetPage> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(msg),
-        backgroundColor: AppColors.danger,
+        backgroundColor: context.colors.expense,
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
@@ -201,14 +201,14 @@ class _ModeSelector extends StatelessWidget {
           _ModeButton(
             label: 'Alım',
             isSelected: mode == _TransactionMode.buy,
-            color: AppColors.accent,
+            color: context.colors.accent,
             onTap: () => onChanged(_TransactionMode.buy),
           ),
           const SizedBox(width: 10),
           _ModeButton(
             label: 'Satım',
             isSelected: mode == _TransactionMode.sell,
-            color: const Color(0xFFE88080),
+            color: context.colors.accent,
             onTap: () => onChanged(_TransactionMode.sell),
           ),
         ],
@@ -251,8 +251,10 @@ class _ModeButton extends StatelessWidget {
               label,
               style: TextStyle(
                 fontSize: 15,
-                fontWeight: FontWeight.w600,
-                color: isSelected ? Colors.white : context.colors.textSecondary,
+                fontWeight: FontWeight.w700,
+                color: isSelected
+                    ? context.colors.onAccent
+                    : context.colors.textSecondary,
               ),
             ),
           ),
@@ -319,7 +321,7 @@ class _SellSummaryCard extends StatelessWidget {
             borderRadius: BorderRadius.circular(20),
             border: Border.all(
               color: hasError
-                  ? AppColors.danger.withOpacity(0.4)
+                  ? context.colors.expense.withValues(alpha: 0.4)
                   : context.colors.cardBorder,
               width: 0.5,
             ),
@@ -337,7 +339,7 @@ class _SellSummaryCard extends StatelessWidget {
                 context,
                 'Satılacak Miktar',
                 quantity > 0 ? '- ${_fmt(quantity)} $unit' : '-',
-                const Color(0xFFE88080),
+                context.colors.expense,
               ),
               const SizedBox(height: 8),
               _row(
@@ -367,7 +369,7 @@ class _SellSummaryCard extends StatelessWidget {
                 context,
                 'Kalan Miktar',
                 hasError ? 'Yetersiz!' : '${_fmt(remaining)} $unit',
-                hasError ? AppColors.danger : AppColors.accent,
+                hasError ? context.colors.expense : context.colors.accent,
                 bold: true,
               ),
               if (showProfit) ...[
@@ -376,7 +378,7 @@ class _SellSummaryCard extends StatelessWidget {
                   context,
                   isPos ? 'Tahmini Kar' : 'Tahmini Zarar',
                   '${isPos ? '+' : ''}₺ ${_fmtPrice(profit)}',
-                  isPos ? const Color(0xFF1D9E75) : AppColors.danger,
+                  isPos ? context.colors.income : context.colors.expense,
                   bold: true,
                 ),
               ],

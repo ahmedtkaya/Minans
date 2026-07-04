@@ -44,8 +44,8 @@ class RecurringPaymentSelector extends StatelessWidget {
               final isSelected = selectedPaymentId == payment.id;
               final isIncome = payment.type == 'income';
               final color = isIncome
-                  ? const Color(0xFF4CAF50)
-                  : AppColors.danger;
+                  ? context.colors.income
+                  : context.colors.expense;
 
               return GestureDetector(
                 onTap: () => onSelect(payment),

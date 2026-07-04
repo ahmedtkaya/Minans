@@ -15,13 +15,15 @@ class CategoryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = context.colors;
+    final color = c.chart[_chartIndex(category)];
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: context.colors.surface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: context.colors.cardBorder, width: 0.5),
+        color: c.surface,
+        borderRadius: BorderRadius.circular(AppColors.radiusM),
+        border: Border.all(color: c.cardBorder),
       ),
       child: Column(
         children: [
@@ -31,14 +33,10 @@ class CategoryCard extends StatelessWidget {
                 width: 34,
                 height: 34,
                 decoration: BoxDecoration(
-                  color: _iconBg(category),
-                  shape: BoxShape.circle,
+                  color: color.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(AppColors.radiusS),
                 ),
-                child: Icon(
-                  _iconData(category),
-                  color: _iconColor(category),
-                  size: 17,
-                ),
+                child: Icon(_iconData(category), color: color, size: 17),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -59,7 +57,7 @@ class CategoryCard extends StatelessWidget {
                         fontSize: 11,
                         color: Theme.of(
                           context,
-                        ).colorScheme.onSurface.withOpacity(0.45),
+                        ).colorScheme.onSurface.withValues(alpha: 0.45),
                       ),
                     ),
                   ],
@@ -67,10 +65,10 @@ class CategoryCard extends StatelessWidget {
               ),
               Text(
                 '-₺ ${_fmt(amount)}',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
-                  color: AppColors.danger,
+                  color: context.colors.expense,
                 ),
               ),
             ],
@@ -81,8 +79,8 @@ class CategoryCard extends StatelessWidget {
             child: LinearProgressIndicator(
               value: percent / 100,
               minHeight: 4,
-              backgroundColor: context.colors.cardBorder,
-              valueColor: AlwaysStoppedAnimation<Color>(_iconColor(category)),
+              backgroundColor: c.surfaceVariant,
+              valueColor: AlwaysStoppedAnimation<Color>(color),
             ),
           ),
         ],
@@ -130,50 +128,22 @@ class CategoryCard extends StatelessWidget {
     }
   }
 
-  static Color _iconBg(String cat) {
-    switch (cat) {
-      case 'food':
-        return const Color(0xFFFEF3DC);
-      case 'market':
-        return const Color(0xFFE1F5EE);
-      case 'transport':
-        return const Color(0xFFE6F1FB);
-      case 'health':
-        return const Color(0xFFFCEBEB);
-      case 'entertainment':
-        return const Color(0xFFEEEDFE);
-      case 'shopping':
-        return const Color(0xFFEAF3DE);
-      case 'savings':
-        return const Color(0xFFFBEAF0);
-      case 'creditcard':
-        return const Color(0xFFF1EFE8);
-      default:
-        return const Color(0xFFF1EFE8);
-    }
-  }
-
-  static Color _iconColor(String cat) {
-    switch (cat) {
-      case 'food':
-        return const Color(0xFFBA7517);
-      case 'market':
-        return const Color(0xFF0F6E56);
-      case 'transport':
-        return const Color(0xFF185FA5);
-      case 'health':
-        return const Color(0xFFE24B4A);
-      case 'entertainment':
-        return const Color(0xFF534AB7);
-      case 'education':
-        return const Color(0xFF3B6D11);
-      case 'clothing':
-        return const Color(0xFF993556);
-      case 'bills':
-        return const Color(0xFF5F5E5A);
-      default:
-        return const Color(0xFF5F5E5A);
-    }
+  /// Kategoriyi mono grafik paletindeki (0-7) bir renge eşler.
+  static int _chartIndex(String cat) {
+    const map = {
+      'food': 0,
+      'market': 1,
+      'transport': 2,
+      'health': 3,
+      'entertainment': 4,
+      'shopping': 5,
+      'savings': 6,
+      'creditcard': 7,
+      'education': 1,
+      'other': 7,
+      'asset_sale': 6,
+    };
+    return map[cat] ?? (cat.hashCode.abs() % 8);
   }
 
   static String _fmt(double v) => v

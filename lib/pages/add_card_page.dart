@@ -67,7 +67,7 @@ class _AddCardPageState extends State<AddCardPage> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(msg),
-        backgroundColor: AppColors.danger,
+        backgroundColor: context.colors.expense,
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
@@ -77,6 +77,7 @@ class _AddCardPageState extends State<AddCardPage> {
   void _pickBank() async {
     final picked = await showModalBottomSheet<BankType>(
       context: context,
+      isScrollControlled: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -87,8 +88,7 @@ class _AddCardPageState extends State<AddCardPage> {
 
   @override
   Widget build(BuildContext context) {
-    final isCredit = _cardType == CardType.credit;
-    final accent = isCredit ? const Color(0xFF4A3FD4) : AppColors.accent;
+    final accent = context.colors.accent;
 
     return Scaffold(
       appBar: AppBar(),
@@ -117,7 +117,7 @@ class _AddCardPageState extends State<AddCardPage> {
                     label: 'Banka Kartı',
                     icon: Icons.account_balance_wallet_outlined,
                     isSelected: _cardType == CardType.debit,
-                    color: AppColors.accent,
+                    color: context.colors.accent,
                     onTap: () => setState(() => _cardType = CardType.debit),
                   ),
                 ),
@@ -127,7 +127,7 @@ class _AddCardPageState extends State<AddCardPage> {
                     label: 'Kredi Kartı',
                     icon: Icons.credit_card_outlined,
                     isSelected: _cardType == CardType.credit,
-                    color: const Color(0xFF4A3FD4),
+                    color: context.colors.accent,
                     onTap: () => setState(() => _cardType = CardType.credit),
                   ),
                 ),
@@ -167,17 +167,23 @@ class _AddCardPageState extends State<AddCardPage> {
                 // Banka seçimi
                 GestureDetector(
                   onTap: _pickBank,
+                  behavior: HitTestBehavior.opaque,
                   child: _FormField(
                     icon: Icons.account_balance_outlined,
                     label: 'Banka',
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
-                        Text(
-                          _bank.label,
-                          style: const TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w500,
+                        Flexible(
+                          child: Text(
+                            _bank.label,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            textAlign: TextAlign.end,
+                            style: const TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w500,
+                            ),
                           ),
                         ),
                         const SizedBox(width: 4),
@@ -202,26 +208,27 @@ class _AddCardPageState extends State<AddCardPage> {
                 onPressed: _isSaving ? null : _save,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: accent,
-                  foregroundColor: Colors.white,
+                  foregroundColor: context.colors.onAccent,
                   elevation: 0,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(AppColors.radiusL),
                   ),
                 ),
                 child: _isSaving
-                    ? const SizedBox(
+                    ? SizedBox(
                         width: 20,
                         height: 20,
                         child: CircularProgressIndicator(
                           strokeWidth: 2,
-                          color: Colors.white,
+                          color: context.colors.onAccent,
                         ),
                       )
-                    : const Text(
+                    : Text(
                         'Kaydet',
                         style: TextStyle(
                           fontSize: 15,
-                          fontWeight: FontWeight.w500,
+                          fontWeight: FontWeight.w700,
+                          color: context.colors.onAccent,
                         ),
                       ),
               ),
@@ -258,114 +265,115 @@ class _BankPicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      color: context.colors.surface,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const SizedBox(height: 12),
-          Container(
-            width: 36,
-            height: 4,
-            decoration: BoxDecoration(
-              color: context.colors.cardBorder,
-              borderRadius: BorderRadius.circular(2),
+    return ConstrainedBox(
+      constraints: BoxConstraints(
+        maxHeight: MediaQuery.of(context).size.height * 0.85,
+      ),
+      child: Container(
+        color: context.colors.surface,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const SizedBox(height: 12),
+            Container(
+              width: 36,
+              height: 4,
+              decoration: BoxDecoration(
+                color: context.colors.cardBorder,
+                borderRadius: BorderRadius.circular(2),
+              ),
             ),
-          ),
-          const SizedBox(height: 16),
-          const Text(
-            'Banka Seç',
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-          ),
-          const SizedBox(height: 16),
-          Container(
-            color: context.colors.surface,
-            constraints: BoxConstraints(
-              maxHeight: MediaQuery.of(context).size.height * 0.5,
+            const SizedBox(height: 16),
+            const Text(
+              'Banka Seç',
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
             ),
-            child: GridView.count(
-              crossAxisCount: 4,
-              shrinkWrap: true,
-              mainAxisSpacing: 12,
-              crossAxisSpacing: 12,
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              physics: const BouncingScrollPhysics(),
-              childAspectRatio: 0.9,
-              children: BankType.values.map((b) {
-                final isSelected = b == selected;
-                return GestureDetector(
-                  onTap: () => Navigator.pop(context, b),
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: isSelected
-                          ? b.color.withOpacity(0.15)
-                          : context.colors.surfaceVariant,
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(
-                        color: isSelected ? b.color : Colors.transparent,
-                        width: 2,
+            const SizedBox(height: 16),
+            Flexible(
+              child: GridView.count(
+                crossAxisCount: 4,
+                shrinkWrap: true,
+                mainAxisSpacing: 12,
+                crossAxisSpacing: 12,
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                physics: const BouncingScrollPhysics(),
+                childAspectRatio: 0.82,
+                children: BankType.values.map((b) {
+                  final isSelected = b == selected;
+                  return GestureDetector(
+                    onTap: () => Navigator.pop(context, b),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: isSelected
+                            ? b.color.withValues(alpha: 0.15)
+                            : context.colors.surfaceVariant,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                          color: isSelected ? b.color : Colors.transparent,
+                          width: 2,
+                        ),
                       ),
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Container(
-                          width: 40,
-                          height: 40,
-                          padding: b.logoAsset != null
-                              ? const EdgeInsets.all(6)
-                              : null,
-                          decoration: BoxDecoration(
-                            color: b.logoAsset != null
-                                ? Colors.white
-                                : b.color.withOpacity(0.15),
-                            shape: BoxShape.circle,
-                          ),
-                          child: b.logoAsset != null
-                              ? Image.asset(
-                                  b.logoAsset!,
-                                  fit: BoxFit.contain,
-                                  cacheWidth: 112,
-                                  errorBuilder: (_, _, _) => Icon(
+                      padding: const EdgeInsets.symmetric(vertical: 6),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Container(
+                            width: 40,
+                            height: 40,
+                            padding: b.logoAsset != null
+                                ? const EdgeInsets.all(6)
+                                : null,
+                            decoration: BoxDecoration(
+                              color: b.logoAsset != null
+                                  ? Colors.white
+                                  : b.color.withValues(alpha: 0.15),
+                              shape: BoxShape.circle,
+                            ),
+                            child: b.logoAsset != null
+                                ? Image.asset(
+                                    b.logoAsset!,
+                                    fit: BoxFit.contain,
+                                    cacheWidth: 112,
+                                    errorBuilder: (_, _, _) => Icon(
+                                      Icons.account_balance_outlined,
+                                      size: 20,
+                                      color: b.color,
+                                    ),
+                                  )
+                                : Icon(
                                     Icons.account_balance_outlined,
                                     size: 20,
                                     color: b.color,
                                   ),
-                                )
-                              : Icon(
-                                  Icons.account_balance_outlined,
-                                  size: 20,
-                                  color: b.color,
-                                ),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          b.label,
-                          style: const TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w500,
                           ),
-                          textAlign: TextAlign.center,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                        if (isSelected) ...[
-                          const SizedBox(height: 4),
-                          const Icon(
-                            Icons.check_rounded,
-                            color: AppColors.accent,
-                            size: 16,
+                          const SizedBox(height: 8),
+                          Flexible(
+                            child: Text(
+                              b.label,
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: isSelected
+                                    ? FontWeight.w700
+                                    : FontWeight.w500,
+                                color: isSelected
+                                    ? context.colors.textPrimary
+                                    : context.colors.textSecondary,
+                              ),
+                              textAlign: TextAlign.center,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                            ),
                           ),
                         ],
-                      ],
+                      ),
                     ),
-                  ),
-                );
-              }).toList(),
+                  );
+                }).toList(),
+              ),
             ),
-          ),
-          const SizedBox(height: 16),
-        ],
+            const SizedBox(height: 16),
+          ],
+        ),
       ),
     );
   }
@@ -426,8 +434,9 @@ class _FormField extends StatelessWidget {
           label,
           style: TextStyle(fontSize: 13, color: context.colors.textSecondary),
         ),
-        const Spacer(),
-        SizedBox(width: 120, child: child), // ← sabit genişlik
+        const SizedBox(width: 12),
+        // Değer alanı kalan genişliği alır; uzun içerik taşmaz.
+        Expanded(child: child),
       ],
     ),
   );
@@ -467,15 +476,19 @@ class _TypeChip extends StatelessWidget {
           Icon(
             icon,
             size: 20,
-            color: isSelected ? Colors.white : context.colors.textSecondary,
+            color: isSelected
+                ? context.colors.onAccent
+                : context.colors.textSecondary,
           ),
           const SizedBox(height: 4),
           Text(
             label,
             style: TextStyle(
               fontSize: 12,
-              fontWeight: FontWeight.w500,
-              color: isSelected ? Colors.white : context.colors.textSecondary,
+              fontWeight: FontWeight.w700,
+              color: isSelected
+                  ? context.colors.onAccent
+                  : context.colors.textSecondary,
             ),
           ),
         ],
