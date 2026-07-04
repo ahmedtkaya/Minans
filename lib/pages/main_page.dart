@@ -7,6 +7,8 @@ import '../services/firestore_service.dart';
 import '../services/notification_service.dart';
 import '../widgets/common/top_banner.dart';
 import '../widgets/dashboard_page/bottom_navbar.dart';
+import 'add_asset_page.dart';
+import 'add_transaction_page.dart';
 import 'dashboard_page.dart';
 import 'reports_page.dart';
 import 'savings_page.dart';
@@ -56,6 +58,15 @@ class _MainPageState extends State<MainPage> {
     const ProfilePage(),
   ];
 
+  /// Ortadaki (+) FAB bağlama duyarlı: Birikim sekmesinde varlık ekle,
+  /// diğer sekmelerde işlem ekle.
+  void _openAdd() {
+    final page = selectedIndex == 2
+        ? const AddAssetPage()
+        : const AddTransactionPage();
+    Navigator.push(context, MaterialPageRoute(builder: (_) => page));
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -66,6 +77,7 @@ class _MainPageState extends State<MainPage> {
         onTap: (i) {
           setState(() => selectedIndex = i);
         },
+        onAdd: _openAdd,
       ),
     );
   }

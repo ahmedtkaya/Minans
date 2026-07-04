@@ -26,7 +26,7 @@ class TotalSummaryCard extends StatelessWidget {
         color: context.colors.surface,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: Theme.of(context).colorScheme.outline.withOpacity(0.12),
+          color: Theme.of(context).colorScheme.outline.withValues(alpha: 0.12),
           width: 0.5,
         ),
       ),
@@ -60,7 +60,7 @@ class TotalSummaryCard extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 12),
             child: Divider(
               thickness: 0.5,
-              color: Theme.of(context).colorScheme.outline.withOpacity(0.15),
+              color: Theme.of(context).colorScheme.outline.withValues(alpha: 0.15),
             ),
           ),
           Row(
@@ -80,8 +80,8 @@ class TotalSummaryCard extends StatelessWidget {
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   color: isEmpty
-                      ? Theme.of(context).colorScheme.onSurface.withOpacity(0.3)
-                      : AppColors.accent,
+                      ? Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.3)
+                      : context.colors.accent,
                 ),
               ),
             ],
@@ -95,7 +95,7 @@ class TotalSummaryCard extends StatelessWidget {
     text,
     style: TextStyle(
       fontSize: 13,
-      color: Theme.of(context).colorScheme.onSurface.withOpacity(0.45),
+      color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.45),
     ),
   );
 
@@ -106,7 +106,7 @@ class TotalSummaryCard extends StatelessWidget {
           fontSize: 13,
           fontWeight: FontWeight.w500,
           color: subtle
-              ? Theme.of(context).colorScheme.onSurface.withOpacity(0.3)
+              ? Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.3)
               : Theme.of(context).colorScheme.onSurface,
         ),
       );

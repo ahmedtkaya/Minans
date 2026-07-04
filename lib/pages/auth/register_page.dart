@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../services/auth_service.dart';
 import '../../theme/app_colors.dart';
 import '../../widgets/auth/auth_text_field.dart';
+import '../../widgets/auth/brand_mark.dart';
 import '../main_page.dart';
 import 'login_page.dart';
 
@@ -73,7 +74,7 @@ class _RegisterPageState extends State<RegisterPage> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(msg),
-        backgroundColor: AppColors.danger,
+        backgroundColor: context.colors.expense,
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
@@ -88,24 +89,10 @@ class _RegisterPageState extends State<RegisterPage> {
           padding: const EdgeInsets.symmetric(horizontal: 24),
           child: Column(
             children: [
-              const SizedBox(height: 48),
+              const SizedBox(height: 52),
 
-              // Logo
-              Container(
-                width: 152,
-                height: 152,
-                decoration: BoxDecoration(
-                  // color: const Color(0xFFACCFA3),
-                  borderRadius: BorderRadius.circular(22),
-                ),
-                child: Image.asset('assets/logo.png', height: 350),
-              ),
-              const SizedBox(height: 16),
-              // const Text(
-              //   'Minans',
-              //   style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700),
-              // ),
-              const SizedBox(height: 6),
+              const BrandMark(),
+              const SizedBox(height: 20),
               Text(
                 'Yeni hesap oluştur',
                 style: TextStyle(
@@ -113,7 +100,7 @@ class _RegisterPageState extends State<RegisterPage> {
                   color: context.colors.textSecondary,
                 ),
               ),
-              const SizedBox(height: 36),
+              const SizedBox(height: 34),
 
               // Ad - Soyad yan yana
               Row(
@@ -164,27 +151,28 @@ class _RegisterPageState extends State<RegisterPage> {
                 child: ElevatedButton(
                   onPressed: _isLoading ? null : _register,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.accent,
-                    foregroundColor: Colors.white,
+                    backgroundColor: context.colors.accent,
+                    foregroundColor: context.colors.onAccent,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: BorderRadius.circular(AppColors.radiusL),
                     ),
                   ),
                   child: _isLoading
-                      ? const SizedBox(
+                      ? SizedBox(
                           width: 20,
                           height: 20,
                           child: CircularProgressIndicator(
                             strokeWidth: 2,
-                            color: Colors.white,
+                            color: context.colors.onAccent,
                           ),
                         )
-                      : const Text(
+                      : Text(
                           'Kayıt Ol',
                           style: TextStyle(
                             fontSize: 15,
-                            fontWeight: FontWeight.w500,
+                            fontWeight: FontWeight.w700,
+                            color: context.colors.onAccent,
                           ),
                         ),
                 ),
@@ -207,12 +195,12 @@ class _RegisterPageState extends State<RegisterPage> {
                       context,
                       MaterialPageRoute(builder: (_) => const LoginPage()),
                     ),
-                    child: const Text(
+                    child: Text(
                       'Giriş Yap',
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
-                        color: AppColors.accent,
+                        color: context.colors.accent,
                       ),
                     ),
                   ),

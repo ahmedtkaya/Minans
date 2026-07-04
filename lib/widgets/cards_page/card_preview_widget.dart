@@ -18,7 +18,7 @@ class CardPreviewWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isCredit = cardType == CardType.credit;
-    final bgColor = isCredit ? const Color(0xFF4A3FD4) : bank.color;
+    final bgColor = bank.color;
 
     return Container(
       width: double.infinity,
@@ -55,7 +55,7 @@ class CardPreviewWidget extends StatelessWidget {
                   width: 36,
                   height: 28,
                   decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.3),
+                    color: Colors.white.withValues(alpha: 0.3),
                     borderRadius: BorderRadius.circular(5),
                   ),
                 ),
@@ -82,7 +82,7 @@ class CardPreviewWidget extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w500,
-                  color: Colors.white.withOpacity(0.9),
+                  color: Colors.white.withValues(alpha: 0.9),
                 ),
               ),
               Text(
@@ -90,7 +90,7 @@ class CardPreviewWidget extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 10,
                   letterSpacing: 1,
-                  color: Colors.white.withOpacity(0.7),
+                  color: Colors.white.withValues(alpha: 0.7),
                 ),
               ),
             ],

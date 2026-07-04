@@ -62,7 +62,7 @@ class _DateRangeDropdownState extends State<DateRangeDropdown> {
             data: Theme.of(context).copyWith(
               colorScheme: Theme.of(
                 context,
-              ).colorScheme.copyWith(primary: const Color(0xFF4A3FD4)),
+              ).colorScheme.copyWith(primary: context.colors.accent),
             ),
             child: child!,
           ),
@@ -117,17 +117,17 @@ class _DateRangeDropdownState extends State<DateRangeDropdown> {
           color: context.colors.surface,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
-            color: Theme.of(context).colorScheme.outline.withOpacity(0.15),
+            color: Theme.of(context).colorScheme.outline.withValues(alpha: 0.15),
             width: 0.5,
           ),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(
+            Icon(
               Icons.date_range_rounded,
               size: 18,
-              color: Color(0xFF4A3FD4),
+              color: context.colors.accent,
             ),
             const SizedBox(width: 8),
             Text(

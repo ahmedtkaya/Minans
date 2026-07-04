@@ -120,17 +120,17 @@ class _ExpenseAnalysisSheetState extends State<ExpenseAnalysisSheet> {
                 ),
                 IconButton(
                   icon: _loading
-                      ? const SizedBox(
+                      ? SizedBox(
                           width: 18,
                           height: 18,
                           child: CircularProgressIndicator(
                             strokeWidth: 2,
-                            color: AppColors.accent,
+                            color: context.colors.accent,
                           ),
                         )
-                      : const Icon(
+                      : Icon(
                           Icons.refresh_rounded,
-                          color: AppColors.accent,
+                          color: context.colors.accent,
                           size: 22,
                         ),
                   onPressed: _loading ? null : _refresh,
@@ -151,8 +151,8 @@ class _ExpenseAnalysisSheetState extends State<ExpenseAnalysisSheet> {
         Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const CircularProgressIndicator(
-              color: AppColors.accent,
+            CircularProgressIndicator(
+              color: context.colors.accent,
               strokeWidth: 2,
             ),
             const SizedBox(height: 16),
@@ -192,9 +192,9 @@ class _ExpenseAnalysisSheetState extends State<ExpenseAnalysisSheet> {
               const SizedBox(height: 8),
               TextButton(
                 onPressed: _load,
-                child: const Text(
+                child: Text(
                   'Tekrar Dene',
-                  style: TextStyle(color: AppColors.accent),
+                  style: TextStyle(color: context.colors.accent),
                 ),
               ),
             ],

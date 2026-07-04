@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../../pages/add_asset_page.dart';
 import '../../theme/app_colors.dart';
 
 class AssetsAppBar extends StatelessWidget implements PreferredSizeWidget {
@@ -14,12 +13,12 @@ class AssetsAppBar extends StatelessWidget implements PreferredSizeWidget {
       backgroundColor: Colors.transparent,
       elevation: 0,
 
-      title: const Text(
+      title: Text(
         'Minans',
         style: TextStyle(
           fontSize: 18,
           fontWeight: FontWeight.w600,
-          color: AppColors.accent,
+          color: context.colors.accent,
         ),
       ),
       centerTitle: true,
@@ -39,9 +38,9 @@ class AssetsAppBar extends StatelessWidget implements PreferredSizeWidget {
               width: 36,
               height: 36,
               decoration: BoxDecoration(
-                color: AppColors.accent,
+                color: context.colors.accent,
                 shape: BoxShape.circle,
-                border: Border.all(color: AppColors.accent),
+                border: Border.all(color: context.colors.accent),
               ),
               child: const Icon(Icons.add, size: 20, color: Colors.white),
             ),

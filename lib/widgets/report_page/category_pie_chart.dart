@@ -160,7 +160,7 @@ class _CategoryPieChartState extends State<CategoryPieChart> {
     final amount = showCategory ? sorted[_touched].value : total;
     final color = showCategory
         ? _color(sorted[_touched].key)
-        : AppColors.danger;
+        : context.colors.expense;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -202,29 +202,24 @@ class _CategoryPieChartState extends State<CategoryPieChart> {
     return map[cat] ?? cat;
   }
 
-  static Color _color(String cat) {
-    switch (cat) {
-      case 'food':
-        return const Color(0xFFBA7517);
-      case 'market':
-        return const Color(0xFF0F6E56);
-      case 'transport':
-        return const Color(0xFF185FA5);
-      case 'health':
-        return const Color(0xFFE24B4A);
-      case 'entertainment':
-        return const Color(0xFF534AB7);
-      case 'education':
-        return const Color(0xFF3B6D11);
-      case 'shopping':
-        return const Color(0xFF993556);
-      case 'savings':
-        return const Color(0xFFB2386E);
-      case 'creditcard':
-        return const Color(0xFF7A6A4F);
-      default:
-        return const Color(0xFF8A8985);
-    }
+  Color _color(String cat) => context.colors.chart[_chartIndex(cat)];
+
+  /// Kategoriyi mono grafik paletindeki (0-7) bir renge eşler.
+  static int _chartIndex(String cat) {
+    const map = {
+      'food': 0,
+      'market': 1,
+      'transport': 2,
+      'health': 3,
+      'entertainment': 4,
+      'shopping': 5,
+      'savings': 6,
+      'creditcard': 7,
+      'education': 1,
+      'other': 7,
+      'asset_sale': 6,
+    };
+    return map[cat] ?? (cat.hashCode.abs() % 8);
   }
 
   static String _fmt(double v) => v

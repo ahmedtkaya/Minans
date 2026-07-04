@@ -26,7 +26,7 @@ class AssetDateField extends StatelessWidget {
           ),
           child: Row(
             children: [
-              const Icon(Icons.calendar_today, color: Color(0xFFFFC85C)),
+              Icon(Icons.calendar_today_rounded, size: 20, color: context.colors.gold),
               const SizedBox(width: 12),
               Text(
                 "Tarih",
@@ -110,7 +110,7 @@ class AssetDateField extends StatelessWidget {
                   Theme(
                     data: Theme.of(context).copyWith(
                       colorScheme: Theme.of(context).colorScheme.copyWith(
-                        primary: AppColors.accent,
+                        primary: context.colors.accent,
                         onPrimary: Colors.white,
                       ),
                     ),
@@ -132,7 +132,7 @@ class AssetDateField extends StatelessWidget {
                     height: 55,
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.accent,
+                        backgroundColor: context.colors.accent,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(18),
                         ),

@@ -18,15 +18,16 @@ class DateField extends StatelessWidget {
       child: GestureDetector(
         onTap: () => _openPicker(context),
         child: Container(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
             color: context.colors.surface,
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(AppColors.radiusM),
             border: Border.all(color: context.colors.cardBorder),
           ),
           child: Row(
             children: [
-              const Icon(Icons.calendar_today, color: Color(0xFFFFC85C)),
+              Icon(Icons.calendar_today_rounded,
+                  size: 20, color: context.colors.gold),
               const SizedBox(width: 12),
               Text(
                 "Tarih",
@@ -110,8 +111,8 @@ class DateField extends StatelessWidget {
                   Theme(
                     data: Theme.of(context).copyWith(
                       colorScheme: Theme.of(context).colorScheme.copyWith(
-                        primary: AppColors.accent,
-                        onPrimary: Colors.white,
+                        primary: context.colors.accent,
+                        onPrimary: context.colors.onAccent,
                       ),
                     ),
                     child: CalendarDatePicker(
@@ -132,21 +133,22 @@ class DateField extends StatelessWidget {
                     height: 55,
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.accent,
+                        backgroundColor: context.colors.accent,
+                        elevation: 0,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(18),
+                          borderRadius: BorderRadius.circular(AppColors.radiusL),
                         ),
                       ),
                       onPressed: () {
                         onSelect(tempDate);
                         Navigator.pop(context);
                       },
-                      child: const Text(
+                      child: Text(
                         "Seç",
                         style: TextStyle(
                           fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.white,
+                          fontWeight: FontWeight.w700,
+                          color: context.colors.onAccent,
                         ),
                       ),
                     ),

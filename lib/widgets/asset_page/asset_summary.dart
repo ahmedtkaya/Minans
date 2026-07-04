@@ -85,8 +85,8 @@ class AssetSummaryRowState extends State<AssetSummaryRow> {
                   child: _SpotCard(
                     label: 'Altın/gram',
                     price: _prices!.goldTry,
-                    iconBg: const Color(0xFFFAEEDA),
-                    iconColor: const Color(0xFFBA7517),
+                    iconBg: context.colors.gold.withValues(alpha: 0.14),
+                    iconColor: context.colors.gold,
                     icon: Icons.savings,
                   ),
                 ),
@@ -95,8 +95,8 @@ class AssetSummaryRowState extends State<AssetSummaryRow> {
                   child: _SpotCard(
                     label: 'USD/TRY',
                     price: _prices!.usdTry,
-                    iconBg: const Color(0xFFE1F5EE),
-                    iconColor: const Color(0xFF0F6E56),
+                    iconBg: context.colors.income.withValues(alpha: 0.14),
+                    iconColor: context.colors.income,
                     icon: Icons.attach_money_rounded,
                   ),
                 ),
@@ -105,8 +105,8 @@ class AssetSummaryRowState extends State<AssetSummaryRow> {
                   child: _SpotCard(
                     label: 'EUR/TRY',
                     price: _prices!.eurTry,
-                    iconBg: const Color(0xFFE6F1FB),
-                    iconColor: const Color(0xFF185FA5),
+                    iconBg: context.colors.chart[7].withValues(alpha: 0.14),
+                    iconColor: context.colors.chart[7],
                     icon: Icons.euro_rounded,
                   ),
                 ),
@@ -134,8 +134,8 @@ class AssetSummaryRowState extends State<AssetSummaryRow> {
                   profit: _prices != null
                       ? _sum('gold').qty * _prices!.goldTry - _sum('gold').cost
                       : null,
-                  iconBg: const Color(0xFFFAEEDA),
-                  iconColor: const Color(0xFFBA7517),
+                  iconBg: context.colors.gold.withValues(alpha: 0.14),
+                  iconColor: context.colors.gold,
                   icon: Icons.savings,
                 ),
               ),
@@ -150,8 +150,8 @@ class AssetSummaryRowState extends State<AssetSummaryRow> {
                   profit: _prices != null
                       ? _sum('usd').qty * _prices!.usdTry - _sum('usd').cost
                       : null,
-                  iconBg: const Color(0xFFE1F5EE),
-                  iconColor: const Color(0xFF0F6E56),
+                  iconBg: context.colors.income.withValues(alpha: 0.14),
+                  iconColor: context.colors.income,
                   icon: Icons.attach_money_rounded,
                 ),
               ),
@@ -166,8 +166,8 @@ class AssetSummaryRowState extends State<AssetSummaryRow> {
                   profit: _prices != null
                       ? _sum('eur').qty * _prices!.eurTry - _sum('eur').cost
                       : null,
-                  iconBg: const Color(0xFFE6F1FB),
-                  iconColor: const Color(0xFF185FA5),
+                  iconBg: context.colors.chart[7].withValues(alpha: 0.14),
+                  iconColor: context.colors.chart[7],
                   icon: Icons.euro_rounded,
                 ),
               ),
@@ -212,7 +212,7 @@ class _SpotCard extends StatelessWidget {
         color: context.colors.surface,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
-          color: Theme.of(context).colorScheme.outline.withOpacity(0.12),
+          color: Theme.of(context).colorScheme.outline.withValues(alpha: 0.12),
           width: 0.5,
         ),
       ),
@@ -230,7 +230,7 @@ class _SpotCard extends StatelessWidget {
             label,
             style: TextStyle(
               fontSize: 10,
-              color: Theme.of(context).colorScheme.onSurface.withOpacity(0.5),
+              color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
             ),
           ),
           const SizedBox(height: 3),
@@ -267,7 +267,7 @@ class _HoldingCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final hasPrice = value != null && profit != null;
     final isPos = hasPrice && profit! >= 0;
-    final profitColor = isPos ? const Color(0xFF1D9E75) : AppColors.danger;
+    final profitColor = isPos ? context.colors.income : context.colors.expense;
 
     return Container(
       padding: const EdgeInsets.all(10),
@@ -275,7 +275,7 @@ class _HoldingCard extends StatelessWidget {
         color: context.colors.surface,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
-          color: Theme.of(context).colorScheme.outline.withOpacity(0.12),
+          color: Theme.of(context).colorScheme.outline.withValues(alpha: 0.12),
           width: 0.5,
         ),
       ),
@@ -293,7 +293,7 @@ class _HoldingCard extends StatelessWidget {
             label,
             style: TextStyle(
               fontSize: 10,
-              color: Theme.of(context).colorScheme.onSurface.withOpacity(0.5),
+              color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
             ),
           ),
           const SizedBox(height: 1),
@@ -312,7 +312,7 @@ class _HoldingCard extends StatelessWidget {
               fontWeight: FontWeight.w500,
               color: hasPrice
                   ? Theme.of(context).colorScheme.onSurface
-                  : Theme.of(context).colorScheme.onSurface.withOpacity(0.3),
+                  : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.3),
             ),
             overflow: TextOverflow.ellipsis,
           ),
@@ -368,7 +368,7 @@ class _ErrorRow extends StatelessWidget {
         Icon(
           Icons.wifi_off_rounded,
           size: 14,
-          color: Theme.of(context).colorScheme.onSurface.withOpacity(0.4),
+          color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.4),
         ),
         const SizedBox(width: 6),
         Expanded(
@@ -376,18 +376,18 @@ class _ErrorRow extends StatelessWidget {
             'Piyasa verisi alınamadı',
             style: TextStyle(
               fontSize: 12,
-              color: Theme.of(context).colorScheme.onSurface.withOpacity(0.4),
+              color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.4),
             ),
           ),
         ),
         GestureDetector(
           onTap: onRetry,
-          child: const Text(
+          child: Text(
             'Yenile',
             style: TextStyle(
               fontSize: 12,
-              color: Color(0xFF4A3FD4),
-              fontWeight: FontWeight.w500,
+              color: context.colors.accent,
+              fontWeight: FontWeight.w700,
             ),
           ),
         ),

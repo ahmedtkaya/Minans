@@ -8,20 +8,19 @@ class AssetDetailCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = context.colors;
     final isSell = asset.transactionType == AssetTransactionType.sell;
     final totalValue = asset.quantity * asset.buyPrice;
-    final accentColor = isSell ? AppColors.danger : const Color(0xFF1D9E75);
+    final accentColor = isSell ? c.expense : c.income;
+    final iconColor = _iconColor(context, asset.type);
 
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       decoration: BoxDecoration(
-        color: context.colors.surface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: Theme.of(context).colorScheme.outline.withOpacity(0.12),
-          width: 0.5,
-        ),
+        color: c.surface,
+        borderRadius: BorderRadius.circular(AppColors.radiusM),
+        border: Border.all(color: c.cardBorder),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -33,14 +32,10 @@ class AssetDetailCard extends StatelessWidget {
                 width: 44,
                 height: 44,
                 decoration: BoxDecoration(
-                  color: _iconBg(asset.type),
-                  shape: BoxShape.circle,
+                  color: iconColor.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(AppColors.radiusS),
                 ),
-                child: Icon(
-                  _iconData(asset.type),
-                  color: _iconColor(asset.type),
-                  size: 22,
-                ),
+                child: Icon(_iconData(asset.type), color: iconColor, size: 22),
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -55,7 +50,7 @@ class AssetDetailCard extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
-                  color: accentColor.withOpacity(0.1),
+                  color: accentColor.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text(
@@ -73,7 +68,7 @@ class AssetDetailCard extends StatelessWidget {
           const SizedBox(height: 14),
           Divider(
             height: 1,
-            color: Theme.of(context).colorScheme.outline.withOpacity(0.1),
+            color: Theme.of(context).colorScheme.outline.withValues(alpha: 0.1),
           ),
           const SizedBox(height: 12),
 
@@ -172,29 +167,17 @@ class AssetDetailCard extends StatelessWidget {
     }
   }
 
-  Color _iconBg(String type) {
+  Color _iconColor(BuildContext context, String type) {
+    final c = context.colors;
     switch (type) {
       case 'gold':
-        return const Color(0xFFFEF3DC);
+        return c.gold;
       case 'usd':
-        return const Color(0xFFDCF5EE);
+        return c.income;
       case 'eur':
-        return const Color(0xFFE6F1FB);
+        return c.chart[7];
       default:
-        return const Color(0xFFF1EFE8);
-    }
-  }
-
-  Color _iconColor(String type) {
-    switch (type) {
-      case 'gold':
-        return const Color(0xFFBA7517);
-      case 'usd':
-        return const Color(0xFF0F6E56);
-      case 'eur':
-        return const Color(0xFF185FA5);
-      default:
-        return const Color(0xFF5F5E5A);
+        return c.textSecondary;
     }
   }
 

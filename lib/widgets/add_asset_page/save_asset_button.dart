@@ -15,18 +15,19 @@ class SaveAssetButton extends StatelessWidget {
         height: 56,
         child: ElevatedButton(
           style: ElevatedButton.styleFrom(
-            backgroundColor: AppColors.accent,
+            backgroundColor: context.colors.accent,
+            elevation: 0,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(AppColors.radiusL),
             ),
           ),
           onPressed: onPressed,
-          child: const Text(
+          child: Text(
             "Kaydet",
             style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.w600,
-              color: Colors.white,
+              fontSize: 16,
+              fontWeight: FontWeight.w700,
+              color: context.colors.onAccent,
             ),
           ),
         ),

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import '../../models/enums/time_filter_enum.dart';
 import '../../theme/app_colors.dart';
 
+/// Zaman filtresi hapları — Mürekkep dili. Seçili: accent/onAccent,
+/// boşta: surface + ince kenarlık.
 class FilterRow extends StatelessWidget {
   final TimeFilterType selected;
   final ValueChanged<TimeFilterType> onChanged;
@@ -17,6 +19,7 @@ class FilterRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = context.colors;
     return Row(
       children: TimeFilterType.values.map((f) {
         final isActive = f == selected;
@@ -24,26 +27,21 @@ class FilterRow extends StatelessWidget {
           child: GestureDetector(
             onTap: () => onChanged(f),
             child: AnimatedContainer(
-              duration: const Duration(milliseconds: 180),
-              margin: const EdgeInsets.only(right: 6),
+              duration: const Duration(milliseconds: 160),
+              margin: const EdgeInsets.only(right: 8),
               padding: const EdgeInsets.symmetric(vertical: 9),
               decoration: BoxDecoration(
-                color: isActive ? AppColors.accent : context.colors.surface,
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(
-                  color: isActive ? AppColors.accent : Colors.transparent,
-                  width: 0.5,
-                ),
+                color: isActive ? c.accent : c.surface,
+                borderRadius: BorderRadius.circular(999),
+                border: Border.all(color: isActive ? c.accent : c.cardBorder),
               ),
               child: Text(
                 _labels[f]!,
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w500,
-                  color: isActive
-                      ? Colors.white
-                      : context.colors.textSecondary,
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w700,
+                  color: isActive ? c.onAccent : c.textSecondary,
                 ),
               ),
             ),

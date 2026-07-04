@@ -37,9 +37,9 @@ class _RecurringPaymentsPageState extends State<RecurringPaymentsPage> {
         ),
       ),
       floatingActionButton: FloatingActionButton(
-        backgroundColor: AppColors.accent,
+        backgroundColor: context.colors.accent,
         onPressed: () => _showAddSheet(context),
-        child: const Icon(Icons.add, color: Colors.white),
+        child: Icon(Icons.add, color: context.colors.onAccent),
       ),
       body: StreamBuilder<List<RecurringPaymentModel>>(
         stream: _service.watchRecurringPayments(),
@@ -59,13 +59,13 @@ class _RecurringPaymentsPageState extends State<RecurringPaymentsPage> {
                     width: 64,
                     height: 64,
                     decoration: BoxDecoration(
-                      color: AppColors.accent.withOpacity(0.15),
+                      color: context.colors.accent.withValues(alpha: 0.15),
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.repeat_rounded,
                       size: 28,
-                      color: AppColors.accent,
+                      color: context.colors.accent,
                     ),
                   ),
                   const SizedBox(height: 16),
@@ -100,8 +100,8 @@ class _RecurringPaymentsPageState extends State<RecurringPaymentsPage> {
               final p = payments[index];
               final isIncome = p.type == 'income';
               final color = isIncome
-                  ? const Color(0xFF4CAF50)
-                  : AppColors.danger;
+                  ? context.colors.income
+                  : context.colors.expense;
 
               return Container(
                 padding: const EdgeInsets.symmetric(
@@ -122,7 +122,7 @@ class _RecurringPaymentsPageState extends State<RecurringPaymentsPage> {
                       width: 38,
                       height: 38,
                       decoration: BoxDecoration(
-                        color: color.withOpacity(0.1),
+                        color: color.withValues(alpha: 0.1),
                         shape: BoxShape.circle,
                       ),
                       child: Icon(
@@ -221,10 +221,10 @@ class _RecurringPaymentsPageState extends State<RecurringPaymentsPage> {
                 }
               }
             },
-            child: const Text(
+            child: Text(
               'Sil',
               style: TextStyle(
-                color: AppColors.danger,
+                color: context.colors.expense,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -275,14 +275,14 @@ class _RecurringPaymentsPageState extends State<RecurringPaymentsPage> {
                     _typeChip(
                       label: 'Gelir',
                       selected: type == 'income',
-                      color: const Color(0xFF4CAF50),
+                      color: context.colors.income,
                       onTap: () => setSheetState(() => type = 'income'),
                     ),
                     const SizedBox(width: 10),
                     _typeChip(
                       label: 'Gider',
                       selected: type == 'expense',
-                      color: AppColors.danger,
+                      color: context.colors.expense,
                       onTap: () => setSheetState(() => type = 'expense'),
                     ),
                   ],
@@ -307,7 +307,7 @@ class _RecurringPaymentsPageState extends State<RecurringPaymentsPage> {
                   width: double.infinity,
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.accent,
+                      backgroundColor: context.colors.accent,
                       padding: const EdgeInsets.symmetric(vertical: 14),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(14),
@@ -351,12 +351,12 @@ class _RecurringPaymentsPageState extends State<RecurringPaymentsPage> {
                         }
                       }
                     },
-                    child: const Text(
+                    child: Text(
                       'Kaydet',
                       style: TextStyle(
                         fontSize: 15,
-                        fontWeight: FontWeight.w600,
-                        color: Colors.white,
+                        fontWeight: FontWeight.w700,
+                        color: context.colors.onAccent,
                       ),
                     ),
                   ),
@@ -374,7 +374,7 @@ class _RecurringPaymentsPageState extends State<RecurringPaymentsPage> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
-        backgroundColor: AppColors.danger,
+        backgroundColor: context.colors.expense,
         behavior: SnackBarBehavior.floating,
       ),
     );

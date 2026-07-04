@@ -11,6 +11,7 @@ import '../widgets/add_transactions_page/recurring_payment_selector.dart';
 
 import '../models/enums/category_enum.dart';
 import '../services/firestore_service.dart';
+import '../theme/app_colors.dart';
 import '../models/transaction_model.dart';
 import '../models/card_model.dart';
 import '../models/recurring_payment_model.dart';
@@ -244,7 +245,7 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
   // ================= MESSAGE =================
 
   void _showMessage(String message, {bool isError = false}) {
-    final color = isError ? Colors.red : const Color(0xFF4CAF50);
+    final color = isError ? context.colors.expense : context.colors.income;
     final icon = isError ? Icons.error_outline : Icons.check_circle;
 
     ScaffoldMessenger.of(context).showSnackBar(
@@ -261,7 +262,7 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
             borderRadius: BorderRadius.circular(16),
             boxShadow: [
               BoxShadow(
-                color: color.withOpacity(0.3),
+                color: color.withValues(alpha: 0.3),
                 blurRadius: 10,
                 offset: const Offset(0, 4),
               ),
@@ -299,11 +300,11 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
           width: 60,
           height: 60,
           decoration: BoxDecoration(
-            color: const Color(0xFF4CAF50),
+            color: context.colors.income,
             shape: BoxShape.circle,
             boxShadow: [
               BoxShadow(
-                color: Colors.green.withOpacity(0.4),
+                color: context.colors.income.withValues(alpha: 0.4),
                 blurRadius: 12,
                 offset: const Offset(0, 4),
               ),

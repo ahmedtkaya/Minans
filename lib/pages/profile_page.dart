@@ -4,6 +4,7 @@ import '../services/auth_service.dart';
 import '../services/theme_service.dart';
 import '../theme/app_colors.dart';
 import '../models/user_model.dart';
+import '../widgets/common/app_ui.dart';
 import 'auth/login_page.dart';
 import 'cards_page.dart';
 import 'recurring_payments_page.dart';
@@ -13,78 +14,90 @@ class ProfilePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = context.colors;
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          padding: const EdgeInsets.only(bottom: 40),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SizedBox(height: 20),
+              const PageHeader(title: 'Profil'),
 
-              // Profil başlık — ad soyad Firestore'dan
-              FutureBuilder<UserModel?>(
-                future: AuthService().getCurrentUserModel(),
-                builder: (context, snapshot) {
-                  final name =
-                      snapshot.data?.fullName ??
-                      FirebaseAuth.instance.currentUser?.displayName ??
-                      'Kullanıcı';
-                  final email =
-                      snapshot.data?.email ??
-                      FirebaseAuth.instance.currentUser?.email ??
-                      '';
-
-                  return Row(
-                    children: [
-                      Container(
-                        width: 56,
-                        height: 56,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                            color: AppColors.accent,
-                            width: 2,
-                          ),
-                          color: context.colors.surface,
-                        ),
-                        child: const Icon(
-                          Icons.person_outline_rounded,
-                          size: 28,
-                          color: AppColors.accent,
-                        ),
-                      ),
-                      const SizedBox(width: 14),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+              // Profil kartı
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: FutureBuilder<UserModel?>(
+                  future: AuthService().getCurrentUserModel(),
+                  builder: (context, snapshot) {
+                    final name =
+                        snapshot.data?.fullName ??
+                        FirebaseAuth.instance.currentUser?.displayName ??
+                        'Kullanıcı';
+                    final email =
+                        snapshot.data?.email ??
+                        FirebaseAuth.instance.currentUser?.email ??
+                        '';
+                    return AppCard(
+                      radius: AppColors.radiusL,
+                      child: Row(
                         children: [
-                          Text(
-                            name,
-                            style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w600,
-                              color: context.colors.textPrimary,
+                          Container(
+                            width: 54,
+                            height: 54,
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: c.accentSoft,
+                            ),
+                            child: Text(
+                              _initials(name),
+                              style: TextStyle(
+                                fontSize: 20,
+                                fontWeight: FontWeight.w700,
+                                color: c.onAccentSoft,
+                              ),
                             ),
                           ),
-                          const SizedBox(height: 2),
-                          Text(
-                            email,
-                            style: TextStyle(
-                              fontSize: 13,
-                              color: context.colors.textSecondary,
+                          const SizedBox(width: 14),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  name,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: 16.5,
+                                    fontWeight: FontWeight.w700,
+                                    color: c.textPrimary,
+                                  ),
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  email,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: 12.5,
+                                    color: c.textTertiary,
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                         ],
                       ),
-                    ],
-                  );
-                },
+                    );
+                  },
+                ),
               ),
-              const SizedBox(height: 28),
 
-              // Ödeme araçları
-              _SectionLabel('Ödeme Araçları'),
-              const SizedBox(height: 8),
+              const _SectionLabel('GÖRÜNÜM'),
+              _MenuCard(children: const [_DarkModeItem()]),
+
+              const _SectionLabel('HESAP'),
               _MenuCard(
                 children: [
                   _MenuItem(
@@ -95,6 +108,7 @@ class ProfilePage extends StatelessWidget {
                       MaterialPageRoute(builder: (_) => const CardsPage()),
                     ),
                   ),
+                  _Divider(),
                   _MenuItem(
                     icon: Icons.repeat_rounded,
                     label: 'Sabit Ödemeler',
@@ -107,37 +121,30 @@ class ProfilePage extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 24),
 
-              // Görünüm
-              _SectionLabel('Görünüm'),
-              const SizedBox(height: 8),
-              _MenuCard(
-                children: const [
-                  _MenuSwitchItem(
-                    icon: Icons.dark_mode_outlined,
-                    label: 'Karanlık Mod',
-                  ),
-                ],
+              const SizedBox(height: 12),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: _MenuCard(
+                  children: [
+                    _MenuItem(
+                      icon: Icons.logout_rounded,
+                      label: 'Çıkış Yap',
+                      color: c.expense,
+                      showChevron: false,
+                      onTap: () => _confirmSignOut(context),
+                    ),
+                  ],
+                ),
               ),
-              const SizedBox(height: 24),
 
-              // Hesap
-              _SectionLabel('Hesap'),
-              const SizedBox(height: 8),
-              _MenuCard(
-                children: [
-                  _MenuItem(
-                    icon: Icons.logout_rounded,
-                    label: 'Çıkış Yap',
-                    labelColor: AppColors.danger,
-                    iconColor: AppColors.danger,
-                    iconBg: AppColors.danger.withOpacity(0.1),
-                    onTap: () => _confirmSignOut(context),
-                  ),
-                ],
+              const SizedBox(height: 22),
+              Center(
+                child: Text(
+                  'Minans v2.0',
+                  style: TextStyle(fontSize: 11.5, color: c.textTertiary),
+                ),
               ),
-              const SizedBox(height: 24),
             ],
           ),
         ),
@@ -146,61 +153,52 @@ class ProfilePage extends StatelessWidget {
   }
 
   void _confirmSignOut(BuildContext context) {
+    final c = context.colors;
     showDialog(
       context: context,
-      barrierColor: Colors.black.withOpacity(0.4),
+      barrierColor: Colors.black.withValues(alpha: 0.4),
       builder: (dialogContext) => Dialog(
         backgroundColor: Colors.transparent,
         elevation: 0,
         child: Container(
           padding: const EdgeInsets.all(24),
           decoration: BoxDecoration(
-            color: dialogContext.colors.surface,
-            borderRadius: BorderRadius.circular(24),
+            color: c.surface,
+            borderRadius: BorderRadius.circular(AppColors.radiusL),
+            border: Border.all(color: c.cardBorder),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              // İkon
               Container(
                 width: 56,
                 height: 56,
                 decoration: BoxDecoration(
-                  color: AppColors.danger.withOpacity(0.1),
+                  color: c.expense.withValues(alpha: 0.12),
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(
-                  Icons.logout_rounded,
-                  size: 26,
-                  color: AppColors.danger,
-                ),
+                child: Icon(Icons.logout_rounded, size: 26, color: c.expense),
               ),
               const SizedBox(height: 16),
-
-              // Başlık
               Text(
                 'Çıkış Yap',
                 style: TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.w700,
-                  color: dialogContext.colors.textPrimary,
+                  color: c.textPrimary,
                 ),
               ),
               const SizedBox(height: 8),
-
-              // Açıklama
               Text(
                 'Hesabından çıkmak istediğine\nemin misin?',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 14,
                   height: 1.5,
-                  color: dialogContext.colors.textSecondary,
+                  color: c.textSecondary,
                 ),
               ),
               const SizedBox(height: 24),
-
-              // Butonlar
               Row(
                 children: [
                   Expanded(
@@ -209,20 +207,17 @@ class ProfilePage extends StatelessWidget {
                       child: Container(
                         padding: const EdgeInsets.symmetric(vertical: 13),
                         decoration: BoxDecoration(
-                          color: dialogContext.colors.surfaceVariant,
-                          borderRadius: BorderRadius.circular(14),
-                          border: Border.all(
-                            color: dialogContext.colors.cardBorder,
-                            width: 0.5,
-                          ),
+                          color: c.surfaceVariant,
+                          borderRadius: BorderRadius.circular(AppColors.radiusM),
+                          border: Border.all(color: c.cardBorder),
                         ),
                         child: Center(
                           child: Text(
                             'İptal',
                             style: TextStyle(
                               fontSize: 14,
-                              fontWeight: FontWeight.w500,
-                              color: dialogContext.colors.textPrimary,
+                              fontWeight: FontWeight.w600,
+                              color: c.textPrimary,
                             ),
                           ),
                         ),
@@ -237,9 +232,7 @@ class ProfilePage extends StatelessWidget {
                         await AuthService().signOut();
                         if (context.mounted) {
                           Navigator.of(context).pushAndRemoveUntil(
-                            MaterialPageRoute(
-                              builder: (_) => const LoginPage(),
-                            ),
+                            MaterialPageRoute(builder: (_) => const LoginPage()),
                             (route) => false,
                           );
                         }
@@ -247,15 +240,15 @@ class ProfilePage extends StatelessWidget {
                       child: Container(
                         padding: const EdgeInsets.symmetric(vertical: 13),
                         decoration: BoxDecoration(
-                          color: AppColors.danger,
-                          borderRadius: BorderRadius.circular(14),
+                          color: c.expense,
+                          borderRadius: BorderRadius.circular(AppColors.radiusM),
                         ),
                         child: const Center(
                           child: Text(
                             'Çıkış Yap',
                             style: TextStyle(
                               fontSize: 14,
-                              fontWeight: FontWeight.w600,
+                              fontWeight: FontWeight.w700,
                               color: Colors.white,
                             ),
                           ),
@@ -271,6 +264,14 @@ class ProfilePage extends StatelessWidget {
       ),
     );
   }
+
+  String _initials(String name) {
+    final parts = name.trim().split(RegExp(r'\s+'));
+    if (parts.isEmpty || parts.first.isEmpty) return '?';
+    if (parts.length == 1) return parts.first.substring(0, 1).toUpperCase();
+    return (parts.first.substring(0, 1) + parts.last.substring(0, 1))
+        .toUpperCase();
+  }
 }
 
 // ── Yardımcı widget'lar ───────────────────────────────────────────────────────
@@ -280,12 +281,16 @@ class _SectionLabel extends StatelessWidget {
   const _SectionLabel(this.text);
 
   @override
-  Widget build(BuildContext context) => Text(
-    text,
-    style: TextStyle(
-      fontSize: 13,
-      fontWeight: FontWeight.w600,
-      color: context.colors.textPrimary,
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(18, 20, 18, 7),
+    child: Text(
+      text,
+      style: TextStyle(
+        fontSize: 11,
+        fontWeight: FontWeight.w700,
+        letterSpacing: 1,
+        color: context.colors.textTertiary,
+      ),
     ),
   );
 }
@@ -295,122 +300,101 @@ class _MenuCard extends StatelessWidget {
   const _MenuCard({required this.children});
 
   @override
-  Widget build(BuildContext context) => Container(
-    decoration: BoxDecoration(
-      color: context.colors.surface,
-      borderRadius: BorderRadius.circular(16),
-      border: Border.all(color: context.colors.cardBorder, width: 0.5),
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 16),
+    child: AppCard(
+      padding: EdgeInsets.zero,
+      child: Column(children: children),
     ),
-    child: Column(children: children),
   );
+}
+
+class _Divider extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) =>
+      Divider(height: 1, thickness: 1, color: context.colors.cardBorder);
 }
 
 class _MenuItem extends StatelessWidget {
   final IconData icon;
   final String label;
-  final Color? labelColor;
-  final Color? iconColor;
-  final Color? iconBg;
+  final Color? color;
+  final bool showChevron;
   final VoidCallback onTap;
 
   const _MenuItem({
     required this.icon,
     required this.label,
     required this.onTap,
-    this.labelColor,
-    this.iconColor,
-    this.iconBg,
+    this.color,
+    this.showChevron = true,
   });
 
   @override
-  Widget build(BuildContext context) => InkWell(
-    onTap: onTap,
-    borderRadius: BorderRadius.circular(16),
-    child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-      child: Row(
-        children: [
-          Container(
-            width: 34,
-            height: 34,
-            decoration: BoxDecoration(
-              color: iconBg ?? AppColors.accent.withOpacity(0.15),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(
-              icon,
-              size: 18,
-              color: iconColor ?? AppColors.accent,
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Text(
-              label,
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w500,
-                color: labelColor ?? context.colors.textPrimary,
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final tint = color ?? c.textSecondary;
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Row(
+          children: [
+            Icon(icon, size: 21, color: tint),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                label,
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                  color: color ?? c.textPrimary,
+                ),
               ),
             ),
-          ),
-          Icon(
-            Icons.chevron_right_rounded,
-            size: 18,
-            color: (iconColor ?? context.colors.textTertiary).withOpacity(0.4),
-          ),
-        ],
+            if (showChevron)
+              Icon(Icons.chevron_right_rounded, size: 19, color: c.textTertiary),
+          ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
-class _MenuSwitchItem extends StatelessWidget {
-  final IconData icon;
-  final String label;
-
-  const _MenuSwitchItem({required this.icon, required this.label});
+class _DarkModeItem extends StatelessWidget {
+  const _DarkModeItem();
 
   @override
-  Widget build(BuildContext context) => ValueListenableBuilder<ThemeMode>(
-    valueListenable: ThemeService.themeMode,
-    builder: (context, mode, _) {
-      final isDark = mode == ThemeMode.dark;
-      return InkWell(
-        onTap: () => ThemeService.setDark(!isDark),
-        borderRadius: BorderRadius.circular(16),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          child: Row(
-            children: [
-              Container(
-                width: 34,
-                height: 34,
-                decoration: BoxDecoration(
-                  color: AppColors.accent.withOpacity(0.15),
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(icon, size: 18, color: AppColors.accent),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  label,
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w500,
-                    color: context.colors.textPrimary,
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return ValueListenableBuilder<ThemeMode>(
+      valueListenable: ThemeService.themeMode,
+      builder: (context, mode, _) {
+        final isDark = mode == ThemeMode.dark;
+        return InkWell(
+          onTap: () => ThemeService.setDark(!isDark),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+            child: Row(
+              children: [
+                Icon(Icons.dark_mode_outlined, size: 21, color: c.textSecondary),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    'Koyu Tema',
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                      color: c.textPrimary,
+                    ),
                   ),
                 ),
-              ),
-              Switch(
-                value: isDark,
-                onChanged: ThemeService.setDark,
-              ),
-            ],
+                Switch(value: isDark, onChanged: ThemeService.setDark),
+              ],
+            ),
           ),
-        ),
-      );
-    },
-  );
+        );
+      },
+    );
+  }
 }

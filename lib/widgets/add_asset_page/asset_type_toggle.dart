@@ -45,7 +45,7 @@ class AssetTypeToggle extends StatelessWidget {
                   width: indicatorWidth,
                   child: Container(
                     decoration: BoxDecoration(
-                      color: AppColors.accent,
+                      color: context.colors.accent,
                       borderRadius: BorderRadius.circular(18),
                     ),
                   ),
@@ -68,7 +68,7 @@ class AssetTypeToggle extends StatelessWidget {
                                 type.icon,
                                 size: 18,
                                 color: isSelected
-                                    ? Colors.white
+                                    ? context.colors.onAccent
                                     : context.colors.textSecondary,
                               ),
                               const SizedBox(width: 8),
@@ -76,7 +76,7 @@ class AssetTypeToggle extends StatelessWidget {
                                 duration: const Duration(milliseconds: 200),
                                 style: TextStyle(
                                   color: isSelected
-                                      ? Colors.white
+                                      ? context.colors.onAccent
                                       : context.colors.textSecondary,
                                   fontWeight: FontWeight.w600,
                                   fontSize: 14,

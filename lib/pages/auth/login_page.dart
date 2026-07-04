@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../services/auth_service.dart';
 import '../../theme/app_colors.dart';
 import '../../widgets/auth/auth_text_field.dart';
+import '../../widgets/auth/brand_mark.dart';
 import '../main_page.dart';
 import 'register_page.dart';
 
@@ -54,7 +55,7 @@ class _LoginPageState extends State<LoginPage> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(msg),
-        backgroundColor: AppColors.danger,
+        backgroundColor: context.colors.expense,
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
@@ -69,19 +70,10 @@ class _LoginPageState extends State<LoginPage> {
           padding: const EdgeInsets.symmetric(horizontal: 24),
           child: Column(
             children: [
-              const SizedBox(height: 56),
+              const SizedBox(height: 72),
 
-              Container(
-                width: 152,
-                height: 152,
-                decoration: BoxDecoration(
-                  // color: const Color(0xFFACCFA3),
-                  borderRadius: BorderRadius.circular(22),
-                ),
-                child: Image.asset('assets/logo.png', height: 350),
-              ),
-
-              const SizedBox(height: 6),
+              const BrandMark(),
+              const SizedBox(height: 20),
               Text(
                 'Hesabına giriş yap',
                 style: TextStyle(
@@ -114,27 +106,28 @@ class _LoginPageState extends State<LoginPage> {
                 child: ElevatedButton(
                   onPressed: _isLoading ? null : _login,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.accent,
-                    foregroundColor: Colors.white,
+                    backgroundColor: context.colors.accent,
+                    foregroundColor: context.colors.onAccent,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: BorderRadius.circular(AppColors.radiusL),
                     ),
                   ),
                   child: _isLoading
-                      ? const SizedBox(
+                      ? SizedBox(
                           width: 20,
                           height: 20,
                           child: CircularProgressIndicator(
                             strokeWidth: 2,
-                            color: Colors.white,
+                            color: context.colors.onAccent,
                           ),
                         )
-                      : const Text(
+                      : Text(
                           'Giriş Yap',
                           style: TextStyle(
                             fontSize: 15,
-                            fontWeight: FontWeight.w500,
+                            fontWeight: FontWeight.w700,
+                            color: context.colors.onAccent,
                           ),
                         ),
                 ),
@@ -156,12 +149,12 @@ class _LoginPageState extends State<LoginPage> {
                       context,
                       MaterialPageRoute(builder: (_) => const RegisterPage()),
                     ),
-                    child: const Text(
+                    child: Text(
                       'Kayıt Ol',
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
-                        color: AppColors.accent,
+                        color: context.colors.accent,
                       ),
                     ),
                   ),

@@ -39,7 +39,7 @@ class CardSelector extends StatelessWidget {
 
           final isCredit = card.cardType.name == 'credit';
 
-          final bgColor = isCredit ? const Color(0xFF5B4CF0) : card.bank.color;
+          final bgColor = card.bank.color;
 
           return GestureDetector(
             onTap: () => onSelect(card),
@@ -50,7 +50,7 @@ class CardSelector extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
               decoration: BoxDecoration(
                 color: bgColor,
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: BorderRadius.circular(14),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -93,7 +93,7 @@ class CardSelector extends StatelessWidget {
                       Text(
                         isCredit ? 'KREDİ KARTI' : 'BANKA KARTI',
                         style: TextStyle(
-                          color: Colors.white.withOpacity(0.7),
+                          color: Colors.white.withValues(alpha: 0.7),
                           fontSize: 9,
                           letterSpacing: 0.8,
                         ),
@@ -129,7 +129,7 @@ class CardSelector extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         decoration: BoxDecoration(
           color: const Color(0xFF888780),
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(14),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -169,7 +169,7 @@ class CardSelector extends StatelessWidget {
             Text(
               'NAKİT ÖDEME',
               style: TextStyle(
-                color: Colors.white.withOpacity(0.7),
+                color: Colors.white.withValues(alpha: 0.7),
                 fontSize: 9,
                 letterSpacing: 0.8,
               ),

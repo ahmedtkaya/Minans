@@ -84,7 +84,7 @@ class _TopBannerWidgetState extends State<_TopBannerWidget>
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             decoration: BoxDecoration(
-              color: AppColors.accent,
+              color: context.colors.accent,
               borderRadius: BorderRadius.circular(14),
               boxShadow: [
                 BoxShadow(

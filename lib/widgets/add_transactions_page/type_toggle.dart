@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../theme/app_colors.dart';
 
+/// Gider/Gelir segment kontrolü — hap biçimli, seçili segment accent.
 class TypeToggle extends StatelessWidget {
   final String selectedType;
   final Function(String) onChanged;
@@ -13,66 +14,47 @@ class TypeToggle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = context.colors;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Container(
-        height: 48,
+        padding: const EdgeInsets.all(4),
         decoration: BoxDecoration(
-          color: context.colors.surfaceVariant,
-          borderRadius: BorderRadius.circular(16),
+          color: c.surfaceVariant,
+          borderRadius: BorderRadius.circular(999),
         ),
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final width = constraints.maxWidth;
-
-            return Stack(
-              children: [
-                // 🔥 SLIDING BACKGROUND
-                AnimatedAlign(
-                  duration: const Duration(milliseconds: 250),
-                  curve: Curves.easeInOut,
-                  alignment: selectedType == "expense"
-                      ? Alignment.centerLeft
-                      : Alignment.centerRight,
-                  child: Container(
-                    width: width / 2,
-                    margin: const EdgeInsets.all(4),
-                    decoration: BoxDecoration(
-                      color: context.colors.surface,
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                ),
-
-                // TEXT BUTTONS
-                Row(
-                  children: [
-                    _buildItem(context, "expense", "Gider"),
-                    _buildItem(context, "income", "Gelir"),
-                  ],
-                ),
-              ],
-            );
-          },
+        child: Row(
+          children: [
+            _item(context, 'expense', 'Gider'),
+            _item(context, 'income', 'Gelir'),
+          ],
         ),
       ),
     );
   }
 
-  Widget _buildItem(BuildContext context, String type, String label) {
+  Widget _item(BuildContext context, String type, String label) {
+    final c = context.colors;
     final isSelected = selectedType == type;
-
     return Expanded(
       child: GestureDetector(
         onTap: () => onChanged(type),
-        child: Center(
-          child: Text(
-            label,
-            style: TextStyle(
-              fontWeight: FontWeight.w600,
-              color: isSelected
-                  ? context.colors.textPrimary
-                  : context.colors.textSecondary,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 180),
+          curve: Curves.easeInOut,
+          padding: const EdgeInsets.symmetric(vertical: 11),
+          decoration: BoxDecoration(
+            color: isSelected ? c.accent : Colors.transparent,
+            borderRadius: BorderRadius.circular(999),
+          ),
+          child: Center(
+            child: Text(
+              label,
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w700,
+                color: isSelected ? c.onAccent : c.textSecondary,
+              ),
             ),
           ),
         ),
