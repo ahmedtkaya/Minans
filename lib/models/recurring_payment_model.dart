@@ -1,5 +1,3 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
-
 class RecurringPaymentModel {
   final String id;
   final String title; // örn: Maaş, Kira
@@ -15,21 +13,22 @@ class RecurringPaymentModel {
     required this.createdAt,
   });
 
-  factory RecurringPaymentModel.fromMap(String id, Map<String, dynamic> data) {
+  factory RecurringPaymentModel.fromJson(Map<String, dynamic> j) {
     return RecurringPaymentModel(
-      id: id,
-      title: data['title']?.toString() ?? '',
-      amount: double.tryParse(data['amount']?.toString() ?? '') ?? 0.0,
-      type: data['type']?.toString() ?? 'expense',
-      createdAt: data['createdAt'] is Timestamp
-          ? (data['createdAt'] as Timestamp).toDate()
+      id: j['id']?.toString() ?? '',
+      title: j['title']?.toString() ?? '',
+      amount: (j['amount'] as num?)?.toDouble() ?? 0.0,
+      type: j['type']?.toString() ?? 'expense',
+      createdAt: j['createdAt'] != null
+          ? DateTime.parse(j['createdAt'] as String).toLocal()
           : DateTime.now(),
     );
   }
 
-  Map<String, dynamic> toMap() => {
-    'title': title,
-    'amount': amount,
-    'type': type,
-  };
+  /// POST /api/recurring-payments gövdesi.
+  Map<String, dynamic> toCreateJson() => {
+        'title': title,
+        'amount': amount,
+        'type': type,
+      };
 }

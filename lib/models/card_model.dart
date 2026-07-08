@@ -1,4 +1,3 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'enums/bank_enum.dart';
 import 'enums/card_type_enum.dart';
 
@@ -20,22 +19,25 @@ class CardModel {
   /// Maskelenmiş kart numarası — gerçek numara asla saklanmaz
   String get maskedNumber => '**** **** **** $lastFourDigits';
 
-  factory CardModel.fromMap(String id, Map<String, dynamic> data) {
+  factory CardModel.fromJson(Map<String, dynamic> j) {
     return CardModel(
-      id: id,
-      lastFourDigits: data['lastFourDigits'] as String,
+      id: j['id']?.toString() ?? '',
+      lastFourDigits: j['lastFourDigits']?.toString() ?? '',
       bank: BankType.values.firstWhere(
-        (b) => b.name == data['bank'],
+        (b) => b.name == j['bank'],
         orElse: () => BankType.other,
       ),
-      cardType: data['cardType'] == 'credit' ? CardType.credit : CardType.debit,
-      createdAt: (data['createdAt'] as Timestamp).toDate(),
+      cardType: j['cardType'] == 'credit' ? CardType.credit : CardType.debit,
+      createdAt: j['createdAt'] != null
+          ? DateTime.parse(j['createdAt'] as String).toLocal()
+          : DateTime.now(),
     );
   }
 
-  Map<String, dynamic> toMap() => {
-    'lastFourDigits': lastFourDigits,
-    'bank': bank.name,
-    'cardType': cardType.name,
-  };
+  /// POST /api/cards gövdesi.
+  Map<String, dynamic> toCreateJson() => {
+        'lastFourDigits': lastFourDigits,
+        'bank': bank.name,
+        'cardType': cardType.name,
+      };
 }

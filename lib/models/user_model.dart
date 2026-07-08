@@ -1,5 +1,5 @@
 class UserModel {
-  final String uid;
+  final String uid; // backend: id
   final String firstName;
   final String lastName;
   final String email;
@@ -13,18 +13,12 @@ class UserModel {
 
   String get fullName => '$firstName $lastName';
 
-  factory UserModel.fromMap(String uid, Map<String, dynamic> data) {
+  factory UserModel.fromJson(Map<String, dynamic> j) {
     return UserModel(
-      uid: uid,
-      firstName: data['firstName'] ?? '',
-      lastName: data['lastName'] ?? '',
-      email: data['email'] ?? '',
+      uid: j['id']?.toString() ?? '',
+      firstName: j['firstName']?.toString() ?? '',
+      lastName: j['lastName']?.toString() ?? '',
+      email: j['email']?.toString() ?? '',
     );
   }
-
-  Map<String, dynamic> toMap() => {
-    'firstName': firstName,
-    'lastName': lastName,
-    'email': email,
-  };
 }

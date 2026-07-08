@@ -1,5 +1,3 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
-
 class GoalModel {
   final String id;
   final String name;
@@ -19,26 +17,26 @@ class GoalModel {
     required this.createdAt,
   });
 
-  factory GoalModel.fromMap(String id, Map<String, dynamic> data) {
+  factory GoalModel.fromJson(Map<String, dynamic> j) {
     return GoalModel(
-      id: id,
-      name: data['name'],
-      type: data['type'],
-      amount: (data['amount'] as num).toDouble(),
-      unit: data['unit'],
-      buyPrice: (data['buyPrice'] as num).toDouble(),
-      createdAt: (data['createdAt'] as Timestamp).toDate(),
+      id: j['id']?.toString() ?? '',
+      name: j['name']?.toString() ?? '',
+      type: j['type']?.toString() ?? '',
+      amount: (j['amount'] as num?)?.toDouble() ?? 0.0,
+      unit: j['unit']?.toString() ?? '',
+      buyPrice: (j['buyPrice'] as num?)?.toDouble() ?? 0.0,
+      createdAt: j['createdAt'] != null
+          ? DateTime.parse(j['createdAt'] as String).toLocal()
+          : DateTime.now(),
     );
   }
 
-  Map<String, dynamic> toMap() {
-    return {
-      'name': name,
-      'type': type,
-      'amount': amount,
-      'unit': unit,
-      'buyPrice': buyPrice,
-      'createdAt': createdAt,
-    };
-  }
+  /// POST /api/goals gövdesi.
+  Map<String, dynamic> toCreateJson() => {
+        'name': name,
+        'type': type,
+        'amount': amount,
+        'unit': unit,
+        'buyPrice': buyPrice,
+      };
 }

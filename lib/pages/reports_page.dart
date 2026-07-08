@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/enums/time_filter_enum.dart';
+import '../services/data_refresh.dart';
 import '../services/firestore_service.dart';
 import '../theme/app_colors.dart';
 import '../utils/money.dart';
@@ -16,7 +17,7 @@ class ReportPage extends StatefulWidget {
   State<ReportPage> createState() => _ReportPageState();
 }
 
-class _ReportPageState extends State<ReportPage> {
+class _ReportPageState extends State<ReportPage> with DataRefreshMixin {
   TimeFilterType _filter = TimeFilterType.month;
   final _service = FirestoreService();
 

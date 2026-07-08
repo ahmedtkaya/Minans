@@ -1,5 +1,3 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
-
 class TransactionModel {
   final String id;
   final double amount;
@@ -7,7 +5,7 @@ class TransactionModel {
   final String category;
   final String? note;
   final DateTime date;
-  final String? cardId;
+  final String? cardId; // null => nakit
 
   TransactionModel({
     required this.id,
@@ -19,26 +17,25 @@ class TransactionModel {
     this.cardId,
   });
 
-  factory TransactionModel.fromMap(String id, Map<String, dynamic> data) {
+  factory TransactionModel.fromJson(Map<String, dynamic> j) {
     return TransactionModel(
-      id: id,
-      amount: (data['amount'] as num).toDouble(),
-      type: data['type'] ?? "expense",
-      category: data['category'] ?? "",
-      note: data['note'] ?? "",
-      date: (data['date'] as Timestamp).toDate(),
-      cardId: data['cardId'],
+      id: j['id']?.toString() ?? '',
+      amount: (j['amount'] as num?)?.toDouble() ?? 0.0,
+      type: j['type']?.toString() ?? 'expense',
+      category: j['category']?.toString() ?? '',
+      note: j['note']?.toString() ?? '',
+      date: DateTime.parse(j['date'] as String).toLocal(),
+      cardId: j['cardId']?.toString(),
     );
   }
 
-  Map<String, dynamic> toMap() {
-    return {
-      'amount': amount,
-      'type': type,
-      'category': category,
-      'note': note,
-      'date': date,
-      if (cardId != null) 'cardId': cardId,
-    };
-  }
+  /// POST /api/transactions gövdesi.
+  Map<String, dynamic> toCreateJson() => {
+        'amount': amount,
+        'type': type,
+        'category': category,
+        if (note != null) 'note': note,
+        'cardId': cardId,
+        'date': date.toUtc().toIso8601String(),
+      };
 }

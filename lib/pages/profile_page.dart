@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import '../services/auth_service.dart';
 import '../services/theme_service.dart';
 import '../theme/app_colors.dart';
@@ -32,11 +31,11 @@ class ProfilePage extends StatelessWidget {
                   builder: (context, snapshot) {
                     final name =
                         snapshot.data?.fullName ??
-                        FirebaseAuth.instance.currentUser?.displayName ??
+                        AuthService.currentUser?.fullName ??
                         'Kullanıcı';
                     final email =
                         snapshot.data?.email ??
-                        FirebaseAuth.instance.currentUser?.email ??
+                        AuthService.currentUser?.email ??
                         '';
                     return AppCard(
                       radius: AppColors.radiusL,

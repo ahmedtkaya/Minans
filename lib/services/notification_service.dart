@@ -5,6 +5,7 @@ import 'package:timezone/data/latest_all.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../models/transaction_model.dart';
+import 'push_service.dart';
 
 /// Bildirim entegrasyonu.
 ///
@@ -74,17 +75,36 @@ class NotificationService {
         );
   }
 
-  /// Kullanıcı giriş yaptığında OneSignal aboneliğini Firebase uid'sine bağlar.
-  /// Böylece ileride kullanıcıya özel bildirim gönderilebilir.
+  /// Kullanıcı giriş yaptığında OneSignal aboneliğini backend kullanıcı
+  /// id'sine bağlar ve player id'yi backend'e bildirir.
   static Future<void> login(String uid) async {
     OneSignal.login(uid);
+    await _syncSubscription(subscribe: true);
   }
 
-  /// Çıkış yapıldığında OneSignal bağlantısını koparır ve bekleyen yerel
-  /// hatırlatmaları iptal eder.
+  /// Çıkış yapıldığında backend aboneliğini çözer, OneSignal bağlantısını
+  /// koparır ve bekleyen yerel hatırlatmaları iptal eder.
   static Future<void> logout() async {
+    await _syncSubscription(subscribe: false);
     OneSignal.logout();
     await cancelNoSpendReminders();
+  }
+
+  /// OneSignal player id'sini backend'e abone/aboneliği çöz olarak bildirir.
+  /// Player id henüz hazır değilse sessizce atlanır (best-effort).
+  static Future<void> _syncSubscription({required bool subscribe}) async {
+    try {
+      final playerId = OneSignal.User.pushSubscription.id;
+      if (playerId == null || playerId.isEmpty) return;
+      final push = PushService();
+      if (subscribe) {
+        await push.subscribe(playerId);
+      } else {
+        await push.unsubscribe(playerId);
+      }
+    } catch (_) {
+      // Bildirim aboneliği kritik değil; hata oturumu etkilemesin.
+    }
   }
 
   // ─── "Harcama yok" hatırlatması: planla / iptal ─────────────────────────

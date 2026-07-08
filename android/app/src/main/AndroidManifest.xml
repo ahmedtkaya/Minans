@@ -3,10 +3,13 @@
          planlanmış bildirimlerin yeniden kurulması. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <!-- İnternet erişimi (REST backend). -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="Minans"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:usesCleartextTraffic="true">
         <activity
             android:name=".MainActivity"
             android:exported="true"

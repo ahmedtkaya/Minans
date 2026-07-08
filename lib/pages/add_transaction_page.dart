@@ -35,14 +35,37 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
   final TextEditingController noteController = TextEditingController();
 
   final _service = FirestoreService();
-  late final Stream<List<CardModel>> _cardsStream;
-  late final Stream<List<RecurringPaymentModel>> _recurringStream;
+
+  // Kartlar ve sabit ödemeler açılışta bir kez çekilip state'te tutulur.
+  List<CardModel> _cards = [];
+  List<RecurringPaymentModel> _recurring = [];
+  bool _cardsLoading = true;
 
   @override
   void initState() {
     super.initState();
-    _cardsStream = _service.getCards();
-    _recurringStream = _service.watchRecurringPayments();
+    _loadCards();
+    _loadRecurring();
+  }
+
+  Future<void> _loadCards() async {
+    try {
+      final cards = await _service.getCards().first;
+      if (mounted) setState(() => _cards = cards);
+    } catch (_) {
+      // Kart çekilemezse boş liste ile devam et (nakit seçilebilir).
+    } finally {
+      if (mounted) setState(() => _cardsLoading = false);
+    }
+  }
+
+  Future<void> _loadRecurring() async {
+    try {
+      final payments = await _service.watchRecurringPayments().first;
+      if (mounted) setState(() => _recurring = payments);
+    } catch (_) {
+      // Sabit ödeme çekilemezse selector gizli kalır.
+    }
   }
 
   void _applyRecurringPayment(RecurringPaymentModel payment) {
@@ -88,10 +111,9 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
                     const SizedBox(height: 20),
 
                     // Sabit ödemeler — seçili tipe göre filtrelenir
-                    StreamBuilder<List<RecurringPaymentModel>>(
-                      stream: _recurringStream,
-                      builder: (context, snapshot) {
-                        final payments = (snapshot.data ?? [])
+                    Builder(
+                      builder: (context) {
+                        final payments = _recurring
                             .where((p) => p.type == selectedType)
                             .toList();
 
@@ -115,28 +137,20 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
                     const SizedBox(height: 10),
 
                     if (selectedType == "expense")
-                      StreamBuilder<List<CardModel>>(
-                        stream: _cardsStream,
-                        builder: (context, snapshot) {
-                          if (snapshot.connectionState ==
-                              ConnectionState.waiting) {
-                            return const SizedBox(
+                      _cardsLoading
+                          ? const SizedBox(
                               height: 90,
                               child: Center(child: CircularProgressIndicator()),
-                            );
-                          }
-
-                          return CardSelector(
-                            cards: snapshot.data ?? [],
-                            selectedCardId: selectedCardId,
-                            onSelect: (card) =>
-                                setState(() => selectedCardId = card.id),
-                            onSelectCash: () => setState(
-                              () => selectedCardId = CardSelector.cashId,
+                            )
+                          : CardSelector(
+                              cards: _cards,
+                              selectedCardId: selectedCardId,
+                              onSelect: (card) =>
+                                  setState(() => selectedCardId = card.id),
+                              onSelectCash: () => setState(
+                                () => selectedCardId = CardSelector.cashId,
+                              ),
                             ),
-                          );
-                        },
-                      ),
 
                     if (selectedType == "expense") const SizedBox(height: 10),
 
