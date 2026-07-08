@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/asset_model.dart';
+import '../services/data_refresh.dart';
 import '../services/firestore_service.dart';
 import '../widgets/asset_page/asset_detail_card.dart';
 import '../widgets/asset_page/date_range_dropdown.dart';
@@ -12,7 +13,7 @@ class AllAssetsPage extends StatefulWidget {
   State<AllAssetsPage> createState() => _AllAssetsPageState();
 }
 
-class _AllAssetsPageState extends State<AllAssetsPage> {
+class _AllAssetsPageState extends State<AllAssetsPage> with DataRefreshMixin {
   final _service = FirestoreService();
   DateTime? _start;
   DateTime? _end;

@@ -1,10 +1,11 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 import '../extensions/category_extension.dart';
 import '../models/card_model.dart';
 import '../models/enums/time_filter_enum.dart';
 import '../models/transaction_model.dart';
+import '../services/auth_service.dart';
+import '../services/data_refresh.dart';
 import '../services/firestore_service.dart';
 import '../theme/app_colors.dart';
 import '../utils/money.dart';
@@ -23,7 +24,7 @@ class DashboardPage extends StatefulWidget {
   State<DashboardPage> createState() => _DashboardPageState();
 }
 
-class _DashboardPageState extends State<DashboardPage> {
+class _DashboardPageState extends State<DashboardPage> with DataRefreshMixin {
   final _service = FirestoreService();
   TimeFilterType _filter = TimeFilterType.month;
   bool _hideBalance = false;
@@ -342,10 +343,10 @@ class _GreetingHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final user = FirebaseAuth.instance.currentUser;
-    final name = (user?.displayName?.trim().isNotEmpty ?? false)
-        ? user!.displayName!.trim()
-        : (user?.email?.split('@').first ?? 'Kullanıcı');
+    final user = AuthService.currentUser;
+    final name = (user?.fullName.trim().isNotEmpty ?? false)
+        ? user!.fullName.trim()
+        : (user?.email.split('@').first ?? 'Kullanıcı');
     final initials = _initials(name);
 
     return Padding(

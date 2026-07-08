@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/recurring_payment_model.dart';
+import '../services/data_refresh.dart';
 import '../services/firestore_service.dart';
 import '../theme/app_colors.dart';
 
@@ -10,7 +11,8 @@ class RecurringPaymentsPage extends StatefulWidget {
   State<RecurringPaymentsPage> createState() => _RecurringPaymentsPageState();
 }
 
-class _RecurringPaymentsPageState extends State<RecurringPaymentsPage> {
+class _RecurringPaymentsPageState extends State<RecurringPaymentsPage>
+    with DataRefreshMixin {
   final _service = FirestoreService();
 
   @override

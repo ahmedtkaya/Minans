@@ -1,5 +1,3 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
-
 enum AssetTransactionType { buy, sell }
 
 class AssetModel {
@@ -19,26 +17,24 @@ class AssetModel {
     this.transactionType = AssetTransactionType.buy,
   });
 
-  factory AssetModel.fromMap(String id, Map<String, dynamic> data) {
+  factory AssetModel.fromJson(Map<String, dynamic> j) {
     return AssetModel(
-      id: id,
-      type: data['type'],
-      quantity: (data['quantity'] as num).toDouble(),
-      buyPrice: (data['buyPrice'] as num).toDouble(),
-      date: (data['date'] as Timestamp).toDate(),
-      transactionType: data['transactionType'] == 'sell'
+      id: j['id']?.toString() ?? '',
+      type: j['type']?.toString() ?? '',
+      quantity: (j['quantity'] as num?)?.toDouble() ?? 0.0,
+      buyPrice: (j['buyPrice'] as num?)?.toDouble() ?? 0.0,
+      date: DateTime.parse(j['date'] as String).toLocal(),
+      transactionType: j['transactionType'] == 'sell'
           ? AssetTransactionType.sell
           : AssetTransactionType.buy,
     );
   }
 
-  Map<String, dynamic> toMap() {
-    return {
-      'type': type,
-      'quantity': quantity,
-      'buyPrice': buyPrice,
-      'date': date,
-      'transactionType': transactionType.name,
-    };
-  }
+  /// POST /api/assets (alış) gövdesi. transactionType sunucuda 'buy' set edilir.
+  Map<String, dynamic> toCreateJson() => {
+        'type': type,
+        'quantity': quantity,
+        'buyPrice': buyPrice,
+        'date': date.toUtc().toIso8601String(),
+      };
 }

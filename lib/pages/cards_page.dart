@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../extensions/bank_extension.dart';
 import '../models/card_model.dart';
+import '../services/data_refresh.dart';
 import '../services/firestore_service.dart';
 import '../theme/app_colors.dart';
 import '../widgets/common/bank_card_visual.dart';
@@ -32,7 +33,8 @@ class CardsPage extends StatelessWidget {
         ),
         centerTitle: false,
       ),
-      body: StreamBuilder<List<CardModel>>(
+      body: RefreshOnData(
+        builder: (context) => StreamBuilder<List<CardModel>>(
         stream: service.getCards(),
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
@@ -74,6 +76,7 @@ class CardsPage extends StatelessWidget {
             ],
           );
         },
+        ),
       ),
     );
   }

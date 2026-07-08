@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/asset_model.dart';
+import '../services/data_refresh.dart';
 import '../services/firestore_service.dart';
 import '../theme/app_colors.dart';
 import '../utils/money.dart';
@@ -15,7 +16,7 @@ class AssetsScreen extends StatefulWidget {
   State<AssetsScreen> createState() => _AssetsScreenState();
 }
 
-class _AssetsScreenState extends State<AssetsScreen> {
+class _AssetsScreenState extends State<AssetsScreen> with DataRefreshMixin {
   final _summaryKey = GlobalKey<AssetSummaryRowState>();
   final _service = FirestoreService();
 
