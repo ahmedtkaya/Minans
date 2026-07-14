@@ -1,6 +1,8 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:onesignal_flutter/onesignal_flutter.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest_all.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
@@ -32,12 +34,28 @@ class NotificationService {
   static const int _lookAheadDays = 7; // önümüzdeki 7 gün için planla
   static const int _baseId = 7001; // id aralığı: 7001..7007
 
+  // ─── Bildirim tercihi (profildeki switch) ────────────────────────────────
+  static const String _enabledPrefKey = 'notifications_enabled';
+
+  /// Kullanıcının bildirimleri açıp açmadığı — varsayılan **kapalı**.
+  /// Kapalıyken OneSignal push'a opt-out yapılır ve "harcama yok"
+  /// hatırlatmaları planlanmaz. Profil sayfasındaki switch bunu dinler.
+  static final ValueNotifier<bool> enabled = ValueNotifier(false);
+
   /// Uygulama açılışında bir kez çağrılır (main.dart).
   /// OneSignal'ı, saat dilimini ve yerel bildirim eklentisini başlatır.
   static Future<void> init() async {
+    final prefs = await SharedPreferences.getInstance();
+    enabled.value = prefs.getBool(_enabledPrefKey) ?? false;
+
     OneSignal.initialize(_appId);
-    // Android 13+ ve iOS için çalışma anında bildirim izni iste.
-    await OneSignal.Notifications.requestPermission(true);
+    // Bildirimler yalnızca kullanıcı profildeki switch ile açtıysa aktiftir;
+    // izin de o noktada cihaz ayarlarından verilir, açılışta sorulmaz.
+    if (enabled.value) {
+      await OneSignal.User.pushSubscription.optIn();
+    } else {
+      await OneSignal.User.pushSubscription.optOut();
+    }
 
     // Saat dilimi veritabanını yükle ve cihazın yerel saat dilimini ayarla.
     tz_data.initializeTimeZones();
@@ -75,6 +93,22 @@ class NotificationService {
         );
   }
 
+  /// Profildeki bildirim switch'inin yazıcısı. Tercihi kalıcı kaydeder;
+  /// açılınca OneSignal push'a opt-in yapılır (sistem izni cihaz ayarlarından
+  /// verilir), kapatılınca opt-out yapılır ve bekleyen yerel hatırlatmalar
+  /// iptal edilir.
+  static Future<void> setEnabled(bool value) async {
+    enabled.value = value;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_enabledPrefKey, value);
+    if (value) {
+      await OneSignal.User.pushSubscription.optIn();
+    } else {
+      await OneSignal.User.pushSubscription.optOut();
+      await cancelNoSpendReminders();
+    }
+  }
+
   /// Kullanıcı giriş yaptığında OneSignal aboneliğini backend kullanıcı
   /// id'sine bağlar ve player id'yi backend'e bildirir.
   static Future<void> login(String uid) async {
@@ -84,8 +118,12 @@ class NotificationService {
 
   /// Çıkış yapıldığında backend aboneliğini çözer, OneSignal bağlantısını
   /// koparır ve bekleyen yerel hatırlatmaları iptal eder.
-  static Future<void> logout() async {
-    await _syncSubscription(subscribe: false);
+  ///
+  /// [syncBackend] false ise backend'e unsubscribe isteği atılmaz — hesap
+  /// silme sonrası kullanılır (abonelik sunucuda cascade ile zaten silinir
+  /// ve kullanıcı artık olmadığı için her istek 401 döner).
+  static Future<void> logout({bool syncBackend = true}) async {
+    if (syncBackend) await _syncSubscription(subscribe: false);
     OneSignal.logout();
     await cancelNoSpendReminders();
   }
@@ -116,6 +154,12 @@ class NotificationService {
   /// Reaktiftir: transaction stream her güncellendiğinde çağrılması yeterlidir
   /// (ekleme/silme/düzenleme otomatik senkronlanır).
   static Future<void> syncNoSpendReminders(List<TransactionModel> txs) async {
+    // Bildirimler kapalıyken hiçbir hatırlatma planlanmaz.
+    if (!enabled.value) {
+      await cancelNoSpendReminders();
+      return;
+    }
+
     final now = tz.TZDateTime.now(tz.local);
 
     for (var offset = 0; offset < _lookAheadDays; offset++) {

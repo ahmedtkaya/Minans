@@ -78,6 +78,25 @@ class AuthService {
   }
 
   // ─────────────────────────────────────────────────────
+  // Delete Account
+  // ─────────────────────────────────────────────────────
+
+  /// Hesabı kalıcı olarak siler. [confirmation] onay modal'indeki input
+  /// değeridir ("delete"; backend büyük/küçük harf ve boşluklara toleranslı).
+  ///
+  /// `204` dönerse kullanıcı tüm verileriyle birlikte sunucudan silinmiştir;
+  /// refresh token'lar ve push abonelikleri de cascade ile silindiği için
+  /// bu noktadan sonra hiçbir API çağrısı yapılmamalıdır — sadece yerel
+  /// temizlik yapılır.
+  Future<void> deleteAccount(String confirmation) async {
+    await _api
+        .delete('/api/auth/account', body: {'confirmation': confirmation});
+    await _tokens.clear();
+    await NotificationService.logout(syncBackend: false);
+    currentUser = null;
+  }
+
+  // ─────────────────────────────────────────────────────
   // Current User
   // ─────────────────────────────────────────────────────
 

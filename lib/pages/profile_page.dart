@@ -1,9 +1,12 @@
+import 'package:app_settings/app_settings.dart';
 import 'package:flutter/material.dart';
 import '../services/auth_service.dart';
+import '../services/notification_service.dart';
 import '../services/theme_service.dart';
 import '../theme/app_colors.dart';
 import '../models/user_model.dart';
 import '../widgets/common/app_ui.dart';
+import '../widgets/profile_page/delete_account_dialog.dart';
 import 'add_goal_page.dart';
 import 'auth/login_page.dart';
 import 'cards_page.dart';
@@ -106,6 +109,9 @@ class ProfilePage extends StatelessWidget {
               const _SectionLabel('GÖRÜNÜM'),
               _MenuCard(children: const [_DarkModeItem()]),
 
+              const _SectionLabel('BİLDİRİMLER'),
+              _MenuCard(children: const [_NotificationsItem()]),
+
               const _SectionLabel('HESAP'),
               _MenuCard(
                 children: [
@@ -135,6 +141,22 @@ class ProfilePage extends StatelessWidget {
                     onTap: () => Navigator.push(
                       context,
                       MaterialPageRoute(builder: (_) => const AddGoalPage()),
+                    ),
+                  ),
+                ],
+              ),
+
+              const _SectionLabel('TEHLİKELİ BÖLGE'),
+              _MenuCard(
+                children: [
+                  _MenuItem(
+                    icon: Icons.delete_forever_outlined,
+                    label: 'Hesabı Sil',
+                    color: c.expense,
+                    onTap: () => showDialog(
+                      context: context,
+                      barrierColor: Colors.black.withValues(alpha: 0.4),
+                      builder: (_) => const DeleteAccountDialog(),
                     ),
                   ),
                 ],
@@ -369,6 +391,56 @@ class _MenuItem extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _NotificationsItem extends StatelessWidget {
+  const _NotificationsItem();
+
+  /// Tercihi kaydeder; açılınca izni kullanıcının vermesi için cihazın
+  /// bildirim ayarları ekranına yönlendirir.
+  Future<void> _toggle(bool value) async {
+    await NotificationService.setEnabled(value);
+    if (value) {
+      await AppSettings.openAppSettings(type: AppSettingsType.notification);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return ValueListenableBuilder<bool>(
+      valueListenable: NotificationService.enabled,
+      builder: (context, enabled, _) {
+        return InkWell(
+          onTap: () => _toggle(!enabled),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+            child: Row(
+              children: [
+                Icon(
+                  Icons.notifications_outlined,
+                  size: 21,
+                  color: c.textSecondary,
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    'Bildirimler',
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                      color: c.textPrimary,
+                    ),
+                  ),
+                ),
+                Switch(value: enabled, onChanged: _toggle),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }
