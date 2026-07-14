@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import '../models/asset_model.dart';
+import '../models/goal_model.dart';
 import '../services/data_refresh.dart';
 import '../services/firestore_service.dart';
 import '../theme/app_colors.dart';
-import '../utils/money.dart';
 import '../widgets/asset_page/asset_list_tile.dart';
 import '../widgets/asset_page/asset_summary.dart';
+import '../widgets/asset_page/goal_add_money_sheet.dart';
+import '../widgets/asset_page/goal_card.dart';
 import '../widgets/common/app_ui.dart';
+import 'add_goal_page.dart';
 import 'all_assets_page.dart';
 
 class AssetsScreen extends StatefulWidget {
@@ -57,9 +60,13 @@ class _AssetsScreenState extends State<AssetsScreen> with DataRefreshMixin {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          _totalCard(totalBalance, activeCount),
-                          const SizedBox(height: 4),
-                          AssetSummaryRow(key: _summaryKey, assets: assets),
+                          AssetSummaryRow(
+                            key: _summaryKey,
+                            assets: assets,
+                            totalBalance: totalBalance,
+                            activeCount: activeCount,
+                          ),
+                          _goalsSection(),
                           SectionHeader(
                             title: 'Varlıklarım',
                             actionLabel: assets.length > 4 ? 'Tümü' : null,
@@ -87,46 +94,107 @@ class _AssetsScreenState extends State<AssetsScreen> with DataRefreshMixin {
     );
   }
 
-  Widget _totalCard(double total, int count) {
+  Widget _goalsSection() {
+    return StreamBuilder<List<GoalModel>>(
+      stream: _service.watchGoals(),
+      builder: (context, snapshot) {
+        final goals = snapshot.data ?? [];
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SectionHeader(
+              title: 'Hedeflerim',
+              actionLabel: 'Ekle',
+              onAction: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const AddGoalPage()),
+              ),
+            ),
+            if (snapshot.connectionState == ConnectionState.waiting)
+              const SizedBox.shrink()
+            else if (goals.isEmpty)
+              _emptyGoals()
+            else
+              ...goals.map(
+                (g) => Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: GoalCard(
+                    goal: g,
+                    onTap: () => showGoalAddMoneySheet(context, g),
+                    onLongPress: () => _confirmDeleteGoal(g),
+                  ),
+                ),
+              ),
+          ],
+        );
+      },
+    );
+  }
+
+  void _confirmDeleteGoal(GoalModel goal) {
+    final c = context.colors;
+    showDialog(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: c.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppColors.radiusL),
+        ),
+        title: Text(
+          'Hedefi Sil',
+          style: TextStyle(
+            fontSize: 17,
+            fontWeight: FontWeight.w700,
+            color: c.textPrimary,
+          ),
+        ),
+        content: Text(
+          '"${goal.name}" hedefini silmek istediğine emin misin?',
+          style: TextStyle(fontSize: 14, height: 1.5, color: c.textSecondary),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: Text('İptal', style: TextStyle(color: c.textPrimary)),
+          ),
+          TextButton(
+            onPressed: () async {
+              Navigator.pop(dialogContext);
+              try {
+                await _service.deleteGoal(goal.id);
+              } catch (e) {
+                if (mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(e.toString().replaceAll('Exception: ', '')),
+                      backgroundColor: c.expense,
+                      behavior: SnackBarBehavior.floating,
+                    ),
+                  );
+                }
+              }
+            },
+            child: Text('Sil', style: TextStyle(color: c.expense)),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _emptyGoals() {
     final c = context.colors;
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(18),
+      margin: const EdgeInsets.only(top: 4),
+      padding: const EdgeInsets.all(22),
       decoration: BoxDecoration(
-        color: c.accentSoft,
-        borderRadius: BorderRadius.circular(AppColors.radiusL),
+        borderRadius: BorderRadius.circular(AppColors.radiusM),
+        border: Border.all(color: c.cardBorder, width: 1.5),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            'Toplam Birikim',
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
-              color: c.onAccentSoft.withValues(alpha: 0.8),
-            ),
-          ),
-          const SizedBox(height: 2),
-          Text(
-            formatTRY(total),
-            style: TextStyle(
-              fontSize: 27,
-              fontWeight: FontWeight.w700,
-              letterSpacing: -0.5,
-              color: c.onAccentSoft,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            '$count aktif yatırım',
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-              color: c.onAccentSoft.withValues(alpha: 0.75),
-            ),
-          ),
-        ],
+      child: Text(
+        'Henüz hedef eklenmedi',
+        textAlign: TextAlign.center,
+        style: TextStyle(fontSize: 13, color: c.textTertiary),
       ),
     );
   }

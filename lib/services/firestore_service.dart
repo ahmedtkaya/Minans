@@ -76,6 +76,16 @@ class FirestoreService {
     notifyDataChanged();
   }
 
+  /// Hedefe para ekler (`POST /api/goals/:id/contributions`).
+  Future<void> addGoalContribution(String goalId, double amount,
+      {String? note}) async {
+    await _api.post('/api/goals/$goalId/contributions', body: {
+      'amount': amount,
+      if (note != null && note.trim().isNotEmpty) 'note': note.trim(),
+    });
+    notifyDataChanged();
+  }
+
   // ─── Balance / Stats ──────────────────────────────────────────────────────
 
   Stream<double> getTotalBalance() {

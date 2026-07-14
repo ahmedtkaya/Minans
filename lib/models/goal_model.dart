@@ -1,19 +1,24 @@
+/// TL bazlı birikim hedefi (`GoalOut`).
+///
+/// `progress` yüzdesi sunucuda hesaplanır (ör. ₺60.000 / ₺100.000 → 60.0).
 class GoalModel {
   final String id;
   final String name;
-  final String type;
-  final double amount;
-  final String unit;
-  final double buyPrice;
+  final String icon; // etiket: shield, umbrella, laptop, savings…
+  final double targetAmount;
+  final double currentAmount;
+  final double progress;
+  final bool completed;
   final DateTime createdAt;
 
   GoalModel({
     required this.id,
     required this.name,
-    required this.type,
-    required this.amount,
-    required this.unit,
-    required this.buyPrice,
+    required this.icon,
+    required this.targetAmount,
+    required this.currentAmount,
+    required this.progress,
+    required this.completed,
     required this.createdAt,
   });
 
@@ -21,10 +26,11 @@ class GoalModel {
     return GoalModel(
       id: j['id']?.toString() ?? '',
       name: j['name']?.toString() ?? '',
-      type: j['type']?.toString() ?? '',
-      amount: (j['amount'] as num?)?.toDouble() ?? 0.0,
-      unit: j['unit']?.toString() ?? '',
-      buyPrice: (j['buyPrice'] as num?)?.toDouble() ?? 0.0,
+      icon: j['icon']?.toString() ?? 'savings',
+      targetAmount: (j['targetAmount'] as num?)?.toDouble() ?? 0.0,
+      currentAmount: (j['currentAmount'] as num?)?.toDouble() ?? 0.0,
+      progress: (j['progress'] as num?)?.toDouble() ?? 0.0,
+      completed: j['completed'] == true,
       createdAt: j['createdAt'] != null
           ? DateTime.parse(j['createdAt'] as String).toLocal()
           : DateTime.now(),
@@ -34,9 +40,8 @@ class GoalModel {
   /// POST /api/goals gövdesi.
   Map<String, dynamic> toCreateJson() => {
         'name': name,
-        'type': type,
-        'amount': amount,
-        'unit': unit,
-        'buyPrice': buyPrice,
+        'icon': icon,
+        'targetAmount': targetAmount,
+        if (currentAmount > 0) 'currentAmount': currentAmount,
       };
 }

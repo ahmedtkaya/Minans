@@ -4,6 +4,7 @@ import '../services/theme_service.dart';
 import '../theme/app_colors.dart';
 import '../models/user_model.dart';
 import '../widgets/common/app_ui.dart';
+import 'add_goal_page.dart';
 import 'auth/login_page.dart';
 import 'cards_page.dart';
 import 'recurring_payments_page.dart';
@@ -21,7 +22,16 @@ class ProfilePage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const PageHeader(title: 'Profil'),
+              PageHeader(
+                title: 'Profil',
+                actions: [
+                  IconButton(
+                    onPressed: () => _confirmSignOut(context),
+                    icon: Icon(Icons.logout_rounded, color: c.expense),
+                    tooltip: 'Çıkış Yap',
+                  ),
+                ],
+              ),
 
               // Profil kartı
               Padding(
@@ -118,23 +128,16 @@ class ProfilePage extends StatelessWidget {
                       ),
                     ),
                   ),
-                ],
-              ),
-
-              const SizedBox(height: 12),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: _MenuCard(
-                  children: [
-                    _MenuItem(
-                      icon: Icons.logout_rounded,
-                      label: 'Çıkış Yap',
-                      color: c.expense,
-                      showChevron: false,
-                      onTap: () => _confirmSignOut(context),
+                  _Divider(),
+                  _MenuItem(
+                    icon: Icons.flag_outlined,
+                    label: 'Hedef Ekle',
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const AddGoalPage()),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
 
               const SizedBox(height: 22),
@@ -207,7 +210,9 @@ class ProfilePage extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(vertical: 13),
                         decoration: BoxDecoration(
                           color: c.surfaceVariant,
-                          borderRadius: BorderRadius.circular(AppColors.radiusM),
+                          borderRadius: BorderRadius.circular(
+                            AppColors.radiusM,
+                          ),
                           border: Border.all(color: c.cardBorder),
                         ),
                         child: Center(
@@ -231,7 +236,9 @@ class ProfilePage extends StatelessWidget {
                         await AuthService().signOut();
                         if (context.mounted) {
                           Navigator.of(context).pushAndRemoveUntil(
-                            MaterialPageRoute(builder: (_) => const LoginPage()),
+                            MaterialPageRoute(
+                              builder: (_) => const LoginPage(),
+                            ),
                             (route) => false,
                           );
                         }
@@ -240,7 +247,9 @@ class ProfilePage extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(vertical: 13),
                         decoration: BoxDecoration(
                           color: c.expense,
-                          borderRadius: BorderRadius.circular(AppColors.radiusM),
+                          borderRadius: BorderRadius.circular(
+                            AppColors.radiusM,
+                          ),
                         ),
                         child: const Center(
                           child: Text(
@@ -352,7 +361,11 @@ class _MenuItem extends StatelessWidget {
               ),
             ),
             if (showChevron)
-              Icon(Icons.chevron_right_rounded, size: 19, color: c.textTertiary),
+              Icon(
+                Icons.chevron_right_rounded,
+                size: 19,
+                color: c.textTertiary,
+              ),
           ],
         ),
       ),
@@ -376,7 +389,11 @@ class _DarkModeItem extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
             child: Row(
               children: [
-                Icon(Icons.dark_mode_outlined, size: 21, color: c.textSecondary),
+                Icon(
+                  Icons.dark_mode_outlined,
+                  size: 21,
+                  color: c.textSecondary,
+                ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
