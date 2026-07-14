@@ -10,7 +10,7 @@
 class ApiConfig {
   static const String baseUrl = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: 'http://localhost:8000', //https://minans.com.tr
+    defaultValue: 'https://minans.com.tr', //https://minans.com.tr
   );
 
   static const Duration timeout = Duration(seconds: 30);
