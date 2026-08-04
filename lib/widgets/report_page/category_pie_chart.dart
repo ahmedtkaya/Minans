@@ -198,6 +198,7 @@ class _CategoryPieChartState extends State<CategoryPieChart> {
       'creditcard': 'Kredi Kartı',
       'other': 'Diğer',
       'asset_sale': 'Varlık Satışı',
+      'asset_purchase': 'Varlık Alımı',
     };
     return map[cat] ?? cat;
   }
@@ -218,6 +219,7 @@ class _CategoryPieChartState extends State<CategoryPieChart> {
       'education': 1,
       'other': 7,
       'asset_sale': 6,
+      'asset_purchase': 4,
     };
     return map[cat] ?? (cat.hashCode.abs() % 8);
   }

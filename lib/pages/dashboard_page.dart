@@ -309,10 +309,9 @@ class _DashboardPageState extends State<DashboardPage> with DataRefreshMixin {
         return Column(
           children: txs.map((tx) {
             final isIncome = tx.type == 'income';
-            final cat = tx.category.toCategory();
             return ListRowTile(
-              icon: cat.icon,
-              title: cat.label,
+              icon: tx.category.categoryIcon,
+              title: tx.category.categoryLabel,
               subtitle: _fmtDate(tx.date),
               trailing: Text(
                 formatTRY(isIncome ? tx.amount : -tx.amount, sign: true),

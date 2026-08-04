@@ -7,6 +7,7 @@ import '../theme/app_colors.dart';
 import '../models/user_model.dart';
 import '../widgets/common/app_ui.dart';
 import '../widgets/profile_page/delete_account_dialog.dart';
+import '../widgets/profile_page/opening_balance_dialog.dart';
 import 'add_goal_page.dart';
 import 'auth/login_page.dart';
 import 'cards_page.dart';
@@ -141,6 +142,16 @@ class ProfilePage extends StatelessWidget {
                     onTap: () => Navigator.push(
                       context,
                       MaterialPageRoute(builder: (_) => const AddGoalPage()),
+                    ),
+                  ),
+                  _Divider(),
+                  _MenuItem(
+                    icon: Icons.account_balance_wallet_outlined,
+                    label: 'Açılış Bakiyesi',
+                    onTap: () => showDialog(
+                      context: context,
+                      barrierColor: Colors.black.withValues(alpha: 0.4),
+                      builder: (_) => const OpeningBalanceDialog(),
                     ),
                   ),
                 ],

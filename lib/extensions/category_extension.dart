@@ -62,4 +62,29 @@ extension CategoryParser on String {
       orElse: () => Category.other,
     );
   }
+
+  /// Ham kategori string'i için görünüm etiketi — backend'in otomatik
+  /// oluşturduğu, enum'da olmayan sistem kategorilerini de kapsar
+  /// (varlık alım/satımında yaratılan işlemler).
+  String get categoryLabel {
+    switch (this) {
+      case 'asset_sale':
+        return 'Varlık Satışı';
+      case 'asset_purchase':
+        return 'Varlık Alımı';
+      default:
+        return toCategory().label;
+    }
+  }
+
+  IconData get categoryIcon {
+    switch (this) {
+      case 'asset_sale':
+        return Icons.sell_outlined;
+      case 'asset_purchase':
+        return Icons.diamond_outlined;
+      default:
+        return toCategory().icon;
+    }
+  }
 }

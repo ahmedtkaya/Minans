@@ -8,6 +8,7 @@ import '../widgets/common/app_ui.dart';
 import '../widgets/report_page/card_spending_widget.dart';
 import '../widgets/report_page/category_pie_chart.dart';
 import '../widgets/report_page/filter_row.dart';
+import '../widgets/report_page/purchasing_power_card.dart';
 import '../widgets/report_page/top_categories.dart';
 
 class ReportPage extends StatefulWidget {
@@ -34,6 +35,8 @@ class _ReportPageState extends State<ReportPage> with DataRefreshMixin {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    // Alım gücü karnesi — zaman filtresinden bağımsız, en üstte.
+                    const PurchasingPowerCard(),
                     FilterRow(
                       selected: _filter,
                       onChanged: (f) => setState(() => _filter = f),

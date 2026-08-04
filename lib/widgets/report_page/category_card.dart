@@ -101,6 +101,7 @@ class CategoryCard extends StatelessWidget {
       'creditcard': 'Kredi Kartı',
       'other': 'Diğer',
       'asset_sale': 'Varlık Satışı',
+      'asset_purchase': 'Varlık Alımı',
     };
     return map[cat] ?? cat;
   }
@@ -123,6 +124,10 @@ class CategoryCard extends StatelessWidget {
         return Icons.savings;
       case 'creditcard':
         return Icons.credit_card;
+      case 'asset_sale':
+        return Icons.sell_outlined;
+      case 'asset_purchase':
+        return Icons.diamond_outlined;
       default:
         return Icons.category_outlined;
     }
@@ -142,6 +147,7 @@ class CategoryCard extends StatelessWidget {
       'education': 1,
       'other': 7,
       'asset_sale': 6,
+      'asset_purchase': 4,
     };
     return map[cat] ?? (cat.hashCode.abs() % 8);
   }

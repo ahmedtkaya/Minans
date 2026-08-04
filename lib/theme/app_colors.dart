@@ -41,6 +41,10 @@ class AppColors extends ThemeExtension<AppColors> {
   final Color income;
   final Color expense;
 
+  // Kazanç/kayıp (alım gücü kartı — birime göre yön değişir, renk değişmez)
+  final Color gainColor;
+  final Color lossColor;
+
   // Hero (koyu blok kart)
   final Color heroBg;
   final Color onHero;
@@ -67,6 +71,8 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.gold,
     required this.income,
     required this.expense,
+    required this.gainColor,
+    required this.lossColor,
     required this.heroBg,
     required this.onHero,
     required this.chart,
@@ -91,6 +97,8 @@ class AppColors extends ThemeExtension<AppColors> {
     gold: Color(0xFF8A7B45),
     income: Color(0xFF2A7A50),
     expense: Color(0xFFAE402E),
+    gainColor: Color(0xFF2A7A50),
+    lossColor: Color(0xFFAE402E),
     heroBg: Color(0xFF1C1C17),
     onHero: Color(0xFFF5F4EF),
     chart: [
@@ -124,6 +132,8 @@ class AppColors extends ThemeExtension<AppColors> {
     gold: Color(0xFFC0AE6A),
     income: Color(0xFF5CB183),
     expense: Color(0xFFDE7863),
+    gainColor: Color(0xFF5CB183),
+    lossColor: Color(0xFFDE7863),
     heroBg: Color(0xFFEBEAE2),
     onHero: Color(0xFF171712),
     chart: [
@@ -158,6 +168,8 @@ class AppColors extends ThemeExtension<AppColors> {
     Color? gold,
     Color? income,
     Color? expense,
+    Color? gainColor,
+    Color? lossColor,
     Color? heroBg,
     Color? onHero,
     List<Color>? chart,
@@ -181,6 +193,8 @@ class AppColors extends ThemeExtension<AppColors> {
       gold: gold ?? this.gold,
       income: income ?? this.income,
       expense: expense ?? this.expense,
+      gainColor: gainColor ?? this.gainColor,
+      lossColor: lossColor ?? this.lossColor,
       heroBg: heroBg ?? this.heroBg,
       onHero: onHero ?? this.onHero,
       chart: chart ?? this.chart,
@@ -209,6 +223,8 @@ class AppColors extends ThemeExtension<AppColors> {
       gold: Color.lerp(gold, other.gold, t)!,
       income: Color.lerp(income, other.income, t)!,
       expense: Color.lerp(expense, other.expense, t)!,
+      gainColor: Color.lerp(gainColor, other.gainColor, t)!,
+      lossColor: Color.lerp(lossColor, other.lossColor, t)!,
       heroBg: Color.lerp(heroBg, other.heroBg, t)!,
       onHero: Color.lerp(onHero, other.onHero, t)!,
       chart: [
