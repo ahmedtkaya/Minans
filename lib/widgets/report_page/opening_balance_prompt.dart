@@ -112,12 +112,72 @@ class _OpeningBalanceFormState extends State<OpeningBalanceForm> {
     }
   }
 
+  /// Formüllü bilgi kutusu — kullanıcının "bu tutar neye yarıyor?"
+  /// sorusuna cevap verir; her iki giriş noktasında da görünür.
+  Widget _buildInfoBox(BuildContext context) {
+    final c = context.colors;
+    const formulaStyle = TextStyle(
+      fontSize: 12,
+      fontWeight: FontWeight.w600,
+      height: 1.5,
+    );
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: c.inputFill,
+        borderRadius: BorderRadius.circular(AppColors.radiusM),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.info_outline, size: 15, color: c.accent),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  'Seçtiğin tarihte elindeki toplam nakdi gir '
+                  '(cüzdan + banka hesapları). Karne bu noktadan '
+                  'itibaren şöyle hesaplanır:',
+                  style: TextStyle(
+                    fontSize: 12,
+                    height: 1.4,
+                    color: c.textSecondary,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(
+            'Nakit = açılış bakiyesi + gelirler − giderler\n'
+            'Net değer = nakit + varlıkların güncel değeri',
+            style: formulaStyle.copyWith(color: c.textPrimary),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            'Net değerin ₺, \$ ve gram altın karşılığı güncel kurlarla '
+            'her ay kaydedilir; alım gücün böyle takip edilir.',
+            style: TextStyle(
+              fontSize: 11.5,
+              height: 1.4,
+              color: c.textTertiary,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        _buildInfoBox(context),
+        const SizedBox(height: 12),
         TextField(
           controller: _amountController,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),

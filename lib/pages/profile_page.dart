@@ -157,7 +157,7 @@ class ProfilePage extends StatelessWidget {
                 ],
               ),
 
-              const _SectionLabel('TEHLİKELİ BÖLGE'),
+              const _SectionLabel('YÖNETİM'),
               _MenuCard(
                 children: [
                   _MenuItem(
