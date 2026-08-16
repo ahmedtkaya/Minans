@@ -6,6 +6,7 @@ import '../models/transaction_model.dart';
 import '../services/firestore_service.dart';
 import '../services/notification_service.dart';
 import '../widgets/common/top_banner.dart';
+import '../widgets/dashboard_page/banner_ad_widget.dart';
 import '../widgets/dashboard_page/bottom_navbar.dart';
 import 'add_asset_page.dart';
 import 'add_transaction_page.dart';
@@ -72,12 +73,19 @@ class _MainPageState extends State<MainPage> {
     return Scaffold(
       body: pages[selectedIndex],
 
-      bottomNavigationBar: BottomNavBar(
-        selectedIndex: selectedIndex,
-        onTap: (i) {
-          setState(() => selectedIndex = i);
-        },
-        onAdd: _openAdd,
+      bottomNavigationBar: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          // Banner reklam yalnızca anasayfada, bottom bar'ın hemen üstünde.
+          if (selectedIndex == 0) const BannerAdWidget(),
+          BottomNavBar(
+            selectedIndex: selectedIndex,
+            onTap: (i) {
+              setState(() => selectedIndex = i);
+            },
+            onAdd: _openAdd,
+          ),
+        ],
       ),
     );
   }

@@ -31,6 +31,8 @@
 //     );
 //   }
 // }
+import 'dart:async';
+
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -38,6 +40,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
 
 import 'pages/auth/auth_wrapper.dart';
+import 'services/ad_service.dart';
 import 'services/notification_service.dart';
 import 'services/theme_service.dart';
 import 'theme/app_theme.dart';
@@ -50,6 +53,8 @@ void main() async {
 
   await NotificationService.init();
   await ThemeService.init();
+  // Açılışı bloklamamak için beklenmeden başlatılır.
+  unawaited(AdService.init());
 
   runApp(const MyApp());
 }

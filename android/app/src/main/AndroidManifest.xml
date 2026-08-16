@@ -38,6 +38,11 @@
             android:name="flutterEmbedding"
             android:value="2" />
 
+        <!-- Google AdMob uygulama kimliği. -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="ca-app-pub-2876598261994697~6352606186" />
+
         <!-- flutter_local_notifications: yeniden başlatma sonrası planlanmış
              bildirimlerin yeniden kurulması için boot receiver. -->
         <receiver android:exported="false"

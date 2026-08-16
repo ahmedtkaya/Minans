@@ -3,7 +3,9 @@ description: "A new Flutter project."
 
 publish_to: "none" # Remove this line if you wish to publish to pub.dev
 
-version: 1.0.0+3
+version: 1.0.2+6
+#android son build 4 ağustos 2.0.0+13
+#ios son build 4 ağustos 1.0.2+5
 
 environment:
   sdk: ^3.11.5
@@ -29,6 +31,7 @@ dependencies:
   shared_preferences: ^2.3.0
   # Bildirim switch'i açılınca cihazın bildirim ayarları ekranını açar.
   app_settings: ^6.1.1
+  google_mobile_ads: ^9.1.0
 
 dev_dependencies:
   flutter_test:
